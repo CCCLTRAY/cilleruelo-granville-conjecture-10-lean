@@ -1,0 +1,3 @@
+* text=auto eol=lf
+OAI/** -text linguist-vendored
+*.pdf binary

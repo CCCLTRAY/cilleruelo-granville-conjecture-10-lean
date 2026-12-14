@@ -1,0 +1,370 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[left=24mm,right=24mm,top=24mm,bottom=24mm]{geometry}
+\definecolor{ink}{HTML}{142A3D}
+\definecolor{teal}{HTML}{066A68}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Short intervals, partial congruences and the Cilleruelo--Granville problem}}
+\pagestyle{empty}
+\setlength\parindent{0pt}
+\setlength\parskip{7.4pt}
+\setlength\abovedisplayskip{5pt}
+\setlength\belowdisplayskip{5pt}
+\setlength\abovedisplayshortskip{3pt}
+\setlength\belowdisplayshortskip{3pt}
+\setlength\emergencystretch{12pt}
+\newcommand{\abc}{\ensuremath{abc}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\heading}[2]{\par\addvspace{6pt}{\large\sffamily\bfseries\color{teal}#1\hspace{.7em}#2}\par\nobreak}
+\newcommand{\lab}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\bodystart}{\color{ink}\linespread{1.135}\selectfont}
+\begin{document}
+\bodystart
+{\sffamily\bfseries\fontsize{21}{25}\selectfont
+Short intervals, partial congruences\\
+and the Cilleruelo--Granville problem\par}
+\smallskip
+Cilleruelo and Granville [1, Conjecture 10] ask how many integers in a
+short interval can lie in prescribed residue classes at each prime power
+dividing a modulus. We allow each integer to satisfy a different part of
+the prescription. A rational linear forms estimate (LF) gives a uniform
+bound. An independent construction gives a lower bound for the
+constant even for squarefree moduli.
+
+\heading{1}{A bound with partial agreement}
+Let \(M\ge2\), and let \(I\) consist of \(H\ge1\) consecutive integers.
+For each \(p^e\parallel M\) give each \(x\in I\) an integer
+\(0\le t_p(x)\le e\). Put
+\[
+ W(x)=\prod_{p^e\parallel M}p^{t_p(x)},\qquad
+ r_{p,j}=\#\{x\bmod p^j:x\in I,\ t_p(x)\ge j\}.
+\]
+Only the residues of points claiming depth at least \(j\) count at level \(j\).
+
+\lab{Theorem 1.} Assume (LF) on page 2. Fix \(d\ge1\) and \(\eta>0\).
+If \(\sum_{p^e\parallel M}\sum_{j=1}^e r_{p,j}\log p\le d\log M\), then
+\[
+            \#\{x\in I: W(x)\ge H M^\eta\}\ \ll_{d,\eta}\ 1.       \tag{1}
+\]
+For instance, prescribe at most \(d\) targets \(a\bmod p^e\) at each prime.
+One may give \(x\) credit for the largest \(p^j\) on which it agrees with
+some target, including partial credit for \(j<e\).
+
+\lab{Corollary 2 (Conjecture 10).} Fix \(d\) and \(\varepsilon>0\).
+At most \(O_{d,\varepsilon}(1)\) integers \(0\le x<M^{1-\varepsilon}\)
+satisfy all the prescribed conditions. Indeed, they have \(W(x)=M\),
+and \(H=\lceil M^{1-\varepsilon}\rceil\le M^{1-\varepsilon/2}\)
+for \(0<\varepsilon<1\) and large \(M\). Apply (1) with
+\(\eta=\varepsilon/2\). The other cases are immediate.
+
+In fact, if \(H\le M^{1-\varepsilon}\), a point can miss any collection
+of full prime powers with product at most \(M^{\varepsilon/2}\).
+It still contributes \(W(x)\ge M^{1-\varepsilon/2}\ge H M^{\varepsilon/2}\).
+The missed collection need not be shared by the other points.
+
+\lab{Size of the constant.} Let \(N_d(\varepsilon)\) be the supremum of
+the counts in Corollary 2, allowing \(+\infty\). For integers \(d\ge2\)
+we prove, independently of (LF),
+\[
+ \liminf_{\varepsilon\downarrow0}\varepsilon^2\log(1/\varepsilon)
+             \log N_d(\varepsilon)\ \ge\ \tfrac12(\log d)^2.           \tag{2}
+\]
+Pages 5--6 give the construction. All logarithms are natural.
+
+\lab{Formal scope.} The companion Lean proof of Corollary 2 uses the
+proved linear forms theorem in [2,5]. Its final statement
+\texttt{CG10.prescribed\_residues} has no Diophantine hypothesis.
+The partial-agreement theorem, polynomial extension and lower bound
+are given here as paper arguments.
+
+\newpage
+\heading{2}{The single Diophantine input}
+Here is the precise part of the linear forms estimate used in this
+argument. It is stated separately to make the dependence of the upper
+bound auditable. Fix \(k\ge2\) and write \(n=k+1\). Use linear forms in
+\(X_0,\ldots,X_k\) from the list
+\[
+ \mathcal L=\{X_0,X_1,\ldots,X_k\}
+       \ \cup\ \{X_j-X_i:1\le i,j\le k,\ i\ne j\}.
+\]
+A rooted forest on \(\{1,\ldots,k\}\) gives an ordered basis consisting of
+\(X_0\), the \(X_i\) at its roots, and \(X_{\pi(i)}-X_i\) at its other
+vertices, where \(\pi(i)\) is the parent. Ordering parents before children
+gives a triangular matrix with diagonal entries \(1\) or \(-1\).
+Thus the inverse is integral as well. Take all these bases, including
+the coordinate basis from the forest with no edges.
+
+For distinct integers \(1\le x_i\le H\), put \(z=(1,x_1,\ldots,x_k)\),
+\(h=\max_i x_i\) and
+\[
+ D(z)=\prod_{i=1}^k x_i\ \prod_{1\le i<j\le k}|x_j-x_i|.
+\]
+Write \(\rad D=\prod_{p\mid D}p\) and normalize \(|p|_p=p^{-1}\).
+For a place \(v\) of \(\Q\) and a form \(L\) in our list set
+\[
+ \lambda_v(L)=\log\max_{F\in\mathcal L}|F(z)|_v-\log|L(z)|_v.
+\]
+
+\lab{Input (LF).} There are a nonzero homogeneous polynomial
+\(P\in\Q[X_0,\ldots,X_k]\) and a constant \(C_k\ge0\) depending only on
+\(k\). If \(P(z)\ne0\), then for any choice of one forest basis
+\(\mathcal B_v\) at each place,
+\[
+ \sum_v\sum_{L\in\mathcal B_v}\lambda_v(L)
+       \le (k+2)\log h+\log\rad D(z)+C_k.                              \tag{LF}
+\]
+
+\lab{Source and normalization.} In [2], use \(K=\Q\), \(u=1\), the coordinate
+basis as reference, and the inverse matrices above to map selected
+values to the reference values. The list has \(m=1+k^2\) entries.
+Taking \(E=100n^2m\) gives \(n+100n^2m/E=k+2\).
+All values are nonzero. At infinity the maximum is \(h\), and at finite
+places it is \(1\) since the tuple contains \(1\). Thus projective
+height is \(\log h\). The radical counts exactly \(p\mid D(z)\), once
+each. The field cost is constant. Crucially, \(P\) and \(C_k\) precede
+the choice of bases in the quantifiers of [2]. The rank and the set
+of bases are fixed before the interval, the modulus and all the lists.
+
+For the original all-or-nothing conditions one can restrict to stars
+and disjoint unions of stars. In each residue class, all vertices
+point to a single representative. In the following proof different
+depths at one prime may require a longer chain.
+
+\newpage
+\heading{3}{One forest at a prime records every level}
+\lab{Proof of Theorem 1.} Translate \(I\) to \(\{1,\ldots,H\}\), carrying
+the depths along. Translation preserves every \(r_{p,j}\). Write \(S\)
+for the set in (1). Take \(k\ge2\) with \(k\eta>d+2\), and let \(P\)
+be as on page 2. Put \(D_0=\deg P\).
+
+If \(\#S>D_0+k-1\), choose \(x_1,\ldots,x_k\in S\) with
+\[
+ P(1,x_1,\ldots,x_k)\prod_{i<j}(x_j-x_i)\ne0.
+\]
+Indeed, dehomogenizing a nonzero homogeneous polynomial at \(X_0=1\)
+leaves it nonzero. The displayed polynomial has individual degrees
+at most \(D_0+k-1\). The elementary univariate root bound applied one
+variable at a time shows that it cannot vanish on \(S^k\).
+
+Fix \(p^e\parallel M\). Process the chosen integers in decreasing order
+of \(t_p(x_i)\), breaking ties arbitrarily. Join \(i\) to an earlier
+vertex \(a\) maximizing
+\[
+            \min\{t_p(x_i),v_p(x_i-x_a)\}.
+\]
+Leave \(i\) a root if there is no earlier vertex or if this maximum is
+zero. Each edge points backwards, so this gives a rooted forest.
+
+At level \(j\), put \(m_j=\#\{i:t_p(x_i)\ge j\}\). These \(m_j\)
+vertices come first. Among them, every vertex other than the first
+in its class modulo \(p^j\) supplies an edge with valuation at least
+\(j\), by maximality. There are at least \(m_j-r_{p,j}\) such edges.
+Summing the indicators of the levels reached by each edge gives
+\[
+ \sum_{L\in\mathcal B_p}\lambda_p(L)
+ \ \ge\ \left(\sum_i t_p(x_i)-\sum_{j=1}^e r_{p,j}\right)\log p.
+\]
+For \(p\nmid M\) dividing \(D(z)\), choose a basis containing a form
+divisible by \(p\). A coordinate or a single edge suffices, giving at
+least \(\log p\). At infinity \(X_0\) contributes \(\log h\).
+All remaining terms are nonnegative.
+
+Insert these estimates into (LF). The primes outside \(M\) cancel
+their share of the radical. Consequently
+\[
+ \sum_i\log W(x_i)\ \le\
+ (k+1)\log H+d\log M+\log\rad M+C_k.                                   \tag{3}
+\]
+The left side is at least \(k\log H+k\eta\log M\), and \(H\le M\)
+since \(S\ne\varnothing\). Thus \((k\eta-d-2)\log M\le C_k\).
+In this case \(\#S\le M\) is bounded as well. \hfill\(\square\)
+
+\newpage
+\heading{4}{Applications and the threshold}
+\lab{Partial Chinese remaindering.} Let the \(m_i>1\) be pairwise
+coprime with product \(M\). Prescribe at most \(d\) residues
+\(A_i\bmod m_i\). Under (LF), (1) bounds the number of \(x\in I\)
+for which
+\[
+            \prod_{i:\ x\bmod m_i\in A_i}m_i\ \ge\ H M^\eta .
+\]
+Give full depth at every prime of each matched modulus, and zero
+depth at every other prime. The lists project to at
+most \(d\) classes per level. In coding terminology this bounds the
+output list size for logarithmically weighted agreement. The set of
+matched coordinates may vary with \(x\). For algorithmic work on
+weighted agreement see [3]. We give no decoding algorithm.
+
+\lab{The margin matters.} Even with one target, the threshold \(W>H\)
+alone gives no uniform bound. Take \(s\) distinct odd primes \(q_i\) in
+\((T,2T)\), possible for arbitrarily large \(s\) by the prime number
+theorem. Let \(M=\prod_i q_i\), \(H=\lceil M/(2T)\rceil\).
+With target zero everywhere, the \(s\) integers \(x_i=M/q_i\)
+satisfy \(H\le x_i<2H\) and \(W(x_i)=x_i\).
+Thus at least \(s-1\) have \(W(x_i)>H\) in an interval of \(H\)
+integers.
+
+\lab{Polynomial roots, including ramification.} Let \(f\in\Z[X]\)
+be monic of degree \(d\). Set \(\delta_p=v_p(\operatorname{disc}f)\),
+allowing \(+\infty\), and put
+\[
+ B=\prod_{p^e\parallel M}p^{s_p},\qquad
+ s_p=\left\lceil\max\{e/d,\ e-\delta_p/2\}\right\rceil .
+\]
+Under (LF), in any interval of at most \(B^{1-\varepsilon}\) consecutive
+integers the number of roots modulo \(M\) is \(O_{d,\varepsilon}(1)\).
+
+Indeed, fix an extension of \(v_p\) to \(\overline{\Q}_p\). The roots
+\(\alpha_i\) of \(f\), counted with multiplicity, are integral there.
+For a solution \(x\) let \(v_p(x-\alpha_1)\) be maximal. It is at least
+\(e/d\). For \(i>1\) we have
+\(v_p(x-\alpha_i)\le v_p(\alpha_1-\alpha_i)\).
+The latter valuations sum to at most \(\delta_p/2\), so the maximum
+is also at least \(e-\delta_p/2\) when the discriminant is nonzero.
+Two solutions assigned to the same root differ by a multiple of
+\(p^{s_p}\) since their difference has integer valuation (or is zero).
+Thus at most \(d\) classes occur at that depth. Apply
+Corollary 2 with modulus \(B\), translating the interval.
+
+If \(p^2\mid M\) implies \(p\nmid\operatorname{disc}f\), then \(B=M\).
+Rounding the interval length as on page 1 recovers [1, Conjecture 11].
+
+For \(f(X)=X^d\) and \(M=p^{dt}\) with \(d\ge2\), the roots are
+precisely the multiples of \(B=p^t\). No bound independent of \(t\)
+can hold at length \(B^{1+\delta}\) for a fixed \(\delta>0\).
+
+\newpage
+\heading{5}{A lower bound from matching moments}
+The following construction uses no Diophantine hypothesis. Fix integers
+\(n\ge2,\ d\ge2,\ 1\le r<n\) and \(0<\varepsilon<(r+1)/n\).
+
+\lab{Proposition 3.} For arbitrarily large squarefree \(M\) with exactly
+\(n\) prime factors one can realize at least
+\[
+ B_{n,r,d}=\frac{d^n}{\displaystyle
+              \prod_{j=1}^r\left(1+(d-1)\binom{n}{j}\right)}                \tag{4}
+\]
+solutions in Corollary 2. The same examples work for Conjecture 11
+with a monic polynomial splitting over \(\Z\) and discriminant coprime
+to \(M\).
+
+\lab{Proof.} By Tao and Ziegler [4, Theorem 5] applied to the linear
+patterns \(0,t,\ldots,(n-1)t\), take arbitrarily large \(A\) such that
+\[
+ q_i=A+iR\quad(0\le i<n)
+     \quad\text{are prime},\qquad 1\le R\ll_n(\log A)^{L_n}.
+\]
+Set \(M=\prod_i q_i\) and \(u_i=M/q_i\). For
+\(a=(a_0,\ldots,a_{n-1})\in\{0,\ldots,d-1\}^n\) define
+\(y_a=\sum_i a_i u_i\). Modulo \(q_i\) the only surviving term is
+\(a_i u_i\), with \(u_i\) invertible. Thus the \(y_a\) are distinct
+even modulo \(M\) for \(A>d\).
+
+Partition the words by the \(r\) integers
+\[
+             \sum_{i=0}^{n-1}a_i\binom{i}{j},\qquad 0\le j<r.
+\]
+The \(j\)-th sum ranges from zero to at most
+\((d-1)\binom n{j+1}\). Some part \(\mathcal A\) has size at least (4).
+Since the binomial polynomials up to degree \(r-1\) form a basis,
+\(\sum_i a_i i^j\) is constant on \(\mathcal A\) for each \(0\le j<r\).
+Now use the exact expansion
+\[
+ \frac1{A+iR}
+  =\sum_{j=0}^{r-1}\frac{(-iR)^j}{A^{j+1}}
+       +\frac{(-iR)^r}{A^r(A+iR)} .
+\]
+For \(a,b\in\mathcal A\) the first \(r\) terms cancel on subtraction,
+so
+\[
+ |y_a-y_b|\ \ll_{n,d,r}\ M R^r/A^{r+1}=o(M^{1-\varepsilon}).
+\]
+Here \(M\sim A^n\) and \(n\varepsilon<r+1\), with \(n,d,r\) fixed
+as \(A\to\infty\). Subtracting \(y_*=\min_{a\in\mathcal A}y_a\)
+puts the whole part in the required interval, with at most \(d\)
+residues at each prime.
+
+\lab{Elementary variant.} If the number of prime factors is unrestricted,
+take \(R=(n+d)!\) and \(A=1+tR\). The \(q_i\) are pairwise coprime since
+any common prime would divide \(R\), whereas \(q_i\equiv1\bmod R\).
+Every prime factor exceeds \(d\). One can also make \(M\) squarefree.
+For \(1\le t\le T\) only primes \(p>n\) with \(p\ll_{n,d}\sqrt T\)
+can give \(p^2\mid q_i\). Their union excludes at most
+\(nT\sum_{m>n}m^{-2}+O_{n,d}(\sqrt T)\) parameters. The coefficient of
+\(T\) is strictly below one by integral comparison.
+
+\newpage
+\heading{6}{Polynomial examples and the growth rate}
+Let \(U=\sum_i u_i\) and take
+\[
+             f(X)=\prod_{s=0}^{d-1}(X+y_*-sU).
+\]
+For each \(a\in\mathcal A\) and each \(q_i\), the factor with \(s=a_i\)
+vanishes at \(y_a-y_*\) modulo \(q_i\), since \(U\equiv u_i\bmod q_i\).
+These factors have distinct roots modulo every prime dividing \(q_i\),
+since each such prime exceeds \(d\) and is coprime to \(u_i\).
+Hence \(\gcd(M,\operatorname{disc} f)=1\).
+\hfill\(\square\)
+
+\lab{Proof of (2).} Fix \(d\ge2\), put \(L=\log(1/\varepsilon)\),
+and let
+\[
+         r=\left\lfloor\frac{\log d}{\varepsilon L}\right\rfloor,
+       \qquad n=\lfloor r/\varepsilon\rfloor .
+\]
+For small enough \(\varepsilon\) we have \(1\le r<n\) and
+\(n\varepsilon\le r<r+1\). From (4) and
+\(\binom n j\le(\mathrm e n/j)^j\),
+\begin{align*}
+ \log N_d(\varepsilon)
+ &\ge n\log d-r\log d-\sum_{j=1}^r j\log(\mathrm e n/j)\\
+ &\ge n\log d-\tfrac12 r(r+1)\log(n/r)-O_d(r^2).
+\end{align*}
+Indeed \(j\log(r/j)\le r/\mathrm e\) for \(1\le j\le r\).
+Since \(\log(n/r)=L+o(1)\), multiplication by
+\(\varepsilon^2 L\) gives (2). The same lower bound holds for the
+supremum restricted to the polynomial examples above.
+\hfill\(\square\)
+
+\lab{A separate example for Poonen's parameters.}
+Take \(M=1141140=4\cdot3\cdot5\cdot7\cdot11\cdot13\cdot19\).
+Allow every residue modulo \(4\) and \(3\). At the five other factors,
+in the order shown, take the lists
+\[
+ \{0,1,2,3\},\quad\{0,2,3,5\},\quad\{0,4,5,10\},\quad
+ \{0,1,2,3\},\quad\{0,9,10,18\}.
+\]
+They give at least 31 solutions below \(\sqrt M\).
+The file \texttt{Example31.lean} certifies \(N_4(1/2)\ge31\).
+
+\heading{}{Sources and scope}
+{\small
+[1] J. Cilleruelo and A. Granville,
+\href{https://arxiv.org/pdf/math/0608109#page=8}{\emph{Lattice points on circles,
+squares in arithmetic progressions and sumsets of squares}} (2006),
+pp.~8--9, Conjectures 10 and 11. The authors credit B. Poonen with
+the \(d=4,\ \varepsilon=1/2\) question in 1995.
+
+[2] OpenAI, \href{https://github.com/openai/math/blob/main/lean/docs/383.md}{Diophantine problems},
+Lean sources, December 2026.
+\href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean#L19-L21}{\texttt{uniformFormsBound}},
+\href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/UniformBound.lean#L45-L62}{statement and quantifiers},
+\href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/LocalLoss.lean#L19-L22}{local losses} and
+\href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Unbounded/ProjectiveRadical.lean}{radical}.
+We isolate (LF) as external input. The deduction above is a paper proof.
+
+[3] V. Guruswami, A. Sahai and M. Sudan,
+\href{https://people.csail.mit.edu/madhu/papers/2000/gss-conf.pdf}{\emph{Soft-decision decoding of Chinese remainder codes}} (2000).
+
+[4] T. Tao and T. Ziegler,
+\href{https://arxiv.org/pdf/1409.1327#page=5}{\emph{Narrow progressions in the primes}},
+Theorem 5, arXiv:1409.1327v2 (2014).
+
+[5] M. Guillabert,
+\href{https://github.com/max-otc/crx-erdos-886/tree/31d5dd97c997752523aa71c154dc4436db5a9fa8}{Lean port of the OpenAI sources} (2026).
+We use the port and adapt norm and grid arguments from his work on
+Erd\H os problem 886. The residue-class argument is given above.}
+\end{document}

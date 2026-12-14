@@ -1,0 +1,13 @@
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.trace
+*.aux
+*.log
+*.out
+*.synctex.gz
+__pycache__/
+.DS_Store
+Thumbs.db
