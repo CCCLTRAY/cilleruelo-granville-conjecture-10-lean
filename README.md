@@ -1,10 +1,10 @@
-# Cilleruelo–Granville Conjecture 10 in Lean 4
+# Cilleruelo–Granville Conjectures 10 and 11 in Lean 4
 
-[Paper (PDF)](paper/crt-agreement.pdf) · [Final theorems](CG10Full.lean) · [Proof](CG10.lean) · [Verification log](verification.txt) · [Related work](RELATED.md) · [中文说明](README.zh-CN.md)
+[Paper (PDF)](paper/crt-agreement.pdf) · [10](CG10Full.lean) · [11](CG11.lean) · [Proof guide](LEAN.md) · [Verification log](verification-extensions.txt) · [Related work](RELATED.md) · [中文说明](README.zh-CN.md)
 
 How many integers in a short interval can survive simultaneous congruence restrictions? At most four allowed residues at each of ten different primes can give over a million possibilities modulo their product. [Cilleruelo and Granville's Conjecture 10](https://arxiv.org/pdf/math/0608109#page=8) asks whether only a bounded number of them can occur together near zero.
 
-**Status.** This repository gives an AI-assisted, Lean-checked proof of Conjecture 10. It uses the [linear forms theorem](OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean) from OpenAI's mathematical work. The final statement has no additional number-theoretic hypothesis. The accompanying research manuscript has not been peer reviewed. We make no priority claim.
+**Status.** The AI-assisted Lean proofs cover Conjectures 10 and 11, weighted partial agreement, ramified polynomial congruences and lower bounds. The upper bounds use the [linear forms theorem](OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean) from OpenAI's mathematical work. Its proof is included. The constructions for the lower bounds use only Mathlib. The manuscript has not been peer reviewed. We make no priority claim.
 
 ## The statement
 
@@ -14,16 +14,31 @@ $$
 \#\{x\in\mathbb Z : 0\le x<M^{1-\varepsilon},\quad x\bmod q\in\Omega(q)\text{ for every } q\parallel M \text{ a prime power}\}\le N(d,\varepsilon).
 $$
 
-The bound is uniform in both $M$ and the choices of residues. The proof gives existence of a constant. Its optimal size remains open.
+The bound is uniform in both $M$ and the choices of residues. Its optimal size remains open.
+
+[Conjecture 11](https://arxiv.org/pdf/math/0608109#page=9) asks for the same conclusion for roots of a monic integer polynomial $f$ of degree $d\ge 2$ modulo $M$. It assumes $p\nmid\operatorname{disc}(f)$ whenever $p^2\mid M$. The constant is independent of the coefficients of $f$. The authors already explain the reduction to Conjecture 10. Our Lean proof includes the discriminant argument and uniqueness of lifts.
 
 | Result | Where to check it |
 |---|---|
 | The original question for prescribed lists | [`CG10.prescribed_residues`](CG10Full.lean) and [`CG10.solutions`](CG10.lean) |
 | Equivalent formulation for an arbitrary finite set | [`CG10.cilleruelo_granville_10`](CG10Full.lean) |
+| Polynomial roots with the original discriminant condition | [`CG11.cilleruelo_granville_11`](CG11.lean) and [local argument](CG11Local.lean) |
+| Partial agreement in arbitrary intervals, with a weighted budget over all prime-power levels | [`Agreement.interval`](AgreementFull.lean) |
+| Polynomial roots with arbitrary ramification, including zero discriminant | [`Ramified.polynomial_interval`](Ramified.lean) |
+| Matching moments for arbitrarily large squarefree moduli | [`Moments.lower_bound_10`](LowerBound.lean) and [`Moments.lower_bound_11`](PolynomialLower.lean) |
+| Growth of both optimal constants | [`Moments.liminf_10` and `Moments.liminf_11`](Optimal.lean) |
 | A lower bound of 31 for $d=4$, $\varepsilon=1/2$ | [`CG10.lower_bound_31`](Example31.lean) |
-| Partial agreement, polynomial congruences and an asymptotic lower bound | [Paper, pp. 1–6](paper/crt-agreement.pdf) · [TeX](paper/crt-agreement.tex) |
 
-The last row consists of paper arguments. The Lean proof addresses Conjecture 10 and the concrete lower bound.
+## How large must the constant be?
+
+Let $N_d(\varepsilon)$ denote either optimal constant. For $d\ge 2$ the Lean proofs give
+
+$$
+\liminf_{\varepsilon\downarrow0}\varepsilon^2 \log(1/\varepsilon)\log N_d(\varepsilon)
+\ \ge\ \frac{(\log d)^2}{2}.
+$$
+
+The [witnesses](Growth.lean) can have arbitrarily large squarefree modulus. For Conjecture 11 they use split monic polynomials whose discriminants are coprime to the modulus. The elementary construction partitions the modulus into $n$ pairwise coprime blocks. Individual blocks can be composite. The extra requirement of exactly $n$ prime factors in [Proposition 3](paper/crt-agreement.tex) remains a paper argument using Tao and Ziegler.
 
 ## Proof idea
 
@@ -35,13 +50,13 @@ With Lean managed by Elan, run these commands from the repository root.
 
 ```sh
 lake exe cache get
-lake build CG10Full Example31
+lake build
 lake env lean Check.lean
-lake env leanchecker -v --fresh CG10Full
+lake env leanchecker -v CG11Local CG11 AgreementForest Agreement AgreementFull RamifiedLocal Ramified Moments SquarefreeBlocks LowerBound PolynomialLower Growth Optimal
 python examples/check_agreement.py
 ```
 
-The local build used Lean 4.35.0-rc2 and the pinned Mathlib revision. The [build notes](LEAN.md) describe the direct Lean compilation used in the recorded run. The [verification log](verification.txt) includes the exact theorem types, the standard axiom lists and a kernel replay of `CG10Full` from an empty environment. A separate `lean4lean` check replayed the core modules against their imports and, separately, the numerical witness.
+The local build used Lean 4.35.0-rc2 and the pinned Mathlib revision. See the [build notes](LEAN.md) and [current checks](verification-extensions.txt) for the direct Lean compilation, statement types, axiom lists and module replays. The [earlier log](verification.txt) records an additional replay of `CG10Full` from an empty environment and separate `lean4lean` checks on the original proof and numerical example.
 
 ## Credit
 

@@ -1,4 +1,4 @@
-# Cilleruelo–Granville Conjecture 10 in Lean
+# Cilleruelo–Granville Conjectures 10 and 11 in Lean
 
 The target is [Conjecture 10, page 8 of the 2006 preprint](https://arxiv.org/pdf/math/0608109#page=8). The statement in [CG10Full.lean](CG10Full.lean) concerns every positive modulus, and every positive real epsilon. It even permits the tables to vary with the modulus. Mathematically the natural numbers in the range ending at the ceiling of the real cutoff are precisely the nonnegative integers strictly below the cutoff.
 
@@ -6,7 +6,7 @@ The target is [Conjecture 10, page 8 of the 2006 preprint](https://arxiv.org/pdf
 * `CG10.cilleruelo_granville_10` uses the equivalent condition that the set of solutions occupies at most d classes at every full prime power dividing the modulus.
 * `CG10.conjecture10` and `CG10.lists` in [CG10.lean](CG10.lean) deliberately expose the input `UniformFormsBound`. The file [CG10Full.lean](CG10Full.lean) supplies its proof from [Bounds.lean](OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean). There is no extra number-theoretic assumption in either final theorem.
 
-The separate [Example31.lean](Example31.lean) verifies a witness at modulus 1,141,140 and proves that every uniform constant for d = 4 and epsilon = 1/2 is at least 31. Its proof uses kernel reduction. The general asymptotic lower bound is a paper result.
+The separate [Example31.lean](Example31.lean) verifies a witness at modulus 1,141,140 and proves that every uniform constant for d = 4 and epsilon = 1/2 is at least 31. The general asymptotic lower bound is proved in [Growth.lean](Growth.lean) and [Optimal.lean](Optimal.lean).
 
 ## Building
 
@@ -14,9 +14,9 @@ Use the Lean version in `lean-toolchain` and a short checkout path. The 646 Lean
 
 ```sh
 lake exe cache get
-lake build CG10Full Example31
+lake build
 lake env lean Check.lean
-lake env leanchecker -v CG10 CG10Full OAI.NumberTheory.Vojta.Unbounded.LinearForms.Bounds
+lake env leanchecker -v CG10 CG10Full CG11Local CG11 AgreementForest Agreement AgreementFull RamifiedLocal Ramified Moments SquarefreeBlocks LowerBound PolynomialLower Growth Optimal Example31
 ```
 
 For a kernel replay in an empty environment, use `lake env leanchecker -v --fresh CG10Full`. This includes imported declarations and takes substantially longer. [verification.txt](verification.txt) records the local checks. Here the compilation used direct invocations of Lean in dependency order, with the pinned Mathlib cache. The Lake configuration is provided for conventional rebuilds.
@@ -27,7 +27,20 @@ For a kernel replay in an empty environment, use `lake env leanchecker -v --fres
 2. `grid` dehomogenizes the exceptional equation and avoids its zero set and collisions. It uses the individual-degree form of the combinatorial Nullstellensatz.
 3. `rad_pay` handles primes away from the modulus. `val_drop` uses the full prime power dividing the modulus. `local_gain` chooses a separate star forest at each finite place.
 4. `total_gain` uses the product formula. `bound_for` applies the height estimate, discarding the nonnegative archimedean gain. The choice of k guarantees k times epsilon is at least d plus four.
-5. The companion paper also discusses partial agreement, polynomial roots and a lower bound. Those extensions are outside the Lean targets in this directory.
+
+## Extensions
+
+* [CG11Local.lean](CG11Local.lean) proves simplicity via a resultant identity, uniqueness of lifts by factoring the difference polynomial, and the prime-power count by injecting into the roots over a finite field. [CG11.lean](CG11.lean) gives the literal filtered range of Conjecture 11. Quantification over the polynomial comes after the choice of the bound.
+* [AgreementForest.lean](AgreementForest.lean) orders the chosen points once. Each point connects to an earlier point at the largest level where both are active and congruent. At each level, only the first point of an occupied class can lose credit. The integer matrix is triangular with unit diagonal entries up to sign. [Agreement.lean](Agreement.lean) sums the inequalities over places. [AgreementFull.lean](AgreementFull.lean) supplies the linear forms bound, then translates back to any integer interval. The parameter $d$ in the budget can be real.
+* [RamifiedLocal.lean](RamifiedLocal.lean) works in the algebraic closure of the p-adics. For the distance $t$ to a closest root it proves $t^d\le |f(x)|_p$ and $t^2|\operatorname{disc}(f)|_p\le |f(x)|_p^2$. The latter uses the product of the derivatives at all roots, counted with multiplicity. [Ramified.lean](Ramified.lean) encodes the ceiling exponent by the equivalent strict test in `lt_depth`. This handles a zero discriminant without an infinite valuation in Lean.
+
+## Lower bounds
+
+* [Moments.lean](Moments.lean) partitions all $d^n$ words by their first $r$ binomial moments. Writing $q_i=A+iR$, $M=\prod q_i$, $Y_j=\sum_i a_i\binom{i}{j}M/q_i$ and $m_j=\sum_i a_i\binom{i}{j}$ gives the exact recurrence $(A+jR)Y_j+(j+1)RY_{j+1}=M m_j$. Subtraction for matching words bounds their diameter.
+* [SquarefreeBlocks.lean](SquarefreeBlocks.lean) sieves the starting point of the progression with step $(4n+d)!$. [LowerBound.lean](LowerBound.lean) uses the exponent gap to absorb the diameter constant. [PolynomialLower.lean](PolynomialLower.lean) builds a split polynomial and verifies separability modulo every prime of the modulus. The conclusion gives arbitrarily large squarefree moduli. Counting exactly $n$ prime factors in Proposition 3 remains outside this formalization.
+* [Growth.lean](Growth.lean) estimates $\binom nk\varepsilon^k\le(1+\varepsilon)^n$ and controls both floors in the parameter choice. The statements `growth_10` and `growth_11` give witnesses for every sufficiently small positive epsilon. These imports use only Mathlib. [Optimal.lean](Optimal.lean) imports the upper bounds to justify the natural-number suprema, then proves the liminf statements in the extended real line.
+
+The [new log](verification-extensions.txt) records the project source hashes, direct compilation with warnings promoted to errors, the declarations in [Check.lean](Check.lean), and module replays in their imported environments.
 
 ## Credit
 

@@ -1,5 +1,5 @@
 name = "CG10"
-defaultTargets = ["CG10Full", "Example31"]
+defaultTargets = ["CG10Full", "CG11", "AgreementFull", "Ramified", "Optimal", "Example31"]
 
 [[require]]
 name = "mathlib"
@@ -18,3 +18,42 @@ name = "CG10Full"
 
 [[lean_lib]]
 name = "Example31"
+
+[[lean_lib]]
+name = "CG11Local"
+
+[[lean_lib]]
+name = "CG11"
+
+[[lean_lib]]
+name = "AgreementForest"
+
+[[lean_lib]]
+name = "Agreement"
+
+[[lean_lib]]
+name = "AgreementFull"
+
+[[lean_lib]]
+name = "RamifiedLocal"
+
+[[lean_lib]]
+name = "Ramified"
+
+[[lean_lib]]
+name = "Moments"
+
+[[lean_lib]]
+name = "SquarefreeBlocks"
+
+[[lean_lib]]
+name = "LowerBound"
+
+[[lean_lib]]
+name = "PolynomialLower"
+
+[[lean_lib]]
+name = "Growth"
+
+[[lean_lib]]
+name = "Optimal"

@@ -74,11 +74,11 @@ we prove, independently of (LF),
 \]
 Pages 5--6 give the construction. All logarithms are natural.
 
-\lab{Formal scope.} The companion Lean proof of Corollary 2 uses the
-proved linear forms theorem in [2,5]. Its final statement
-\texttt{CG10.prescribed\_residues} has no Diophantine hypothesis.
-The partial-agreement theorem, polynomial extension and lower bound
-are given here as paper arguments.
+\lab{Formal scope.} Lean verifies Theorem 1, Conjectures 10 and 11
+and the ramified bound on page 4 using the theorem of [2,5].
+It also verifies (2) and (4) for squarefree moduli built from \(n\)
+coprime blocks. Requiring exactly \(n\) prime factors uses [4]
+in the paper proof only.
 
 \newpage
 \heading{2}{The single Diophantine input}
@@ -354,7 +354,7 @@ Lean sources, December 2026.
 \href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/UniformBound.lean#L45-L62}{statement and quantifiers},
 \href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/LocalLoss.lean#L19-L22}{local losses} and
 \href{https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Unbounded/ProjectiveRadical.lean}{radical}.
-We isolate (LF) as external input. The deduction above is a paper proof.
+The Lean proofs of the upper bounds import this theorem.
 
 [3] V. Guruswami, A. Sahai and M. Sudan,
 \href{https://people.csail.mit.edu/madhu/papers/2000/gss-conf.pdf}{\emph{Soft-decision decoding of Chinese remainder codes}} (2000).

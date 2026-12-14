@@ -1,6 +1,6 @@
-# Cilleruelo–Granville 第 10 号猜想
+# Cilleruelo–Granville 第 10、11 号猜想
 
-[English](README.md) · [论文](paper/crt-agreement.pdf) · [文献核对](RELATED.md) · [核验记录](verification.txt)
+[English](README.md) · [论文](paper/crt-agreement.pdf) · [文献核对](RELATED.md) · [本次核验](verification-extensions.txt) · [第 10 号猜想的早期核验](verification.txt)
 
 2026 年 12 月 15 日 · AI 辅助研究稿
 
@@ -15,6 +15,32 @@ $$
 内满足所有要求的整数不超过 $N$ 个。即使允许余数表随 $M$ 变化，结论也成立。Lean 用自然数 $x<\lceil M^{1-\varepsilon}\rceil$ 精确表示半开区间，包含零。每张表取自然数表示的标准余数即可。实际定理也允许填入不可能命中的超范围数值。
 
 旧稿使用截断 Vojta 不等式处理对角线的交点。新稿只需 [公开的线性形式估计](https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean#L19-L21) 的有理数情形。它在同一批工作中有自己的证明，[接口](https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/UniformBound.lean#L45-L62)允许各个素数独立地选择整数基。我们的最终定理没有把 Vojta、GRH、普通 abc 或这个估计列为假设。此处也不作普通 abc 足以推出本题的断言。
+
+## 第 11 号猜想与加强版
+
+[原文第 9 页](https://arxiv.org/pdf/math/0608109#page=9) 的第 11 号猜想要求对任意 $d\ge2$ 次首一整系数多项式 $f$，统一控制上面区间内满足 $M\mid f(x)$ 的整数个数。只有 $p^2\mid M$ 时，才要求 $p\nmid\operatorname{disc}(f)$。[最终定理](CG11.lean) 保留了这个范围。原作者已指出从第 10 号猜想推导第 11 号猜想的办法。[局部证明](CG11Local.lean) 用结式的贝祖等式证明单根性，再证明同一模 $p$ 的根至多有一个提升。
+
+两个推广也已形式化。
+
+- [加权部分符合定理](AgreementFull.lean) 允许每个整数 $x$ 选择不同的约数 $W(x)\mid M$。在模 $p^j$ 这一层，只统计满足 $p^j\mid W(x)$ 的点所占据的余数个数 $r_{p,j}$。若 $\sum_{p,j}r_{p,j}\log p\le d\log M$，那么任意连续 $H$ 个整数里满足 $W(x)\ge H M^\eta$ 的点数只依赖于 $d,\eta$。这里 $\eta>0$。
+- [允许任意分歧的多项式定理](Ramified.lean) 允许判别式与模数有公因子，也允许判别式为零。令 $e=v_p(M)$，把每个 $p^e$ 换成 $p^{\lceil\max(e/d,\,e-v_p(\operatorname{disc}f)/2)\rceil}$，所得乘积记为 $B$。任意平移后的半开区间 $[a,a+B^{1-\varepsilon})$ 中，原同余式的解数有统一上界。证明利用 [代数闭包中的 $p$ 进距离](RamifiedLocal.lean)。
+
+## 统一常数至少有多大
+
+对第 10、11 号猜想分别记最小统一上界为 $N_d(\varepsilon)$。当 $d\ge 2$ 时，两者都满足
+
+$$
+\liminf_{\varepsilon\downarrow0}\varepsilon^2\log(1/\varepsilon)\log N_d(\varepsilon)
+\ \ge\ \tfrac12(\log d)^2 .
+$$
+
+[最优常数的定义与两个极限下界](Optimal.lean) 直接对应论文公式 (2)。[有限构造](LowerBound.lean) 证明，只要 $n\varepsilon<r+1$，就能选到任意大的无平方因子模数，解数至少为
+
+$$
+\frac{d^n}{\prod_{j=1}^{r}\left(1+(d-1)\binom{n}{j}\right)} .
+$$
+
+[多项式构造](PolynomialLower.lean) 还保证可以取在整数上完全分裂的首一多项式，其判别式与整个模数互素。[渐近估计](Growth.lean) 和构造本身只依赖 Mathlib。[初等筛法](SquarefreeBlocks.lean) 保证模数无平方因子，构造时的 $n$ 个互素因子块可以是合数。论文命题 3 进一步要求模数恰有 $n$ 个素因子，这项附加条件仍由论文引用的 Tao–Ziegler 定理处理。
 
 ## 为什么能得到常数界
 
@@ -61,4 +87,4 @@ $$
 - [CG10.lean](CG10.lean) 证明从线性形式估计到原题的推导。[CG10Full.lean](CG10Full.lean) 引入该估计的证明，得到两条不带额外数论假设的定理。[核验记录](verification.txt) 含实际类型和依赖检查。
 - 外部代码来自 OpenAI 数学库，采用 [Max Guillabert 为 Erdős 第 886 题移植的版本](https://github.com/max-otc/crx-erdos-886/tree/31d5dd97c997752523aa71c154dc4436db5a9fa8)。沿用了其中的线性形式定理，改写了基变换、选点、范数处理的若干步骤。第 886 题的结论没有作为输入。依赖的版本、许可证、来源与移植说明见 [NOTICE](NOTICE) 和 [OAI/PATCHES.md](OAI/PATCHES.md)。
 - [检查脚本](examples/check_agreement.py) 使用 Python 标准库，执行 `python examples/check_agreement.py` 即可核验 [两个整数例子](examples/crt-certificates.json)、31 个解的例子及 84,296 组森林计算。它不承担一般定理的证明。
-- [英文稿](paper/crt-agreement.pdf) 中的加强版、第 11 号猜想和渐近下界还没有做 Lean 形式化。原题的证明给出统一常数的存在性，目前没有实用的上界数值。
+- [本次核验记录](verification-extensions.txt) 包含各模块哈希、编译结果、定理类型、公理清单和重放记录。新模块在已导入依赖的环境里重放。上界证明给出常数的存在性，目前没有实用的上界数值。

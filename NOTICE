@@ -1,13 +1,14 @@
 This directory contains a Lean formalization for Cilleruelo and Granville,
-Conjecture 10 (2006). The additions in CG10.lean, CG10Full.lean, Check.lean and Example31.lean are
-provided under the Apache License, Version 2.0.
+Conjectures 10 and 11 (2006), extensions and lower bounds. The Lean files
+at the project root are provided under the Apache License, Version 2.0.
 
 Portions of the proof in CG10.lean are changed adaptations of OpenAI's
 OAI.NumberTheory.Vojta.Unbounded.LinearForms.JointRadicalBound (frame
 matrices and the affine chart) and Max Guillabert's Derivations.lean in
 crx-erdos-886 (rational norms and grid argument). The idempotent index
 maps, congruence bounds, local selection and CG10 application are specific
-to the present argument.
+to the present argument. Agreement.lean and AgreementFull.lean adapt
+parts of those calculations to the weighted setting.
 
 The unmodified OAI/ subtree and build pins come from
 https://github.com/max-otc/crx-erdos-886/tree/31d5dd97c997752523aa71c154dc4436db5a9fa8

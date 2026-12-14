@@ -1,0 +1,255 @@
+Cilleruelo–Granville 10 and 11 | verification on 2026-12-15 (UTC+8)
+Direct compilation in dependency order. Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55.
+Imported the rebuilt OAI modules. LEAN_PATH includes the project and dependency build directories.
+The replay below uses imported environments. See verification.txt for the earlier empty-environment CG10Full replay.
+
+$ lean --version
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+exit 0   0.1s
+
+SHA-256 of the files used in this run
+
+99cfd49640a152cf75232e7f6038c9f53322e290e069cc6fb54762f6f3c90f9b  Agreement.lean
+0432e6ef9c5c34245657d0a5c101099e4d53c09bb6ddd5f0f1d4995dbab858df  AgreementForest.lean
+01af247d169e63a1b97f56c7bbd72a57bd6a38348ba721c5999039bc935a3018  AgreementFull.lean
+56a5c26d4b3b214d4affd9832209b0846cd385e0069da29811dea75d8713be91  CG10.lean
+2c4b895cb7911c344aa0aa21e6c629ef2afd5c3c0aae2186c17d53cb4136757d  CG10Full.lean
+c18e6f331b54b25fd8c0d22fb151eac9861a91d927868771c8681fd6a9245f97  CG11.lean
+de0c03e10cdee997cf9c60a2df87364d6ea66863cce68e18e3dc56534a5d92fd  CG11Local.lean
+c8d0be458ecc4ff1fd2ab30b476517d675fda30520f65d78b971a5be28772e48  Check.lean
+bc884e356dd2ec04f1e2f43f253720d03bdaa04996a5da31c7bb441ebc78f5e0  Example31.lean
+7ca5c8ff6e3a0f19fa69c68ecebd70abf8ff7db3ac180e8712d1ec9fb191dec2  Growth.lean
+95fb51e71b4d44883d89727aa99af8b98dea72e0415a849d77bf46c74b34cf78  LowerBound.lean
+0a12fb2def5721637a8b10eb8ab3a78fa026de8ab532ad5ba8c84b6e32badd72  Moments.lean
+609aa3a7e8edd658f0d207ac2958fdfe77dda40d8ec95f96532392cb1bf6fcbe  Optimal.lean
+36e78ce7c1589183d16b3b6324458c6cecc30d2dabe2c15895b291ac8da47efb  PolynomialLower.lean
+07135b1b8e20a137db982f39c04f0dc871ea4d33f6c78849fd951fd6b4c94954  Ramified.lean
+b77f358e433cc77c5394bca0a443371011475174da204001ef4fb6a227c238c3  RamifiedLocal.lean
+654f584c2c91b9282508d9593ac580a5535790c3b89a499549b55fdcfd9bc018  SquarefreeBlocks.lean
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/CG10.olean CG10.lean
+'CG10.conjecture10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CG10.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0   4.1s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/CG10Full.olean CG10Full.lean
+'OAI.NumberTheory.Vojta.Unbounded.LinearForms.uniformFormsBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CG10.cilleruelo_granville_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CG10.prescribed_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0   3.7s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/CG11Local.olean CG11Local.lean
+exit 0   2.3s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/CG11.olean CG11.lean
+'CG11.cilleruelo_granville_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0   3.7s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/AgreementForest.olean AgreementForest.lean
+exit 0   1.9s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/Agreement.olean Agreement.lean
+exit 0   3.3s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/AgreementFull.olean AgreementFull.lean
+'Agreement.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agreement.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0   5.0s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/RamifiedLocal.olean RamifiedLocal.lean
+exit 0   2.4s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/Ramified.olean Ramified.lean
+'Ramified.polynomial_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0   4.4s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/Moments.olean Moments.lean
+exit 0   2.6s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/SquarefreeBlocks.olean SquarefreeBlocks.lean
+exit 0   4.3s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/LowerBound.olean LowerBound.lean
+'Moments.lower_bound_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0   2.2s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/PolynomialLower.olean PolynomialLower.lean
+'Moments.lower_bound_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0   2.3s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/Growth.olean Growth.lean
+'Moments.growth_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.growth_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0   2.7s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/Optimal.olean Optimal.lean
+'Moments.liminf_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.liminf_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0   4.1s
+
+$ lean -DwarningAsError=true -o .lake/build/lib/lean/Example31.olean Example31.lean
+'CG10.witness31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CG10.lower_bound_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0   3.2s
+
+$ lean -DwarningAsError=true Check.lean
+def CG10.solutions : ℕ → ℝ → (ℕ → Finset ℕ) → Finset ℕ :=
+fun m ε Ω =>
+  {x ∈ Finset.range ⌈↑m ^ (1 - ε)⌉₊ |
+    ∀ (p : ℕ), Nat.Prime p → p ∣ m → x % p ^ m.factorization p ∈ Ω (p ^ m.factorization p)}
+CG10.prescribed_residues (d : ℕ) (ε : ℝ) (he : 0 < ε) :
+  ∃ N,
+    ∀ (m : ℕ),
+      m ≠ 0 →
+        ∀ (Ω : ℕ → Finset ℕ),
+          (∀ (p : ℕ), Nat.Prime p → p ∣ m → (Ω (p ^ m.factorization p)).card ≤ d) → (CG10.solutions m ε Ω).card ≤ N
+CG10.cilleruelo_granville_10 (d : ℕ) (ε : ℝ) (he : 0 < ε) :
+  ∃ N,
+    ∀ (m : ℕ),
+      m ≠ 0 →
+        ∀ (S : Finset ℕ),
+          (∀ x ∈ S, ↑x < ↑m ^ (1 - ε)) →
+            (∀ (p : ℕ), Nat.Prime p → p ∣ m → (Finset.image (fun x => x % p ^ m.factorization p) S).card ≤ d) →
+              S.card ≤ N
+'OAI.NumberTheory.Vojta.Unbounded.LinearForms.uniformFormsBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CG10.cilleruelo_granville_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CG10.prescribed_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CG11.cilleruelo_granville_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agreement.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramified.polynomial_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.lower_bound_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.lower_bound_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.growth_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.growth_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.liminf_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.liminf_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+CG11.cilleruelo_granville_11 (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (he : 0 < ε) :
+  ∃ N,
+    ∀ (m : ℕ),
+      m ≠ 0 →
+        ∀ (f : Polynomial ℤ),
+          f.Monic →
+            f.natDegree = d →
+              (∀ (p : ℕ), Nat.Prime p → p ^ 2 ∣ m → ¬↑p ∣ f.discr) →
+                {x ∈ Finset.range ⌈↑m ^ (1 - ε)⌉₊ | ↑m ∣ Polynomial.eval (↑x) f}.card ≤ N
+def Agreement.intervalBudget : Finset ℤ → (ℤ → ℕ) → ℕ → ℝ :=
+fun I w m =>
+  ∑ p ∈ m.primeFactors,
+    ↑(∑ j ∈ Finset.range (m.factorization p),
+          (Finset.image (fun x => x % ↑(p ^ (j + 1))) ({x ∈ I | j < (w x).factorization p})).card) *
+      Real.log ↑p
+Agreement.interval (d η : ℝ) (he : 0 < η) :
+  ∃ N,
+    ∀ (m : ℕ),
+      m ≠ 0 →
+        ∀ (a : ℤ) (H : ℕ),
+          0 < H →
+            ∀ (w : ℤ → ℕ),
+              (∀ y ∈ Finset.Ico a (a + ↑H), w y ∣ m) →
+                Agreement.intervalBudget (Finset.Ico a (a + ↑H)) w m ≤ d * Real.log ↑m →
+                  {y ∈ Finset.Ico a (a + ↑H) | ↑H * ↑m ^ η ≤ ↑(w y)}.card ≤ N
+def Ramified.reduced : Polynomial ℤ → ℕ → ℕ :=
+fun f m => ∏ p ∈ m.primeFactors, p ^ Ramified.depth f.natDegree (m.factorization p) p f.discr
+Ramified.lt_depth {d e p k : ℕ} {D : ℤ} : k < Ramified.depth d e p D ↔ k < e ∧ (k * d < e ∨ ¬↑p ^ (2 * (e - k)) ∣ D)
+Ramified.polynomial_interval (d : ℕ) (hd : 0 < d) (ε : ℝ) (he : 0 < ε) :
+  ∃ N,
+    ∀ (m : ℕ),
+      m ≠ 0 →
+        ∀ (f : Polynomial ℤ),
+          f.Monic →
+            f.natDegree = d →
+              ∀ (a : ℤ),
+                {y ∈ Finset.Ico a (a + ↑⌈↑(Ramified.reduced f m) ^ (1 - ε)⌉₊) | ↑m ∣ Polynomial.eval y f}.card ≤ N
+def Moments.boxes : ℕ → ℕ → ℕ → ℕ :=
+fun n d r => ∏ j ∈ Finset.range r, ((d - 1) * n.choose (j + 1) + 1)
+Moments.lower_bound_10 {n d r : ℕ} {ε : ℝ} (hn : 0 < n) (hd : 0 < d) (he : 0 < ε) (hex : ↑n * ε < ↑r + 1) (B : ℕ) :
+  ∃ m S,
+    B < m ∧
+      Squarefree m ∧
+        (∀ x ∈ S, ↑x < ↑m ^ (1 - ε)) ∧
+          (∀ (p : ℕ), Nat.Prime p → p ∣ m → (Finset.image (fun x => x % p ^ m.factorization p) S).card ≤ d) ∧
+            d ^ n ≤ Moments.boxes n d r * S.card
+Moments.lower_bound_11 {n d r : ℕ} {ε : ℝ} (hn : 0 < n) (hd : 0 < d) (he : 0 < ε) (hex : ↑n * ε < ↑r + 1) (B : ℕ) :
+  ∃ m f,
+    B < m ∧
+      Squarefree m ∧
+        f.Monic ∧
+          f.natDegree = d ∧
+            (∃ u, f = ∏ i, (Polynomial.X - Polynomial.C (u i))) ∧
+              (∀ (p : ℕ), Nat.Prime p → p ∣ m → ¬↑p ∣ f.discr) ∧
+                d ^ n ≤ Moments.boxes n d r * {x ∈ Finset.range ⌈↑m ^ (1 - ε)⌉₊ | ↑m ∣ Polynomial.eval (↑x) f}.card
+Moments.growth_10 {d : ℕ} (hd : 2 ≤ d) {c : ℝ} (hc : c < Real.log ↑d ^ 2 / 2) :
+  ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∀ (B : ℕ),
+      ∃ m S,
+        B < m ∧
+          Squarefree m ∧
+            (∀ x ∈ S, ↑x < ↑m ^ (1 - ε)) ∧
+              (∀ (p : ℕ), Nat.Prime p → p ∣ m → (Finset.image (fun x => x % p ^ m.factorization p) S).card ≤ d) ∧
+                c < ε ^ 2 * Real.log (1 / ε) * Real.log ↑S.card
+Moments.growth_11 {d : ℕ} (hd : 2 ≤ d) {c : ℝ} (hc : c < Real.log ↑d ^ 2 / 2) :
+  ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∀ (B : ℕ),
+      ∃ m f,
+        B < m ∧
+          Squarefree m ∧
+            f.Monic ∧
+              f.natDegree = d ∧
+                (∃ u, f = ∏ i, (Polynomial.X - Polynomial.C (u i))) ∧
+                  (∀ (p : ℕ), Nat.Prime p → p ∣ m → ¬↑p ∣ f.discr) ∧
+                    c <
+                      ε ^ 2 * Real.log (1 / ε) *
+                        Real.log ↑{x ∈ Finset.range ⌈↑m ^ (1 - ε)⌉₊ | ↑m ∣ Polynomial.eval (↑x) f}.card
+def Moments.counts10 : ℕ → ℝ → Set ℕ :=
+fun d ε =>
+  {k |
+    ∃ m S,
+      m ≠ 0 ∧
+        (∀ x ∈ S, ↑x < ↑m ^ (1 - ε)) ∧
+          (∀ (p : ℕ), Nat.Prime p → p ∣ m → (Finset.image (fun x => x % p ^ m.factorization p) S).card ≤ d) ∧
+            k = S.card}
+def Moments.counts11 : ℕ → ℝ → Set ℕ :=
+fun d ε =>
+  {k |
+    ∃ m f,
+      m ≠ 0 ∧
+        f.Monic ∧
+          f.natDegree = d ∧
+            (∀ (p : ℕ), Nat.Prime p → p ^ 2 ∣ m → ¬↑p ∣ f.discr) ∧
+              k = {x ∈ Finset.range ⌈↑m ^ (1 - ε)⌉₊ | ↑m ∣ Polynomial.eval (↑x) f}.card}
+def Moments.N10 : ℕ → ℝ → ℕ :=
+fun d ε => sSup (Moments.counts10 d ε)
+def Moments.N11 : ℕ → ℝ → ℕ :=
+fun d ε => sSup (Moments.counts11 d ε)
+Moments.liminf_10 {d : ℕ} (hd : 2 ≤ d) :
+  ↑(Real.log ↑d ^ 2 / 2) ≤
+    Filter.liminf (fun ε => ↑(ε ^ 2 * Real.log (1 / ε) * Real.log ↑(Moments.N10 d ε))) (nhdsWithin 0 (Set.Ioi 0))
+Moments.liminf_11 {d : ℕ} (hd : 2 ≤ d) :
+  ↑(Real.log ↑d ^ 2 / 2) ≤
+    Filter.liminf (fun ε => ↑(ε ^ 2 * Real.log (1 / ε) * Real.log ↑(Moments.N11 d ε))) (nhdsWithin 0 (Set.Ioi 0))
+exit 0   4.2s
+
+$ leanchecker -v CG10 CG10Full CG11Local CG11 AgreementForest Agreement AgreementFull RamifiedLocal Ramified Moments SquarefreeBlocks LowerBound PolynomialLower Growth Optimal Example31
+replaying Example31
+replaying Optimal
+replaying Growth
+replaying PolynomialLower
+replaying LowerBound
+replaying SquarefreeBlocks
+replaying Moments
+replaying Ramified
+replaying RamifiedLocal
+replaying AgreementFull
+replaying Agreement
+replaying AgreementForest
+replaying CG11
+replaying CG11Local
+replaying CG10Full
+replaying CG10
+exit 0   42.5s
+
+All listed checks passed.
