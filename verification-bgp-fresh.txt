@@ -1,0 +1,19 @@
+Additional kernel replay of Squares.BGP on 2026-12-15
+
+Checked sources at e63d010b47859986e88e089a9acfb6596a6f0a9b.
+See verification-combined.txt for the source hashes, compilation order, dependency
+pin, statement types, axiom checks and imported-environment replays.
+Lean 4.35.0-rc2, x86_64-unknown-linux-gnu.
+
+With the same compiled modules and LEAN_PATH as the combined verification,
+the command below was run under a timed Python subprocess. The time and
+maximum resident set size (KiB) are for the enclosing process and its child.
+
+$ leanchecker --fresh Squares.BGP
+Elapsed 1457.32 maxRSS 5476268
+exit 0
+
+This fresh replay includes the imports of Squares.BGP. Branches used only
+for the reverse construction and limits have their own module checks in
+verification-combined.txt. For a Lake build, the equivalent invocation is
+lake env leanchecker --fresh Squares.BGP
