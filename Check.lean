@@ -3,6 +3,7 @@ import CG11
 import AgreementFull
 import Ramified
 import Optimal
+import Squares
 
 #print CG10.solutions
 #check CG10.prescribed_residues
@@ -38,3 +39,40 @@ import Optimal
 #print Moments.N11
 #check Moments.liminf_10
 #check Moments.liminf_11
+
+#print Squares.h
+#print Squares.hits
+#print Squares.Q
+#print Squares.Tie
+#print Squares.ExactOn
+#print Squares.BGP
+#print Squares.Two
+#print Squares.Short
+#print Squares.BothLarge
+#print Squares.EitherLarge
+#print Squares.counts
+#print Squares.K
+#print Squares.listRate
+#print Squares.heightRate
+#check Squares.forward
+#check Squares.reverse_transfer
+#check Squares.finiteness_iff
+#check Squares.comparison
+#check Squares.quadratic_constants
+#check Squares.rates
+#check Squares.threshold_lower
+#check Squares.near_heights
+#check Squares.quadratic_height
+#check Squares.exact_all
+#check Squares.bombieri_granville_pintz
+#print axioms Squares.forward
+#print axioms Squares.reverse_transfer
+#print axioms Squares.finiteness_iff
+#print axioms Squares.comparison
+#print axioms Squares.quadratic_constants
+#print axioms Squares.rates
+#print axioms Squares.threshold_lower
+#print axioms Squares.near_heights
+#print axioms Squares.quadratic_height
+#print axioms Squares.exact_all
+#print axioms Squares.bombieri_granville_pintz

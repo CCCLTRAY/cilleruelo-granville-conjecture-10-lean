@@ -1,4 +1,4 @@
-# Cilleruelo–Granville Conjectures 10 and 11 in Lean
+# Congruences and squares in Lean
 
 The target is [Conjecture 10, page 8 of the 2006 preprint](https://arxiv.org/pdf/math/0608109#page=8). The statement in [CG10Full.lean](CG10Full.lean) concerns every positive modulus, and every positive real epsilon. It even permits the tables to vary with the modulus. Mathematically the natural numbers in the range ending at the ceiling of the real cutoff are precisely the nonnegative integers strictly below the cutoff.
 
@@ -8,6 +8,12 @@ The target is [Conjecture 10, page 8 of the 2006 preprint](https://arxiv.org/pdf
 
 The separate [Example31.lean](Example31.lean) verifies a witness at modulus 1,141,140 and proves that every uniform constant for d = 4 and epsilon = 1/2 is at least 31. The general asymptotic lower bound is proved in [Growth.lean](Growth.lean) and [Optimal.lean](Optimal.lean).
 
+## From two residues to exact extremizers
+
+[Squares.lean](Squares.lean) imports the two endpoints. [BGP](Squares/BGP.lean) imports CG10Full and the forward comparison. Here `quadratic_height` discharges `Height 2 1 L` before invoking `exact_of_estimates`. The latter is the reduction of the [earlier squares repository](https://github.com/CCCLTRAY/squares-in-progressions-lean/tree/df4d61ab36473f930eec3f66c7d6a05b41a25582), ported to the current Lean version. No five-node estimate or additional hypothesis occurs in `exact_all`.
+
+[Forward](Squares/Forward.lean) and [Reverse](Squares/Reverse.lean) import only local arithmetic and Mathlib. The reverse argument uses [Normalize](Squares/Normalize.lean) to divide out the common scale and [Center](Squares/Center.lean) to realize the surviving points as square roots in a primitive progression. [Threshold](Squares/Threshold.lean) uses Optimal for the suprema. It proves both boundedness statements before taking natural suprema. [Rates](Squares/Rates.lean) places the factor four inside the extended-real limits on the list side.
+
 ## Building
 
 Use the Lean version in `lean-toolchain` and a short checkout path. The 646 Lean source files in `OAI/` are included. Mathlib is pinned by the manifest and fetched separately. From this directory, the usual Lake commands are
@@ -16,7 +22,7 @@ Use the Lean version in `lean-toolchain` and a short checkout path. The 646 Lean
 lake exe cache get
 lake build
 lake env lean Check.lean
-lake env leanchecker -v CG10 CG10Full CG11Local CG11 AgreementForest Agreement AgreementFull RamifiedLocal Ramified Moments SquarefreeBlocks LowerBound PolynomialLower Growth Optimal Example31
+lake env leanchecker -v CG10 CG10Full CG11Local CG11 AgreementForest Agreement AgreementFull RamifiedLocal Ramified Moments SquarefreeBlocks LowerBound PolynomialLower Growth Optimal Example31 Squares.Positions Squares.Windows Squares.Counting Squares.Descent Squares.Reduction Squares.Local Squares.RootBounds Squares.Lists Squares.Forward Squares.BGP Squares.Normalize Squares.Center Squares.Reverse Squares.Threshold Squares.Rates Squares
 ```
 
 For a kernel replay in an empty environment, use `lake env leanchecker -v --fresh CG10Full`. This includes imported declarations and takes substantially longer. [verification.txt](verification.txt) records the local checks. Here the compilation used direct invocations of Lean in dependency order, with the pinned Mathlib cache. The Lake configuration is provided for conventional rebuilds.

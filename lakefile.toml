@@ -1,5 +1,5 @@
 name = "CG10"
-defaultTargets = ["CG10Full", "CG11", "AgreementFull", "Ramified", "Optimal", "Example31"]
+defaultTargets = ["CG10Full", "CG11", "AgreementFull", "Ramified", "Optimal", "Example31", "Squares"]
 
 [[require]]
 name = "mathlib"
@@ -57,3 +57,6 @@ name = "Growth"
 
 [[lean_lib]]
 name = "Optimal"
+
+[[lean_lib]]
+name = "Squares"

@@ -1,8 +1,14 @@
-# Cilleruelo–Granville 第 10、11 号猜想
+# 短区间同余与等差数列中的平方数
 
 [English](README.md) · [论文](paper/crt-agreement.pdf) · [文献核对](RELATED.md) · [本次核验](verification-extensions.txt) · [第 10 号猜想的早期核验](verification.txt)
 
 2026 年 12 月 15 日 · AI 辅助研究稿
+
+## BGP 猜想与双向定量等价
+
+[主定理](Squares/BGP.lean)给出 [Bombieri、Granville 和 Pintz 1992 年猜想](https://dms.umontreal.ca/~andrew/PDF/SquaresinAPs.pdf)的充分大长度版本，包含所有正公差和任意整数首项，并且分类全部极值数列。没有给出显式起点，未解决每一个 $N\ge6$ 的版本。选取 $h_k<N\le h_{k+1}$，其中 $h_{2b}=b(3b+1)/2$，$h_{2b+1}=(b+1)(3b+2)/2$。最大值是 $k+1$。所有取等情形为 $(q,a)=z^2(24,1+24r)$，$z$ 为正整数，且 $h_k-N+1\le r\le0$，或 $r=1$ 且 $N=h_{k+1}$。
+
+[正向估计](Squares/Forward.lean)把本原数列中的平方根平移到短区间。[反向构造](Squares/Reverse.lean)从任意双余数例子中保留至少十六分之一的点，构造首项和公差同时很大的本原数列。[常数定理](Squares/Threshold.lean)同时证明两个猜想在二次情形下的最佳常数相等。[增长率](Squares/Rates.lean)给出上下极限的精确比例与高度门槛的渐近下界。见[合并核验记录](verification-combined.txt)。
 
 ## 结论与依赖
 
