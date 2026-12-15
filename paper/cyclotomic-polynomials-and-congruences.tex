@@ -1,0 +1,970 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=28mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{link}{HTML}{065A62}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,hypertexnames=false]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={Cyclotomic Polynomials, Equal Moments and Congruences in Short Intervals}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape Cyclotomic polynomials, equal moments and congruences}
+\fancyhead[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\dd}{\delta}
+\newcommand{\Ka}{K_{\cap}}
+\newcommand{\Ko}{K_{\cup}}
+\newcommand{\Ca}{C_2}
+\newcommand{\epsplus}{\varepsilon_{+}}
+\newcommand{\epsminus}{\varepsilon_{-}}
+\newcommand{\ltag}[1]{\texttt{\small #1}}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\disc}{disc}
+\newcommand{\repo}{https://github.com/CCCLTRAY/cilleruelo-granville-conjecture-10-lean}
+\newcommand{\rev}{199fc9aa5e1d8545b7fe0142a93f75f652882004}
+\newcommand{\code}[2]{\href{\repo/blob/\rev/#1}{\ltag{#2}}}
+\newcommand{\source}[2]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/#1.lean}{\ltag{#2}}}
+\newcommand{\e}{\varepsilon}
+\newcommand{\V}{\mathcal V}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Sset}{\mathcal S}
+\DeclareMathOperator{\Disc}{disc}
+\DeclareMathOperator{\Res}{Res}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Cyclotomic Polynomials, Equal Moments\\[3pt]
+and Congruences in Short Intervals\par}
+\medskip
+{\small Research draft \quad 15 December 2026}
+\end{center}
+
+\begin{abstract}
+How many integers in $[0,M^{1-\e})$ can occupy at most $d$ residue
+classes modulo each full prime power dividing $M$? For fixed $d\ge2$
+we prove that the logarithm of the optimal uniform constant grows
+at least as fast as a positive multiple of
+$\log\log(1/\e)/(\e^2\log(1/\e))$. The construction works with
+squarefree moduli and split polynomials of degree $d$.
+We count vectors of binomial moments by reducing digit polynomials
+modulo products of cyclotomic polynomials. The resultants between
+neighbouring orders lead to a weighted quadratic form on squarefree
+integers. When $M$ has exactly $n$ prime factors we also obtain
+matching bounds up to constants throughout $0<n\e\le2$.
+\end{abstract}
+
+\noindent{\small\textbf{2020 Mathematics Subject Classification.}
+Primary 11A07, 11C08. Secondary 11B13, 11B25.}
+
+\section{The size of the congruence bounds}
+A list of $d$ admissible classes at each of $n$ distinct primes
+allows as many as $d^n$ combinations. The Chinese remainder theorem
+counts them in a full period. How many combinations can occur close
+to zero? The answer depends both on the length of the interval and
+on how many primes we allow.
+
+Fix an integer $d\ge2$ and $0<\e<1$. For each $M\ge2$ consider
+sets of integers in the interval
+\begin{equation}\label{short}
+                         0\le x<M^{1-\e}
+\end{equation}
+occupying at most $d$ residue classes modulo each $p^a\parallel M$.
+Let $C_d(\e)$ be the supremum of their cardinalities over all such
+sets and all $M$. Let $P_d(\e)$ be the analogous supremum for the
+roots of $f(x)\equiv0\bmod M$ in \eqref{short}, over all monic
+$f\in\Z[X]$ of degree $d$ with $p^2\mid M\Rightarrow p\nmid\Disc f$.
+By the root bound modulo primes and unique lifting of simple roots,
+$P_d(\e)\le C_d(\e)$.
+
+Cilleruelo and Granville \cite[Conjectures 10 and 11]{CG} asked for
+bounds independent of $M$. We take $d$ to be the degree in their
+polynomial question. A companion paper \cite[Theorem~5]{first}
+derives finiteness from a uniform linear forms estimate. The lower
+bounds here use no such input. All logarithms are natural. Write
+\[
+       H(t)=\frac{\log\log(1/t)}{t^2\log(1/t)}
+       \qquad (0<t<\mathrm e^{-1}).
+\]
+\begin{theorem}\label{main}
+For $U_d=C_d$ or $P_d$, with $\gamma$ Euler's constant,
+\[
+       \liminf_{\e\downarrow0}\frac{\log U_d(\e)}{H(\e)}
+                  \ge\frac{\mathrm e^\gamma}{4}(\log d)^2 .
+\]
+This bound holds even for arbitrarily large squarefree moduli
+and split polynomials with discriminant coprime to the modulus.
+\end{theorem}
+
+The earlier combined draft \cite[Theorem~6]{draft} obtained the
+scale $1/(\e^2\log(1/\e))$ by matching moments of digit strings.
+Theorem~\ref{main} therefore rules out the upper bound
+$\log C_d(\e)\ll_d1/(\e^2\log(1/\e))$ asked about in (19) of that
+draft, already for $d=2$.
+
+\subsection{What the digits record}
+For $a=(a_0,\ldots,a_{n-1})\in\{0,\ldots,d-1\}^n$ put
+$A_a(X)=\sum_{i=0}^{n-1}a_iX^i$. Let $\V_d(n,r)$ be the set of vectors
+\[
+ \left(\sum_{i=0}^{n-1} a_i\binom ij\right)_{0\le j<r}.
+\]
+These are the first $r$ Taylor coefficients of $A_a$ at $1$.
+\begin{theorem}\label{count}
+Uniformly for integers $r^2\le n\le r^2\log r$ as $r\to\infty$,
+\[
+    \log|\V_d(n,r)|\le
+       (\mathrm e^{-\gamma}+o_d(1))\,r^2\,\frac{\log r}{\log\log r}.
+\]
+\end{theorem}
+
+Counting each moment separately gives a bound of order $r^2\log r$
+for the logarithm. We count remainders modulo a product of
+cyclotomic polynomials in Section~\ref{sec:det}. Their resultants couple the
+multiplicities at $j$ and $jp$. Sections~\ref{sec:graph}--\ref{sec:en} use this coupling
+to save a factor of $\log\log r$. By pigeonholing, a small number of vectors
+forces many words to agree in their first $r$ moments. For primes in a narrow arithmetic progression, the first
+$r$ terms of the reciprocal expansion then agree as well. This
+produces a cluster of roots in a short interval.
+
+\subsection{A prescribed number of prime factors}
+Write $\omega(M)$ for the number of distinct prime factors of $M$.
+Let $T_d(n,\ee)$ denote $C_d(\ee)$ restricted to $\omega(M)=n$,
+and $T_d^{\rm pol}(n,\ee)$ for $P_d(\ee)$ with the same restriction.
+Thus
+\[
+ T_d^{\rm pol}(n,\ee)\le T_d(n,\ee)\le d^n.
+\]
+The last inequality holds because the interval is shorter than $M$.
+The next result describes a range in which the two logarithms are
+asymptotic to the logarithm of this trivial upper bound.
+
+\begin{theorem}\label{scale}
+Let $T=T_d(n,\e)$ or $T_d^{\rm pol}(n,\e)$. Suppose
+$\e\downarrow0$ and $n\to\infty$. If $n=o(H(\e))$ then
+$\log T\sim n\log d$. If $n/H(\e)\to\alpha\in(0,\infty)$ then
+\[
+ \max_{0\le b\le\alpha}(b\log d-\mathrm e^{-\gamma}b^2)
+    \le\liminf\frac{\log T}{H(\e)}
+    \le\limsup\frac{\log T}{H(\e)}
+    \le\alpha\log d .
+\]
+\end{theorem}
+
+For small values of $n\e$ we can bound the counts themselves up to
+a factor depending only on $d$. The exact transition at $n\e=1$
+comes from the loss of a single coordinate.
+
+\begin{theorem}\label{fewprimes}
+Let $n\ge1$ and $0<\ee<1$. Let $T$ denote either $T_d(n,\ee)$ or
+$T_d^{\rm pol}(n,\ee)$. Then
+\[
+ \begin{array}{lll}
+ T=d^n &\quad& n\ee<1,\\
+ T=d^{n-1} && n\ee=1,\\[2pt]
+ T\asymp_d d^n(1+n-1/\ee)^{-1/2} && 1<n\ee\le2.
+ \end{array}
+\]
+The upper estimate in the last line holds for every $n\ee>1$.
+More generally, for each positive integer $r$ and $\eta>0$,
+\[
+         n\ee\ge r+\eta
+       \quad\Longrightarrow\quad
+         T\ll_{d,r,\eta} d^n n^{-r/2}.
+\]
+\end{theorem}
+
+\newpage
+\section{From equal moments to congruences}\label{transfer}
+Let $B_d(n,r)$ be the largest number of words with the same first
+$r$ binomial moments. In particular $B_d(n,0)=d^n$.
+
+\subsection{An elementary construction with digits}
+Let $q_0,\ldots,q_{n-1}>1$ be pairwise coprime integers whose prime
+factors exceed $d$. Define
+\[
+ M=\prod_{i=0}^{n-1}q_i,\qquad u_i=M/q_i,\qquad U=\sum_i u_i,\qquad
+ y_a=\sum_i a_i u_i\quad(a\in\{0,\ldots,d-1\}^n).
+\]
+Reduction modulo $q_i$ recovers $a_i$, so all $y_a$ are distinct
+modulo $M$. Call $a$ a word. Suppose the values $y_a$ for a collection of words
+lie in an interval of diameter less than $M^{1-\ee}$. With $y_*$ the least such value, all
+$y_a-y_*$ in the collection lie in \eqref{short}.
+At each $q_i$ they occupy at most $d$ classes. They also solve
+\[
+ f(X)\equiv0\bmod M,\qquad
+ f(X)=\prod_{j=0}^{d-1}(X+y_*-jU).
+\]
+Indeed $U\equiv u_i\bmod q_i$, so the factor with $j=a_i$ vanishes
+modulo $q_i$. The $d$ linear factors have distinct roots modulo every prime dividing $M$
+because $U$ is a unit and the primes exceed $d$. We will occasionally
+add a fixed number of other distinct primes larger than $d$ as extra
+coordinates, with digit fixed at zero. This multiplies $M$ by a fixed
+factor and leaves the normalized differences $(y_a-y_b)/M$ unchanged.
+In particular any strict power saving in the diameter condition
+survives this operation.
+
+\begin{proposition}[Matching moments]\label{mom}
+For integers $n\ge1$, $0\le r<n$ and $n\ee<r+1$, we have
+\begin{equation}\label{bin}
+ T_d^{\rm pol}(n,\ee)\ge B_d(n,r)\ge
+ \frac{d^n}{|\V_d(n,r)|}\ge
+ \frac{d^n}{\displaystyle\prod_{j=1}^r
+                  \left(1+(d-1)\binom{n}{j}\right)} .
+\end{equation}
+At least $B_d(n,r)$ roots occur for arbitrarily large squarefree
+moduli with exactly $n$ prime factors.
+\end{proposition}
+\begin{proof}
+By Tao and Ziegler \cite[Theorem~5 of the preprint]{TZ}, take
+arbitrarily large $A$ such that
+\begin{equation}\label{primes}
+ q_i=A+iR\quad(0\le i<n)\quad\text{are prime},\qquad
+                  1\le R\ll_n(\log A)^{L_n}.
+\end{equation}
+Here $L_n$ depends only on $n$. Apply the result to the patterns
+$0,t,\ldots,(n-1)t$ and the primes in $[X/2,X]$, which have
+positive relative density by the prime number theorem. Then $A\asymp X$. For $n=1$ take a single large prime.
+For $r=0$ all words qualify since their normalized diameter is
+$O_{n,d}(1/A)=o(M^{-\ee})$. Otherwise partition the words according
+to the following $r$ integer moments.
+\[
+             \sum_{i=0}^{n-1}a_i\binom{i}{j},\qquad 0\le j<r.
+\]
+The \(j\)-th sum ranges from zero to at most
+\((d-1)\binom n{j+1}\). Let $\mathcal A$ be a largest part, of size $B_d(n,r)$. Pigeonholing gives the last two inequalities in \eqref{bin}.
+Since the binomial polynomials up to degree \(r-1\) form a basis,
+\(\sum_i a_i i^j\) is constant on \(\mathcal A\) for each \(0\le j<r\).
+Use the exact expansion
+\[
+ \frac1{A+iR}
+  =\sum_{j=0}^{r-1}\frac{(-iR)^j}{A^{j+1}}
+       +\frac{(-iR)^r}{A^r(A+iR)} .
+\]
+For \(a,b\in\mathcal A\) the first \(r\) terms cancel on subtraction,
+so
+\[
+ |y_a-y_b|\ \ll_{n,d,r}\ M R^r/A^{r+1}=o(M^{1-\varepsilon}).
+\]
+Here \(M\sim A^n\) and \(n\varepsilon<r+1\), with \(n,d,r\) fixed
+as \(A\to\infty\). Subtracting \(y_*=\min_{a\in\mathcal A}y_a\)
+puts the whole part in the required interval.
+\end{proof}
+
+For the unrestricted constants the use of narrow prime progressions
+can be avoided. Take \(R=(n+d)!\) and \(A=1+tR\). The \(q_i\) are pairwise coprime since
+any common prime would divide \(R\), whereas \(q_i\equiv1\bmod R\).
+Every prime factor exceeds \(d\). One can also make \(M\) squarefree.
+For \(1\le t\le T\) only primes \(p>n\) with \(p\ll_{n,d}\sqrt T\)
+can give \(p^2\mid q_i\). For each such prime and each $i$, the excluded $t$ form one class
+modulo $p^2$ since $p\nmid R$ whenever $p\mid q_i$. In total they
+exclude at most
+\(nT\sum_{m>n}m^{-2}+O_{n,d}(\sqrt T)\) parameters. The coefficient of
+\(T\) is strictly below one by integral comparison.
+Consequently arbitrarily large squarefree examples are available
+with $n$ coprime blocks, although their total number of primes may
+be much larger than $n$.
+
+\subsection{Passing to asymptotic bounds}
+\begin{proof}[Proof of Theorems~\ref{main} and \ref{scale} from Theorem~\ref{count}]
+Let $x=\log(1/\e)$. Fix $b>0$ and take $n\sim bH(\e)$ and
+$r=\lceil n\e\rceil$. Then $r\sim n\e$, $\log r\sim x$ and
+$n/r^2\sim x/(b\log x)$, so $r^2\le n\le r^2\log r$ for small $\e$.
+Moreover $r^2\log r/(H(\e)\log\log r)\to b^2$. Theorem~\ref{count}
+and Proposition~\ref{mom} now give
+\[
+        \liminf_{\e\downarrow0}\frac{\log T_d^{\rm pol}(n,\e)}{H(\e)}
+         \ge b\log d-\mathrm e^{-\gamma}b^2.
+\]
+Taking $b=\tfrac12\mathrm e^\gamma\log d$ proves Theorem~\ref{main}.
+The elementary choice of coprime blocks gives the same unrestricted
+lower bound without using narrow progressions of primes.
+
+When $n/H(\e)\to\alpha\in(0,\infty)$ and $0<b<\alpha$, run the
+construction with $m=\lfloor bH(\e)\rfloor$ varying primes and
+$n-m$ fixed primes with digit zero. The strict power saving for
+$m$ survives, since the starting prime tends to infinity for each
+fixed choice of $n,m,\e$. This proves the lower bound for every such
+$b$, and continuity gives the two endpoints. The upper bound follows
+from $T_d(n,\e)\le d^n$.
+
+Finally, if $n\to\infty$ and $n=o(H(\e))$, take
+$r=\lceil\max(n\e,2\sqrt{n/\log n})\rceil$. Since $n\e^2=o(1)$,
+$\log r\sim\tfrac12\log n$ and $r^2\le n\le r^2\log r$. As
+$\log n\le2x$ eventually and $t/\log t$ increases for $t>\mathrm e$,
+\[
+ \frac{r^2\log r}{n\log\log r}
+ \ll \frac1{\log\log n}+\frac{n\e^2x}{\log x}=o(1).
+\]
+Theorem~\ref{count} and \eqref{bin} give $\log T_d^{\rm pol}\ge
+n\log d-o(n)$, proving the remaining assertion.
+\end{proof}
+
+\paragraph{Why a different count is needed.}
+For $1\le r<n$, the cost of the last denominator in \eqref{bin}
+can be estimated using $\binom nj\le(\mathrm e n/j)^j$. Its logarithm
+is at most
+\[
+          \tfrac12 r(r+1)\log(n/r)+O_d(r^2),
+\]
+since $j\log(r/j)\le r/\mathrm e$. At $r\sim n\e$ this leads to the
+earlier bound in \cite{draft}. At $n\sim b H(\e)$ the leading term of this estimate
+already exceeds $n\log d$ by an unbounded factor. The determinant
+argument saves precisely the factor needed to make the count useful
+on this larger scale.
+
+\newpage
+\section{Counting remainders by a determinant}\label{sec:det}
+
+Let $\Phi_j$ be the $j$th cyclotomic polynomial, $\varphi$ Euler's
+totient and $\J=\{1\le j\le r:j\text{ squarefree}\}$. Choose integers
+$m_j\ge0$ with $m_1=r$ subject to the degree constraint
+\[
+ F(X)=\prod_{j\in\J}\Phi_j(X)^{m_j},\qquad
+ D=\deg F=\sum_{j\in\J}\varphi(j)m_j\le n.
+\]
+Reduction modulo $F$ determines all $r$ moments because $(X-1)^r\mid F$.
+We use the determinant of the map from remainders to Taylor data.
+
+\begin{lemma}\label{volume}
+With sums over $j\in\J$ and zero multiplicities omitted,
+\begin{align}
+ 2\log |\V_d(n,r)|\ \le\ &
+  O_d\big(D\log(\mathrm e n/D)\big)
+ + \sum_j\varphi(j)m_j^2\big(\log(n/m_j)+O(1)\big) \notag\\
+ &-\sum_j m_j^2\log|\Disc\Phi_j|
+ -2\!\!\sum_{j,\,jp\in\J}\varphi(j)m_jm_{jp}\log p . \label{volumeineq}
+\end{align}
+The last sum runs over primes $p$ with $jp\le r$ and $p\nmid j$.
+\end{lemma}
+
+\begin{proof}
+Let $A$ be the $D$ by $n$ matrix sending coefficients to those
+of the remainder modulo $F$ in increasing degree order.
+It is integral since $F$ is monic. Its first $D$ columns form the
+identity. Each distinct remainder vector $v$ gives a disjoint
+half-open unit cube $v+[0,1)^D$ in $A[0,d]^n$, by varying only the
+first $D$ input coordinates. Hence the number of remainders is at
+most the volume of the image under $A$ of the radius-$d\sqrt n$
+Euclidean ball. Write $N_F$ for the number of remainders. The image is
+an ellipsoid with semiaxes $d\sqrt n$ times the singular values of $A$.
+The volume of the unit ball in dimension $D$ is at most $(C/\sqrt D)^D$, so
+\begin{equation}\label{ball}
+       |\V_d(n,r)|\le N_F\le (C d\sqrt{n/D})^D \det(AA^{\mathsf T})^{1/2}.
+\end{equation}
+
+Let $B$ take polynomials of degree below $D$ to their complex
+Taylor coefficients of orders $0,\ldots,m_j-1$ at each primitive
+$j$th root $\zeta$. The rows of $BA$ have entries
+$\binom i\ell\zeta^{i-\ell}$, $0\le i<n$, since taking the remainder
+leaves these coefficients unchanged. Their norms are at most
+$n^{\ell+1/2}/\ell!$. Thus by Hadamard's inequality applied to
+$(BA)(BA)^*$,
+\[
+  2\log|\det B|+\log\det(AA^{\mathsf T})
+     \le\sum_j\varphi(j)m_j^2\big(\log(n/m_j)+O(1)\big).
+\]
+Here $2\sum_{\ell<m}\log(\ell!)=m^2\log m+O(m^2)$ by Stirling's
+formula, uniformly for $m\ge1$.
+
+For clarity, list the distinct evaluation nodes as $\zeta_a$ with
+multiplicities $b_a$. Use the monic basis consisting of
+$\big(\prod_{h<a}(X-\zeta_h)^{b_h}\big)(X-\zeta_a)^s$ for $0\le s<b_a$.
+The change from monomials has determinant one. The evaluation matrix
+is triangular, with diagonal entry
+$\prod_{h<a}(\zeta_a-\zeta_h)^{b_h}$ for each such $s$.
+Consequently
+\[
+  2\log|\det B| =
+  \sum_j m_j^2\log|\Disc\Phi_j|
+    +2\sum_{i<j}m_i m_j\log|\Res(\Phi_i,\Phi_j)|.
+\]
+Each resultant is a nonzero integer. For $p\nmid j$ we have
+$\Phi_{jp}(X)=\Phi_j(X^p)/\Phi_j(X)$.
+At a primitive $j$th root $\zeta$, the quotient equals
+$p\zeta^{p-1}\Phi'_j(\zeta^p)/\Phi'_j(\zeta)$.
+Multiplying over $\zeta$ gives $|\Res(\Phi_j,\Phi_{jp})|=p^{\varphi(j)}$
+since $\zeta\mapsto\zeta^p$ permutes these roots.
+Keeping just these pairs and using \eqref{ball} proves \eqref{volumeineq}.
+\end{proof}
+
+\newpage
+\section{Reciprocal sums and a quadratic form}\label{sec:graph}
+Put $L=\log r$, $Y=(\log L)^3$ and $T=\log(L/Y)\sim\log L$.
+Throughout we take $r$ sufficiently large. Put $v_1=L$ and
+$v_j=\log P^-(j)$ for $j>1$, where $P^-$ denotes the least prime
+factor. Let $\Sset=\{j\in\J:v_j>Y\}$.
+We use Mertens' estimates \cite{M}
+\[
+ \sum_{p\le z}\frac{\log p}p=\log z+O(1),\quad
+ \sum_{p\le z}\frac1p=\log\log z+O(1),\quad
+ G(z):=\prod_{p\le z}(1-1/p)^{-1}\sim\mathrm e^\gamma\log z .
+\]
+
+\begin{lemma}\label{harmonic}
+Let $S(z)$ be the sum of $1/j$ over $1\le j\le r$ with no prime
+factor $\le z$. Uniformly for $Y\le v=\log z\le L$,
+\[
+ S(z)\le (\mathrm e^{-\gamma}+o(1))\,L/v+O(\sqrt{L/v}).
+\]
+In particular
+\begin{equation}\label{rough}
+ \sum_{j\in\Sset}\frac1j\ll L/Y,\qquad |\Sset|\ll r/Y.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $b$ range over integers composed of primes $\le z$, including $1$.
+By the geometric series at each prime,
+\[
+ \sum_b\frac1b=G(z),\qquad
+ \sum_b\frac{\log b}b=G(z)\sum_{p\le z}\frac{\log p}{p-1}
+                     =G(z)(v+O(1)).
+\]
+Put $s=3\sqrt{Lv}$. The products $jb$ with $j$ counted by $S(z)$
+and $b\le\mathrm e^s$ are distinct by unique factorization. Hence
+\[
+ S(z)G(z)\left(1-\frac{v+O(1)}s\right)
+ \le S(z)\sum_{b\le\mathrm e^s}\frac1b
+ \le \sum_{m\le r\mathrm e^s}\frac1m\le L+s+1 .
+\]
+The bracket is bounded away from zero. Dividing through proves
+the first assertion, and $z=\mathrm e^Y$ gives the reciprocal sum.
+By squarefreeness and Chebyshev's estimate,
+\[
+ \sum_{j\in\Sset}\log j\le
+       \sum_{t\in\Sset}\sum_{p\le r/t}\log p\ll rL/Y .
+\]
+Each $j>\sqrt r$ contributes at least $L/2$. This proves \eqref{rough}.
+\end{proof}
+
+Attach weight $w_j=\varphi(j)/j^2$ to $j\in\J$ and join $j$ to $jp$
+whenever both lie in $\J$. Give this edge weight $c_{j,p}=w_j\log p/p$.
+For real $g=(g_j)_{j\in\J}$ define
+\[
+ \E(g)=\sum_{j,\,jp\in\J}c_{j,p}(g_j-g_{jp})^2 .
+\]
+Each edge occurs once. The sum of the incident weights at $j$, divided
+by $w_j$, is
+\begin{equation}\label{degree}
+ b_j=\sum_{\substack{p\le r/j\\p\nmid j}}\frac{\log p}p
+             +\sum_{p\mid j}\frac{p\log p}{p-1},
+ \qquad L-O(1)\le b_j\ll L .
+\end{equation}
+In fact $w_{j/p}/w_j=p^2/(p-1)$ for $p\mid j$. Restoring the
+missing terms in the first sum costs at most
+$\sum_{p\mid j}(\log p)/p$. As $p/(p-1)-1/p\ge1$, this leaves at least
+$\log j$ from the second sum. Thus $b_j\ge\log(r/j)+\log j-O(1)$.
+The upper bound follows from $p/(p-1)\le2$.
+\newpage
+\section{Choosing the multiplicities}\label{sec:en}
+
+\begin{lemma}\label{en}
+There are nonnegative integers $m_j$, with $m_1=r$, supported on
+$\Sset$, for which $\alpha_j=jm_j/r$ satisfies
+\[
+ 0\le\alpha_j\le1,\qquad
+ \E(\alpha)\le(2\mathrm e^{-\gamma}+o(1))\,L/T .
+\]
+\end{lemma}
+\begin{proof}
+Use the gradual cutoff
+\[
+ f_j=\frac{\max\{0,\log(v_j/Y)\}}{T},
+ \qquad m_j=\left\lfloor\frac{r f_j}j\right\rfloor .
+\]
+Then $f_1=1$. An edge can change $f$ only if $j\in\Sset$ and
+$\log p<v_j$. In that case $v_{jp}=\log p$ and
+$|f_j-f_{jp}|\le T^{-1}\log(v_j/\log p)$.
+By partial summation, uniformly in $v\ge Y$,
+\begin{align*}
+ \sum_{\log p\le v}\frac{\log p}p\log^2\left(\frac v{\log p}\right)
+ &=2\int_{\log 2}^v \frac{\log(v/u)}u
+             \left(\sum_{p\le\mathrm e^u}\frac{\log p}p\right)du\\
+ &=2v+O(\log^2 v).
+\end{align*}
+Thus $\E(f)\le(2+o(1))T^{-2}\sum_{j\in\Sset}w_jv_j$.
+Group $j>1$ by its least prime $q$. Since $j$ is squarefree,
+$j/q$ has no prime factor $\le q$. By Lemma~\ref{harmonic},
+\begin{align*}
+ \sum_{j\in\Sset}w_jv_j
+ &\le L+\sum_{\mathrm e^Y<q\le r}\frac{\log q}q S(q)\\
+ &\le L+(\mathrm e^{-\gamma}+o(1))L\sum_{\mathrm e^Y<q\le r}\frac1q
+      +O\left(\sqrt L\sum_{q\le r}\frac{\sqrt{\log q}}q\right)\\
+ &\le (\mathrm e^{-\gamma}+o(1))LT .
+\end{align*}
+Here $q$ runs over primes. The first prime sum equals $T+O(1)$ and
+the second is $O(\sqrt L)$ by partial summation.
+
+For $g=\alpha-f$ we have $|g_j|\le j/r$ on $\Sset$ and zero elsewhere.
+By \eqref{degree} and \eqref{rough},
+\[
+ \E(g)\le2\sum_j b_jw_jg_j^2
+       \ll \frac L{r^2}\sum_{j\in\Sset} j \ll L/Y=o(L/T).
+\]
+The triangle inequality for $\E^{1/2}$ proves the assertion.
+\end{proof}
+
+For the diagonal terms of \eqref{volumeineq} we need
+\begin{equation}\label{disc}
+ \log|\Disc\Phi_j|
+ =\varphi(j)\left(\log j-\sum_{p\mid j}\frac{\log p}{p-1}\right).
+\end{equation}
+To see this for squarefree $j$, differentiate
+$\Phi_j(X)=\prod_{t\mid j}(X^{j/t}-1)^{\mu(t)}$ at each primitive
+$j$th root. The factor with $t=1$ contributes $j$ in absolute value.
+For $t>1$ the product of $|1-\zeta^{j/t}|$ over these roots is
+$\Phi_t(1)^{\varphi(j)/\varphi(t)}$, since reduction of units onto
+the divisors is surjective. Only $t=p$ prime contributes, by
+$\prod_{t\mid j,\,t>1}\Phi_t(1)=j$ and induction over squarefree $j$.
+This proves \eqref{disc}, including $j=1$ by the empty product.
+
+\newpage
+\section{Completing the count}
+\begin{proof}[Proof of Theorem~\ref{count}]
+Take the multiplicities of Lemma~\ref{en}. Then
+$D\le r|\Sset|\le r^2\le n$. Thus $D\log(\mathrm e n/D)\ll r^2\log L$.
+On the support of $m$, the sum over $p\mid j$ in \eqref{disc}
+is at most $2L\mathrm e^{-Y}$ and
+\[
+ \log\frac{n}{jm_j}= L+\log\frac{n}{r^2}-\log\alpha_j,\qquad
+ 0\le\log\frac{n}{r^2}\le\log L.
+\]
+Since $\varphi(j)m_j^2=r^2 w_j\alpha_j^2$ and
+$\varphi(j)m_jm_{jp}\log p=r^2 c_{j,p}\alpha_j\alpha_{jp}$,
+Lemma~\ref{volume} yields
+\begin{align*}
+ \frac2{r^2}\log|\V_d(n,r)|
+ &\le L\sum_j w_j\alpha_j^2
+      -2\!\!\sum_{j,\,jp\in\J}c_{j,p}\alpha_j\alpha_{jp}
+      +O_d\big((L/Y)\log L\big)\\
+ &=\E(\alpha)+\sum_j(L-b_j)w_j\alpha_j^2+O_d\big((L/Y)\log L\big).
+\end{align*}
+The error uses \eqref{rough} and boundedness of $-x^2\log x$ on
+$(0,1]$. By \eqref{degree} the middle term in the last line is at
+most $O(L/Y)$. Since $(L/Y)\log L=o(L/T)$ and $T\sim\log L$,
+Lemma~\ref{en} now gives the required bound after division by two.
+\end{proof}
+
+\paragraph{Polynomials of height one.}
+Take $d=2$ and $n=\lceil K r^2\log r/\log\log r\rceil$ with any
+fixed $K>\mathrm e^{-\gamma}/\log2$. For large $r$, Theorem~\ref{count}
+gives $|\V_2(n,r)|<2^n$. Subtracting two words with the same moments
+gives a nonzero polynomial with coefficients in $\{-1,0,1\}$, degree
+below $n$, and a zero of order at least $r$ at $1$. See \cite{BM} for
+the related minimal degree problem with prescribed order.
+
+
+\subsection{A finite estimate for a fixed number of moments}\label{sec:cheb}
+For fixed $r$, concentrating the digits around their means yields a
+convenient bound on the largest class. Put $\sigma_d^2=(d^2-1)/12$.
+
+\begin{proposition}\label{refine}
+For $1\le r<n$ put $H_0=1$ and $H_j=2(n/4)^j/j!$ for $j\ge1$.
+Then
+\begin{equation}\label{box}
+ B_d(n,r)\ge
+ \frac{d^n}{2\prod_{j=0}^{r-1}(1+2\sigma_d\sqrt{2rn}\,H_j)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $P_0=1$. For $j\ge1$ let $P_j(t)=H_j\,\mathcal T_j(2t/n-1)$,
+where $\mathcal T_j(\cos x)=\cos(jx)$ is the Chebyshev polynomial.
+Its leading coefficient $2^{j-1}$ gives $P_j$ leading coefficient
+$1/j!$, the same as $\binom tj$. Also $|P_j|\le H_j$ on $[0,n]$.
+For independent uniform digits $a_i$, $0\le i<n$, the variance of
+$Z_j=\sum_i a_iP_j(i)$ is at most $\sigma_d^2 nH_j^2$.
+Chebyshev's inequality and the union bound put at least half of
+the words simultaneously within $\sigma_d\sqrt{2rn}\,H_j$ of
+each mean. Once the earlier integer moments are fixed, $Z_j$ is
+the $j$th integer moment plus a fixed real number, since
+$P_j(t)-\binom tj$ has degree less than $j$. Thus at each stage
+the number of possible next values is at most the corresponding
+factor in \eqref{box}. Multiplication over $j$ proves the claim.
+\end{proof}
+
+\newpage
+\section{A sharp range with a prescribed number of primes}\label{sec:fourier}
+The full product $d^n$ is attainable as long as $n\ee<1$.
+Just beyond this range the loss is governed by how many prime powers
+must be small. We prove uniform bounds for this transition.
+\subsection{Concentration of sums on the circle}
+Let $M=\prod_{i=1}^n q_i$ with $q_i=p_i^{e_i}$ and the $p_i$ distinct,
+and put $Y=M^\ee$. Enlarge each list $A_i$ to exactly $\min(d,q_i)$
+classes. The new lists all have at least two entries. Take independent
+uniform random variables $a_i\in A_i$ and choose $b_i$ inverse to
+$M/q_i$ modulo $q_i$. By the Chinese remainder theorem the fraction of
+the full list product lying in \eqref{short} is
+\[
+ {\mathbb P}\left(Z\in[0,1/Y)\right),\qquad
+ Z=\sum_i b_i a_i/q_i\pmod1.
+\]
+In particular the original count is at most $d^n$ times this probability.
+
+\begin{lemma}\label{blocks}
+Suppose there are $K\ge1$ pairwise disjoint groups of indices, each
+of size $r$, such that in each group $B$ we have
+$\prod_{i\in B}q_i\le Y$ and $p_i\ge\sqrt K$ for every $i\in B$.
+For any arc $J$ of length $1/Y$,
+\[
+            {\mathbb P}(Z\in J)
+             \le C\left(\frac{c_d}{\sqrt K}\right)^r
+\]
+with $C$ absolute and $c_d$ depending only on $d$.
+\end{lemma}
+
+\begin{proof}
+Write $\mathrm e(t)=\exp(2\pi\mathrm i t)$ and let $\|t\|$ denote
+distance to $\Z$. For $L=\lfloor Y\rfloor$ the Fej\'er kernel
+\[
+ \mathcal F_L(t)=\frac1L\bigg|\sum_{j=0}^{L-1}\mathrm e(jt)\bigg|^2
+       =\sum_{|k|<L}(1-|k|/L)\mathrm e(kt)
+\]
+is at least $4L/\pi^2$ for $\|t\|\le1/(2Y)$ by the sine formula.
+Center it at the midpoint of $J$ and take expectations. Independence
+gives
+\begin{equation}\label{major}
+ {\mathbb P}(Z\in J)\le
+ \frac{\pi^2}{4L}\sum_{|k|<L}\prod_i |\phi_i(k)|,\qquad
+ \phi_i(k)={\mathbb E}\,\mathrm e(kb_i a_i/q_i).
+\end{equation}
+For two distinct entries $u_i,v_i$ of $A_i$ set
+$\theta_i=b_i(u_i-v_i)/q_i$. Its reduced denominator $R_i$
+is a positive power of $p_i$ with $p_i\le R_i\le q_i$. Expanding
+$1-|\phi_i(k)|^2$ and retaining the two ordered pairs from these
+entries gives
+\[
+ 1-|\phi_i(k)|^2
+ \ge \frac{2}{|A_i|^2}(1-\cos(2\pi k\theta_i))
+ \ge \frac{16}{d^2}\|k\theta_i\|^2.
+\]
+Thus $|\phi_i(k)|\le\exp(-8\|k\theta_i\|^2/d^2)$.
+
+Drop the unused indices in \eqref{major}. The arithmetic--geometric
+mean inequality bounds the remaining product by the average over
+the $K$ groups of
+\[
+              \prod_{i\in B}\exp(-8K\|k\theta_i\|^2/d^2).
+\]
+For each $B$ this function of $k$ has period $R_B=\prod_{i\in B}R_i
+\le L$. The sum over $|k|<L$ divided by $L$ is therefore at most
+three times the mean over a period. Coprimality factors the latter as
+\[
+ \prod_{i\in B}
+ \left(\frac1{R_i}\sum_{j=0}^{R_i-1}
+      \exp(-8K\|j/R_i\|^2/d^2)\right).
+\]
+Each parenthesis is at most $1/R_i+O(d/\sqrt K)$ by comparison
+with a Gaussian integral. The assumption $R_i\ge p_i\ge\sqrt K$
+proves the lemma.
+\end{proof}
+
+\begin{proof}[Upper bounds in Theorem~\ref{fewprimes}]
+For $n\ee<1$ use the trivial bound $d^n$.
+At $n\ee=1$, omit a smallest prime power. The product of the others
+is at least $M^{1-1/n}$, so reduction to those $n-1$ coordinates is
+injective on the interval. This gives $d^{n-1}$.
+
+For $n\ee>1$ let $\ell$ be the number of $q_i\le Y$. Since the
+product of the other factors is at most $M$, one has
+$\ell\ge n-1/\ee$. Discard indices with $p_i<\sqrt\ell$, at most
+$\sqrt\ell$ of them. Apply Lemma~\ref{blocks} to the remaining
+singletons, with $K\ge\ell-\sqrt\ell$. For $\ell<4$ the trivial
+estimate suffices. This proves the uniform bound through and beyond
+the transition.
+
+More generally at least $n-r/\ee$ of the $q_i$ are at most $Y^{1/r}$.
+If $n\ee\ge r+\eta$ this is at least $\eta n/(r+\eta)$.
+After discarding $p_i<\sqrt n$ we can form $K\gg_{r,\eta}n$ disjoint
+groups of $r$ indices for sufficiently large $n$. Each group satisfies
+Lemma~\ref{blocks}, proving the final assertion.
+\end{proof}
+
+\subsection{Lower bounds through the second transition}
+\begin{proof}[Lower bounds in Theorem~\ref{fewprimes}]
+For $n\ee<1$ use Proposition~\ref{mom} with $r=0$.
+At $n\ee=1$, use $n-1$ primes of size comparable with $A$,
+together with one fixed prime exceeding $d$ of digit zero.
+Now $(n-1)\ee<1$ and all $d^{n-1}$ words fit for large $A$.
+
+Suppose $1<n\ee<2$. Put
+\[
+             h=n-1/\ee,\qquad b=\lfloor2h\rfloor+1 .
+\]
+Thus $2h<b\le n$. Choose $b$ primes $A+iR$ as in \eqref{primes}
+and $n-b$ further primes in $[A^\beta,2A^\beta]$. We choose
+$\beta>1$ so that
+\begin{equation}\label{balance}
+             \tau=\ee\big(b+(n-b)\beta\big)<\min(2,\beta).
+\end{equation}
+Indeed $\tau=\beta$ at $\beta_0=b/(b-h)\in(1,2)$, and the slope
+$\ee(n-b)$ of $\tau$ is less than one. Increase $\beta_0$ slightly.
+This also works for $b=n$, when the second set of primes is empty.
+The prime number theorem supplies the additional primes and
+$Y\asymp_{n,d,\ee}A^\tau$.
+
+Fix the sum of the first $b$ digits at a value occurring
+$\gg_d d^b/\sqrt b$ times. To see this, the variance of a sum of
+$b$ independent uniform digits is $b(d^2-1)/12$, so at least half
+the words lie in $O_d(\sqrt b)$ consecutive sum classes. Leave the
+other digits arbitrary. For two resulting words the terms $1/A$
+in the reciprocals of the first $b$ primes cancel. The normalized
+diameter is therefore
+\[
+ O_{n,d}\left(\frac{R}{A^2}+A^{-\beta}\right)=o(1/Y)
+\]
+by \eqref{balance}. The digit construction gives
+$\gg_d d^n/\sqrt b$ solutions, which suffices since $b\le2h+1$.
+
+Finally if $n\ee=2$, take one fixed prime exceeding $d$ with digit
+zero and $n-1$ primes as in \eqref{primes}. Fix the sum of the
+$n-1$ digits as above. The normalized diameter is $O_{n,d}(R/A^2)$
+and $Y\asymp_{n,d}A^{2-2/n}$ if the fixed prime is chosen in terms
+of $d$. Thus $\gg_d d^{n-1}/\sqrt{n-1}$ words fit. As $h=n/2$ this
+is of the asserted order. In every case $A$ may tend to infinity
+after $n,d,\ee$ have been fixed. The constants in the count depend
+only on $d$.
+\end{proof}
+
+\subsection{A matching estimate for the moment construction}\label{sec:model}
+At higher orders one can locate the loss precisely within the family
+of Proposition~\ref{mom}. There is a related counting problem for
+binary digits. Requiring all centered moments to vanish counts
+spectral-null codes, for which Freiman and Litsyn \cite{FL}
+obtained precise asymptotics under divisibility conditions. Here the
+moment values can be arbitrary. We give a short proof of the order
+of the largest class for any fixed alphabet size.
+
+\begin{samepage}
+\begin{proposition}\label{model}
+For fixed integers $r\ge1$ and $d\ge2$ one has
+\[
+              B_d(n,r)\asymp_{d,r} d^n n^{-r^2/2}
+              \qquad(n>r).
+\]
+If $r<n\ee<r+1$ and $q_i$ are as in \eqref{primes}, then for all
+sufficiently large $A$ the largest number of residues $y_a\bmod M$ in a
+half-open arc of length $M^{1-\ee}$ on $\mathbb R/M\Z$ is exactly
+$B_d(n,r)$.
+\end{proposition}
+\end{samepage}
+
+\begin{proof}
+The lower bound follows from \eqref{box}, since
+$\sum_{j=0}^{r-1}(j+1/2)=r^2/2$. For the upper bound write
+\[
+ P_\theta(i)=\sum_{j=0}^{r-1}\theta_j\binom ij,\qquad
+ S(\theta)=\sum_{i=0}^{n-1}\|P_\theta(i)\|^2,\qquad
+ \theta\in[-1/2,1/2)^r.
+\]
+Fourier inversion for the vector of integer moments, followed by
+the two-entry estimate in Lemma~\ref{blocks} with digits zero and
+one, bounds the probability of any single value, and hence
+$B_d(n,r)/d^n$, by
+\[
+                   \int_{[-1/2,1/2)^r}\exp(-8S(\theta)/d^2)\,d\theta .
+\]
+
+We claim that if $S(\theta)\le u\le c_r n$ for a sufficiently small
+$c_r>0$, then
+\begin{equation}\label{sublevel}
+            |\theta_j|\ll_r n^{-j}\sqrt{u/n}\qquad (0\le j<r).
+\end{equation}
+We may assume $n\ge4r$. Put $v=\sqrt{u/n}$. Outside at most
+$n/(4r)$ indices, $\|P_\theta(i)\|\le2\sqrt r\,v$.
+Proceed downwards in $j$. Subtracting the already bounded higher
+terms changes these errors by at most $O_r(v)$, since
+$\binom it\le n^t$. For each $1\le h\le H=\lfloor n/(2r)\rfloor$
+there is a progression $i,i+h,\ldots,i+jh$ on which all original
+errors are at most $2\sqrt r\,v$.
+Indeed there are at least $n/2$ possible starts and each bad index
+excludes at most $r$ starts. Taking the $j$th difference of the
+remaining polynomial with step $h$ annihilates the lower degrees.
+Since $\Delta_h^j\binom ij=h^j$, we get
+$\|h^j\theta_j\|\le C_r v$ for all such $h$.
+For $j=0$ this suffices. For $j>0$, $|\theta_j|\le C_r v$ by
+$h=1$. If $h\le H$ were the first integer with
+$h^j|\theta_j|> C_r v$, that quantity would be at most
+$2^j C_r v<1/2$, a contradiction. Shrinking $c_r$ over the finitely
+many stages proves \eqref{sublevel}.
+
+The volume of $\{S\le u\}$ for $u\le c_r n$ is thus
+$O_r(u^{r/2}n^{-r^2/2})$. Integrating this estimate against
+$\lambda e^{-\lambda u}\,du$ with $\lambda=8/d^2$ and bounding
+the remaining tail by $e^{-\lambda c_r n}$ proves the desired
+upper bound.
+
+Finally fix $n,d,\ee$. Every normalized sum $y_a/M$ is $O_{n,d}(1/A)$.
+For two words first differing in a moment of degree $j<r$, the
+reciprocal expansion gives
+\[
+ \frac{y_a-y_b}{M}
+   =\frac{(-R)^j}{A^{j+1}}\sum_i(a_i-b_i)i^j
+     + O_{n,d}(R^{j+1}/A^{j+2}).
+\]
+The integer sum is nonzero by the triangular change of basis between
+powers and binomial polynomials. The absolute difference therefore
+exceeds $M^{-\ee}$ for large $A$, since $j+1\le r<n\ee$.
+The same holds for distance on the circle. Conversely each class
+with the first $r$ moments fixed fits by Proposition~\ref{mom}.
+This proves the exact assertion.
+\end{proof}
+For a finite illustration, take the six primes
+$q_i=1\,000\,061\,577\,181+30i$ for $0\le i<6$ and $d=4$. Among the
+$4096$ words the largest clusters have sizes $4096,580,43$
+at $\ee=1/12,3/12,5/12$, respectively. The script
+\code{examples/check_moments.py}{check\_moments.py} compares the
+translated windows and the moment counts by integer arithmetic.
+Proposition~\ref{model} concerns these specific digit lists. Other
+lists, even on the same primes, are outside its last assertion.
+
+\newpage
+\section{Two consequences for uniform estimates}\label{sec:apps}
+\subsection{Heights of arithmetic progressions}
+Write $Q(N;q,a)$ for the number of squares among $a+qi$,
+$0\le i<N$, and restrict to $N,q\ge1$, $a\in\Z$ and $\gcd(q,a)=1$.
+Let $K_{\cap}(\dd)$ denote the supremum of $Q(N;q,a)$ when both
+$q>N^{1+\dd}$ and $a>N^{2+\dd}$ hold. Let $K_{\cup}(\dd)$ denote
+the corresponding supremum when $q>N^{1+\dd}$ or $|a|>N^{2+\dd}$.
+The elementary comparison \cite[Theorem~6]{first} gives
+\[
+ C_2(\dd/(2+\dd))\le16K_{\cap}(\dd)\le16K_{\cup}(\dd).
+\]
+As $H(\dd/(2+\dd))\sim4H(\dd)$, Theorem~\ref{main} gives
+\[
+ \liminf_{\dd\downarrow0}\frac{\log K(\dd)}{H(\dd)}
+     \ge \mathrm e^\gamma(\log2)^2
+ \qquad(K=K_{\cap},K_{\cup}).
+\]
+
+\subsection{The degree of an exceptional equation}
+We recall the notation needed for the uniform linear forms estimate
+in \cite[Proposition~8]{first}. For pairwise distinct positive integers
+$x_1,\ldots,x_k$ put $z=(1,x_1,\ldots,x_k)$, $h=\max_i x_i$ and
+\[
+   D(z)=\prod_i x_i\prod_{i<j}|x_i-x_j|.
+\]
+A rooted forest on $1,\ldots,k$ gives a basis containing $X_0$, the
+coordinates at the roots, and $X_j-X_i$ for each edge from $i$ to its
+parent $j$. Denote the set of these bases by $\mathfrak B$.
+Set $\lambda_v(L)=\log\max_i |z_i|_v-\log|L(z)|_v$,
+including $z_0=1$ in the maximum. This agrees with the normalization
+using all the forms, by positivity at the real place and integrality
+at the finite places. Put $\rad D=\prod_{p\mid D}p$.
+
+For rational $\tau>0$, let $D_k(\tau)$ be the least degree of a
+nonzero homogeneous polynomial $P$ over $\Q$ such that $P(z)\ne0$ implies
+\begin{equation}\label{lfineq}
+ \sum_v\max_{B\in\mathfrak B}\sum_{L\in B}\lambda_v(L)
+       \le(k+1+\tau)\log h+\log\rad D(z).
+\end{equation}
+This estimate has no additive constant. In the linear forms theorem
+\cite{OAI}, take $E\ge\max(10(k+1),200(k+1)^2(1+k^2)/\tau)$.
+The specialization in \cite{first} now gives \eqref{lfineq} with $\tau/2$ and an
+additive constant depending only on $k,\tau$. The extra
+$(\tau/2)\log h$ absorbs that constant outside a finite set of
+integer tuples. One may include those tuples in the exceptional
+equation by multiplying by $X_1-x_1X_0$ for each. The degree below
+refers to the estimate after this step.
+
+\begin{proposition}\label{criterion}
+Let $k\ge2$ be an integer and $\tau>0$ rational. For $0<\ee<1$,
+\begin{equation}\label{degreecrit}
+     k\ee\ge d+\tau(1-\ee)
+     \quad\Longrightarrow\quad C_d(\ee)\le D_k(\tau)+k .
+\end{equation}
+In particular $\Ca(1/4)\le D_9(1/3)+9$.
+\end{proposition}
+\begin{proof}
+Suppose that $S$ is admissible and $|S|>D_k(\tau)+k$.
+Translate by $-\min S$ and remove zero. More than $D_k(\tau)+k-1$
+positive integers remain. By the grid argument in \cite[Theorem~7]{first},
+choose distinct $x_1,\ldots,x_k$ with $P(1,x_1,\ldots,x_k)\ne0$
+for a polynomial $P$ of minimal degree in \eqref{lfineq}. Their
+maximum $h$ is strictly less than $M^{1-\ee}$.
+
+At each $p^e\parallel M$ the translated set before the removal
+occupied the zero class and at most $d-1$ other classes. Keep the
+coordinate $X_i$ at every selected vertex in the zero class. In each
+occupied nonzero class choose one root and join the remaining vertices
+to it. At least $k-d+1$ of the chosen forms are then divisible by
+$p^e$.
+
+For each prime outside $M$ dividing $D(z)$ choose a basis
+containing a form divisible by that prime. This cancels its share
+of the radical. At infinity $X_0$ contributes $\log h$. Thus
+\[
+ (k-d+1)\log M\le (k+\tau)\log h+\log\rad M,
+ \qquad (k-d)\log M<(k+\tau)(1-\ee)\log M.
+\]
+Here $M>1$ since $S$ contains two distinct points. This contradicts
+the hypothesis of \eqref{degreecrit}. For $d=2$, $\ee=1/4$, $k=9$ and
+$\tau=1/3$ the hypothesis holds with equality.
+\end{proof}
+
+In Proposition~\ref{criterion} put $d=4$, $\tau=1$ and
+$\e=5/(k+1)$ for $k>4$. Then $D_k(1)+k\ge C_4(\e)$, whence
+\[
+ \liminf_{k\to\infty}\frac{\log k}{k^2\log\log k}\log(D_k(1)+k)
+ \ge\frac{\mathrm e^\gamma(\log4)^2}{100}.
+\]
+In particular $\log(D_k(1)+k)\ll k^2/\log k$ cannot hold.
+The remaining question is whether $\log C_d(\e)\ll_d H(\e)$.
+
+\section{Code access and scope}
+The \href{\repo/tree/\rev}{source archive} contains exact finite
+checks and the earlier Lean development. The scripts
+\code{examples/check_cyclotomic.py}{check\_cyclotomic.py} and
+\code{examples/check_moments.py}{check\_moments.py} test examples
+of the Gram determinant, the edge weights, the moment classes
+and the translated intervals. The determinant test computes the Gram matrix
+of the Taylor data directly by Ramanujan sums, then checks it
+against the matrix obtained by reducing the monomials modulo $F$.
+
+The modules \code{LowerBound.lean}{LowerBound} and
+\code{PolynomialLower.lean}{PolynomialLower} give the elementary
+coprime-block construction with a binomial count.
+\code{Optimal.lean}{Optimal} and \code{Squares/Rates.lean}{Rates} cover
+the earlier growth estimates in \cite{draft}. The cyclotomic estimate,
+the sharper growth bounds, the prescribed-prime results and the
+exceptional degree argument are paper proofs. They have not been
+formalized or independently reviewed.
+
+\begin{thebibliography}{14}\small\raggedright
+\setlength{\itemsep}{3pt}
+\bibitem{BM} P. Borwein and M. J. Mossinghoff,
+\href{https://doi.org/10.1080/10586458.2000.10504419}{Polynomials with height 1 and prescribed vanishing at 1}, \emph{Exp. Math.} \textbf{9} (2000), 425--433.
+\bibitem{CG} J. Cilleruelo and A. Granville,
+\href{https://doi.org/10.1090/crmp/043/12}{Lattice points on circles,
+squares in arithmetic progressions and sumsets of squares},
+\emph{CRM Proc. Lecture Notes} \textbf{43} (2007), 241--262.
+\href{https://arxiv.org/pdf/math/0608109}{Preprint, arXiv:math/0608109} (2006).
+\bibitem{draft} \href{\repo/blob/d21cece6ca40a63f0129cc8c8783a5b339c98ebe/paper/congruences-and-squares.pdf}{Congruences in Short Intervals and the Maximum Number of Squares in an Arithmetic Progression},
+research draft, revision \texttt{d21cece}, 15 December 2026.
+\bibitem{first} \href{\repo/blob/0ad24120f0c11f5a90da6f6e678f75ec19e3b8c6/paper/squares-in-arithmetic-progressions.pdf}{The Maximum Number of Squares in an Arithmetic Progression},
+companion research draft, revision \texttt{0ad2412}, 15 December 2026.
+\bibitem{FL} G. Freiman and S. Litsyn,
+\href{https://doi.org/10.1109/18.782100}{Asymptotically exact bounds on the size of high-order spectral-null codes},
+\emph{IEEE Trans. Inform. Theory} \textbf{45} (1999), 1798--1807.
+\bibitem{OAI} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/docs/383.md}{Diophantine problems},
+Lean sources, revision \ltag{0a7d702ba75d} (2026).
+See \source{Bounds}{uniformFormsBound} and
+\source{UniformBound}{UniformFormsBound}.
+\bibitem{M} T. Tao, \href{https://terrytao.wordpress.com/2013/12/11/mertens-theorems/}{Mertens' theorems} (2013), equations (1)--(3).
+\bibitem{TZ} T. Tao and T. Ziegler,
+\href{https://doi.org/10.1007/978-3-319-22240-0_22}{Narrow progressions in the primes},
+in \emph{Analytic Number Theory in Honor of Helmut Maier}, Springer (2015), 357--379.
+\href{https://arxiv.org/pdf/1409.1327}{Preprint, arXiv:1409.1327}.
+\end{thebibliography}
+\end{document}
