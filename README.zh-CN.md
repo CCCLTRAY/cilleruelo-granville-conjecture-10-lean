@@ -2,7 +2,7 @@
 
 [English](README.md) · [合稿 PDF](paper/congruences-and-squares.pdf) · [LaTeX](paper/congruences-and-squares.tex) · [早期短稿](paper/crt-agreement.pdf) · [文献核对](RELATED.md) · [合并核验](verification-combined.txt) · [BGP 从空环境重放](verification-bgp-fresh.txt) · [第 10 号猜想的早期核验](verification.txt)
 
-2026 年 12 月 15 日 · AI 辅助研究稿
+2026 年 12 月 15 日 · 研究稿
 
 ## BGP 猜想与双向定量等价
 

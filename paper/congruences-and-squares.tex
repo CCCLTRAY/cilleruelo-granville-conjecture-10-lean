@@ -198,25 +198,13 @@ $\ee=2/n$, the largest possible count has order $d^n/\sqrt n$ for fixed
 $d$. Section~\ref{sec:cheb} sharpens the lower bound for the unrestricted
 constants. We do not obtain a matching upper bound in that generality.
 
-\subsection{Methodology}\label{sec:method}
-The human researcher selected the conjectures to pursue, requested
-the quantitative extensions and formal checks, and proposed combining
-the two investigations around the extremal problem. OpenAI Codex
-(GPT-6) provided substantial mathematical and editorial assistance. This
-included finding and comparing sources, proposing intermediate
-statements, constructing and revising the proofs of the agreement,
-height, extremal and growth results, developing the Fourier estimates
-below, writing the project-specific Lean code, testing examples,
-and drafting the manuscript and bibliography. The external linear forms
-development and its port are credited separately in
-Section~\ref{sec:input}. Python was used to check finite examples,
-parity calculations, moment classes and instances of the two conversions. No empirical
-estimate enters the proofs.
-
-\paragraph{Data access and scope of verification.}
+\subsection{Code and data access}\label{sec:data}
 The \href{\repo/tree/\rev}{public source archive at revision \ltag{95965c7fb24d}}
 contains the Lean files, dependency versions, verification output
-and example scripts. Section~\ref{sec:formal} identifies the checked
+and example scripts. The Python scripts check finite examples,
+instances of both conversions and the sizes of moment classes.
+No empirical estimate enters the proofs.
+Section~\ref{sec:formal} identifies the checked
 statements and the parts proved only here. The formal checks concern
 the encoded statements. The interpretation of the historical
 conjectures and the correspondence with the text require separate

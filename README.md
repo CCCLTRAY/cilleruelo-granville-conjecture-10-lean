@@ -4,7 +4,7 @@
 
 How many integers in a short interval can survive simultaneous congruence restrictions? At most four allowed residues at each of ten different primes can give over a million possibilities modulo their product. [Cilleruelo and Granville's Conjecture 10](https://arxiv.org/pdf/math/0608109#page=8) asks whether only a bounded number of them can occur together near zero.
 
-**Status.** The AI-assisted Lean proofs cover Conjectures 10 and 11, weighted partial agreement, ramified polynomial congruences, lower bounds, the two-way height comparison and the eventual exact maximum of squares, including all ties. The upper bounds use the [linear forms theorem](OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean) from OpenAI's mathematical work. Its proof is included. The constructions for the lower bounds use only Mathlib. The manuscript has not been peer reviewed. We make no priority claim.
+**Status.** The Lean proofs cover Conjectures 10 and 11, weighted partial agreement, ramified polynomial congruences, lower bounds, the two-way height comparison and the eventual exact maximum of squares, including all ties. The upper bounds use the [linear forms theorem](OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean) from OpenAI's mathematical work. Its proof is included. The constructions for the lower bounds use only Mathlib. The manuscript has not been peer reviewed. We make no priority claim.
 
 ## Squares in arithmetic progressions
 
