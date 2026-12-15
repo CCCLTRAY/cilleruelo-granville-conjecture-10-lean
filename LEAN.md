@@ -1,6 +1,6 @@
 # Congruences and squares in Lean
 
-The target is [Conjecture 10, page 8 of the 2006 preprint](https://arxiv.org/pdf/math/0608109#page=8). The statement in [CG10Full.lean](CG10Full.lean) concerns every positive modulus, and every positive real epsilon. It even permits the tables to vary with the modulus. Mathematically the natural numbers in the range ending at the ceiling of the real cutoff are precisely the nonnegative integers strictly below the cutoff.
+The [combined paper](paper/congruences-and-squares.pdf) identifies the formal results in Section 8. The starting point is [Conjecture 10, page 8 of the 2006 preprint](https://arxiv.org/pdf/math/0608109#page=8). The statement in [CG10Full.lean](CG10Full.lean) concerns every positive modulus, and every positive real epsilon. It even permits the tables to vary with the modulus. Mathematically the natural numbers in the range ending at the ceiling of the real cutoff are precisely the nonnegative integers strictly below the cutoff.
 
 * `CG10.prescribed_residues` counts the integers meeting every list condition. Read it with `CG10.solutions`, defined at the end of [CG10.lean](CG10.lean).
 * `CG10.cilleruelo_granville_10` uses the equivalent condition that the set of solutions occupies at most d classes at every full prime power dividing the modulus.
@@ -25,7 +25,7 @@ lake env lean Check.lean
 lake env leanchecker -v CG10 CG10Full CG11Local CG11 AgreementForest Agreement AgreementFull RamifiedLocal Ramified Moments SquarefreeBlocks LowerBound PolynomialLower Growth Optimal Example31 Squares.Positions Squares.Windows Squares.Counting Squares.Descent Squares.Reduction Squares.Local Squares.RootBounds Squares.Lists Squares.Forward Squares.BGP Squares.Normalize Squares.Center Squares.Reverse Squares.Threshold Squares.Rates Squares
 ```
 
-For a kernel replay in an empty environment, use `lake env leanchecker -v --fresh CG10Full`. This includes imported declarations and takes substantially longer. [verification.txt](verification.txt) records the local checks. Here the compilation used direct invocations of Lean in dependency order, with the pinned Mathlib cache. The Lake configuration is provided for conventional rebuilds.
+For a kernel replay in an empty environment, use `lake env leanchecker --fresh Squares.BGP` ([run record](verification-bgp-fresh.txt)) or `lake env leanchecker -v --fresh CG10Full`. This includes imported declarations and takes substantially longer. [verification.txt](verification.txt) records the local checks. Here the compilation used direct invocations of Lean in dependency order, with the pinned Mathlib cache. The Lake configuration is provided for conventional rebuilds.
 
 ## Proof map
 
@@ -43,10 +43,10 @@ For a kernel replay in an empty environment, use `lake env leanchecker -v --fres
 ## Lower bounds
 
 * [Moments.lean](Moments.lean) partitions all $d^n$ words by their first $r$ binomial moments. Writing $q_i=A+iR$, $M=\prod q_i$, $Y_j=\sum_i a_i\binom{i}{j}M/q_i$ and $m_j=\sum_i a_i\binom{i}{j}$ gives the exact recurrence $(A+jR)Y_j+(j+1)RY_{j+1}=M m_j$. Subtraction for matching words bounds their diameter.
-* [SquarefreeBlocks.lean](SquarefreeBlocks.lean) sieves the starting point of the progression with step $(4n+d)!$. [LowerBound.lean](LowerBound.lean) uses the exponent gap to absorb the diameter constant. [PolynomialLower.lean](PolynomialLower.lean) builds a split polynomial and verifies separability modulo every prime of the modulus. The conclusion gives arbitrarily large squarefree moduli. Counting exactly $n$ prime factors in Proposition 3 remains outside this formalization.
+* [SquarefreeBlocks.lean](SquarefreeBlocks.lean) sieves the starting point of the progression with step $(4n+d)!$. [LowerBound.lean](LowerBound.lean) uses the exponent gap to absorb the diameter constant. [PolynomialLower.lean](PolynomialLower.lean) builds a split polynomial and verifies separability modulo every prime of the modulus. The conclusion gives arbitrarily large squarefree moduli. Counting exactly $n$ prime factors in Proposition 8 of the combined paper remains outside this formalization. So do Corollary 9, the Chebyshev refinement, the Fourier estimates and the quantitative criterion in Sections 5.3 to 7.
 * [Growth.lean](Growth.lean) estimates $\binom nk\varepsilon^k\le(1+\varepsilon)^n$ and controls both floors in the parameter choice. The statements `growth_10` and `growth_11` give witnesses for every sufficiently small positive epsilon. These imports use only Mathlib. [Optimal.lean](Optimal.lean) imports the upper bounds to justify the natural-number suprema, then proves the liminf statements in the extended real line.
 
-The [new log](verification-extensions.txt) records the project source hashes, direct compilation with warnings promoted to errors, the declarations in [Check.lean](Check.lean), and module replays in their imported environments.
+The [combined log](verification-combined.txt) records the project source hashes, direct compilation with warnings promoted to errors, the declarations in [Check.lean](Check.lean), and module replays in their imported environments.
 
 ## Credit
 

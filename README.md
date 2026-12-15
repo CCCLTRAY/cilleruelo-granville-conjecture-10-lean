@@ -1,29 +1,29 @@
 # Congruences in short intervals and squares in arithmetic progressions
 
-[Paper (PDF)](paper/crt-agreement.pdf) · [10](CG10Full.lean) · [11](CG11.lean) · [Proof guide](LEAN.md) · [Verification log](verification-combined.txt) · [Related work](RELATED.md) · [中文说明](README.zh-CN.md)
+[Combined paper (PDF)](paper/congruences-and-squares.pdf) · [LaTeX](paper/congruences-and-squares.tex) · [BGP](Squares/BGP.lean) · [CG10](CG10Full.lean) · [CG11](CG11.lean) · [Proof guide](LEAN.md) · [Verification log](verification-combined.txt) · [Related work](RELATED.md) · [中文说明](README.zh-CN.md)
 
 How many integers in a short interval can survive simultaneous congruence restrictions? At most four allowed residues at each of ten different primes can give over a million possibilities modulo their product. [Cilleruelo and Granville's Conjecture 10](https://arxiv.org/pdf/math/0608109#page=8) asks whether only a bounded number of them can occur together near zero.
 
-**Status.** The AI-assisted Lean proofs cover Conjectures 10 and 11, weighted partial agreement, ramified polynomial congruences and lower bounds. The upper bounds use the [linear forms theorem](OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean) from OpenAI's mathematical work. Its proof is included. The constructions for the lower bounds use only Mathlib. The manuscript has not been peer reviewed. We make no priority claim.
+**Status.** The AI-assisted Lean proofs cover Conjectures 10 and 11, weighted partial agreement, ramified polynomial congruences, lower bounds, the two-way height comparison and the eventual exact maximum of squares, including all ties. The upper bounds use the [linear forms theorem](OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean) from OpenAI's mathematical work. Its proof is included. The constructions for the lower bounds use only Mathlib. The manuscript has not been peer reviewed. We make no priority claim.
 
 ## Squares in arithmetic progressions
 
 For positive $N,q$ and an integer $a$, write $Q(N;q,a)$ for the number of squares among $a+qn$ for $0\le n<N$. Zero counts. The theorem [Squares.exact_all](Squares/BGP.lean) gives, for every sufficiently large $N$ and **all** positive steps and integer first terms,
 
-$
+$$
 \max_{q,a} Q(N;q,a)=Q(N;24,1)=k+1,\qquad h_k<N\le h_{k+1},
-$
+$$
 
 where $h_{2b}=b(3b+1)/2$ and $h_{2b+1}=(b+1)(3b+2)/2$. All ties have the form $(q,a)=z^2(24,1+24r)$ with $z\ge1$ and either $h_k-N+1\le r\le0$ or $r=1$ and $N=h_{k+1}$. This proves the [1992 eventual assertion of Bombieri, Granville and Pintz](https://dms.umontreal.ca/~andrew/PDF/SquaresinAPs.pdf) in the formalization [Squares.BGP](Squares/Reduction.lean). The threshold is unspecified. The stronger assertion for every $N\ge6$ remains outside the result.
 
 The two-list problem controls primitive progressions in both directions. Let $C_2(\varepsilon)$ denote the best constant of Conjecture 10 for two residues. For primitive pairs let $K_\cup(\delta)$ be the supremum of the counts under $q>N^{1+\delta}$ or $|a|>N^{2+\delta}$. For $K_\cap$ require both $q>N^{1+\delta}$ and $a>N^{2+\delta}$. Then
 
-$
+$$
 C_2\left(\frac{\delta}{2+\delta}\right)\le16 K_\cap(\delta)
 \le16 K_\cup(\delta)\le32 C_2\left(\frac{\delta}{2+2\delta}\right).
-$
+$$
 
-See [the forward bound](Squares/Forward.lean), [the reverse construction](Squares/Reverse.lean), [the optimal constants](Squares/Threshold.lean) and [the transfer of both limit rates](Squares/Rates.lean). The two-list and quadratic-polynomial constants agree exactly. For either height threshold the normalized lower limit is at least $2(\log 2)^2$. The matching upper estimate remains a separate problem.
+See [the forward bound](Squares/Forward.lean), [the reverse construction](Squares/Reverse.lean), [the optimal constants](Squares/Threshold.lean) and [the transfer of both limit rates](Squares/Rates.lean). The two-list and quadratic-polynomial constants agree exactly. For either height threshold the normalized lower limit is at least $2(\log 2)^2$. A matching upper estimate in unrestricted moduli remains open in this work.
 
 ## The congruence statement
 
@@ -57,7 +57,21 @@ $$
 \ \ge\ \frac{(\log d)^2}{2}.
 $$
 
-The [witnesses](Growth.lean) can have arbitrarily large squarefree modulus. For Conjecture 11 they use split monic polynomials whose discriminants are coprime to the modulus. The elementary construction partitions the modulus into $n$ pairwise coprime blocks. Individual blocks can be composite. The extra requirement of exactly $n$ prime factors in [Proposition 3](paper/crt-agreement.tex) remains a paper argument using Tao and Ziegler.
+The [witnesses](Growth.lean) can have arbitrarily large squarefree modulus. For Conjecture 11 they use split monic polynomials whose discriminants are coprime to the modulus. The elementary construction partitions the modulus into $n$ pairwise coprime blocks. Individual blocks can be composite. The construction with exactly $n$ primes uses Tao and Ziegler in the paper. The [earlier short note](paper/crt-agreement.pdf) is retained for reference.
+
+## Which upper bounds match?
+
+The following refinements in the [combined manuscript](paper/congruences-and-squares.pdf) are paper proofs. They are not covered by the Lean checks.
+
+Write $T_d(n,\varepsilon)$ for the best list bound with exactly $n$ different primes in $M$. For $d\ge2$ and $0<\varepsilon<1$ we obtain the same estimates for both the list and the polynomial problems.
+
+| Range | Maximum or order |
+|---|---|
+| $n\varepsilon<1$ | $d^n$ |
+| $n\varepsilon=1$ | $d^{n-1}$ |
+| $1<n\varepsilon\le2$ | $\asymp_d d^n/\sqrt{1+n-1/\varepsilon}$ |
+
+In Section 6.3, fixing $r<n\varepsilon<r+1$ with $r$ a fixed positive integer, the particular digit lists on narrow prime progressions have largest cluster of order $d^n n^{-r^2/2}$. This last assertion applies to that family only. Section 5.3 improves the unrestricted lower bound by using Chebyshev polynomials. Section 7 states what remains to obtain a uniform upper bound of the same logarithmic order.
 
 ## Proof idea
 
@@ -72,10 +86,13 @@ lake exe cache get
 lake build
 lake env lean Check.lean
 lake env leanchecker -v CG10 CG10Full CG11Local CG11 AgreementForest Agreement AgreementFull RamifiedLocal Ramified Moments SquarefreeBlocks LowerBound PolynomialLower Growth Optimal Example31 Squares.Positions Squares.Windows Squares.Counting Squares.Descent Squares.Reduction Squares.Local Squares.RootBounds Squares.Lists Squares.Forward Squares.BGP Squares.Normalize Squares.Center Squares.Reverse Squares.Threshold Squares.Rates Squares
+lake env leanchecker --fresh Squares.BGP
 python examples/check_agreement.py
+python examples/check_transfer.py
+python examples/check_moments.py
 ```
 
-The local build used Lean 4.35.0-rc2 and the pinned Mathlib revision. See the [build notes](LEAN.md) and [current checks](verification-combined.txt) for the direct Lean compilation, statement types, axiom lists and module replays. The [earlier log](verification.txt) records an additional replay of `CG10Full` from an empty environment and separate `lean4lean` checks on the original proof and numerical example.
+The local build used Lean 4.35.0-rc2 and the pinned Mathlib revision. See the [build notes](LEAN.md) and [current checks](verification-combined.txt) for the direct Lean compilation, statement types, axiom lists and module replays. A [fresh kernel replay of Squares.BGP](verification-bgp-fresh.txt) checked its import chain from an empty environment. The [earlier log](verification.txt) records an additional replay of `CG10Full` from an empty environment and separate `lean4lean` checks on the original proof and numerical example.
 
 ## Credit
 

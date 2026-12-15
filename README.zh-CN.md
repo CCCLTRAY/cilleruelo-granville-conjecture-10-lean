@@ -1,6 +1,6 @@
 # 短区间同余与等差数列中的平方数
 
-[English](README.md) · [论文](paper/crt-agreement.pdf) · [文献核对](RELATED.md) · [本次核验](verification-extensions.txt) · [第 10 号猜想的早期核验](verification.txt)
+[English](README.md) · [合稿 PDF](paper/congruences-and-squares.pdf) · [LaTeX](paper/congruences-and-squares.tex) · [早期短稿](paper/crt-agreement.pdf) · [文献核对](RELATED.md) · [合并核验](verification-combined.txt) · [BGP 从空环境重放](verification-bgp-fresh.txt) · [第 10 号猜想的早期核验](verification.txt)
 
 2026 年 12 月 15 日 · AI 辅助研究稿
 
@@ -9,6 +9,20 @@
 [主定理](Squares/BGP.lean)给出 [Bombieri、Granville 和 Pintz 1992 年猜想](https://dms.umontreal.ca/~andrew/PDF/SquaresinAPs.pdf)的充分大长度版本，包含所有正公差和任意整数首项，并且分类全部极值数列。没有给出显式起点，未解决每一个 $N\ge6$ 的版本。选取 $h_k<N\le h_{k+1}$，其中 $h_{2b}=b(3b+1)/2$，$h_{2b+1}=(b+1)(3b+2)/2$。最大值是 $k+1$。所有取等情形为 $(q,a)=z^2(24,1+24r)$，$z$ 为正整数，且 $h_k-N+1\le r\le0$，或 $r=1$ 且 $N=h_{k+1}$。
 
 [正向估计](Squares/Forward.lean)把本原数列中的平方根平移到短区间。[反向构造](Squares/Reverse.lean)从任意双余数例子中保留至少十六分之一的点，构造首项和公差同时很大的本原数列。[常数定理](Squares/Threshold.lean)同时证明两个猜想在二次情形下的最佳常数相等。[增长率](Squares/Rates.lean)给出上下极限的精确比例与高度门槛的渐近下界。见[合并核验记录](verification-combined.txt)。
+
+## 统一常数的上下界
+
+合稿第 5.3 节用切比雪夫多项式改进下界。第 6 节限制模数恰有 $n$ 个不同素因子，允许任意素数幂。对 $d\ge 2$ 和 $0<\varepsilon<1$，余数表问题和多项式问题都满足下表。
+
+| 范围 | 最大值或量级 |
+|---|---|
+| $n\varepsilon<1$ | $d^n$ |
+| $n\varepsilon=1$ | $d^{n-1}$ |
+| $1<n\varepsilon\le2$ | $\asymp_d d^n/\sqrt{1+n-1/\varepsilon}$ |
+
+对于第 6.3 节中用等差素数构造的特定余数表，固定正整数 $r$，在 $r<n\varepsilon<r+1$ 时，最大聚集数的量级为 $d^n n^{-r^2/2}$。这个结论限于该构造。任意模数的统一常数仍缺少匹配上界，第 7 节列出了一个充分条件。
+
+这些细化估计目前只有纸笔证明。第 8 节逐项说明 Lean 覆盖范围。[整数枚举脚本](examples/check_moments.py)在六个素数的例子中核对了实际区间和矩分组。[双向构造检查](examples/check_transfer.py)核对了第 3 节的数值例子和小参数情形。
 
 ## 结论与依赖
 
@@ -20,11 +34,11 @@ $$
 $$
 内满足所有要求的整数不超过 $N$ 个。即使允许余数表随 $M$ 变化，结论也成立。Lean 用自然数 $x<\lceil M^{1-\varepsilon}\rceil$ 精确表示半开区间，包含零。每张表取自然数表示的标准余数即可。实际定理也允许填入不可能命中的超范围数值。
 
-旧稿使用截断 Vojta 不等式处理对角线的交点。新稿只需 [公开的线性形式估计](https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean#L19-L21) 的有理数情形。它在同一批工作中有自己的证明，[接口](https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/UniformBound.lean#L45-L62)允许各个素数独立地选择整数基。我们的最终定理没有把 Vojta、GRH、普通 abc 或这个估计列为假设。此处也不作普通 abc 足以推出本题的断言。
+合稿只需 [公开的线性形式估计](https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean#L19-L21) 的有理数情形。它在同一批工作中有自己的证明，[接口](https://github.com/openai/math/blob/main/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/UniformBound.lean#L45-L62)允许各个素数独立地选择整数基。我们的最终定理没有把 Vojta、GRH、普通 abc 或这个估计列为假设。此处也不作普通 abc 足以推出本题的断言。
 
 ## 第 11 号猜想与加强版
 
-[原文第 9 页](https://arxiv.org/pdf/math/0608109#page=9) 的第 11 号猜想要求对任意 $d\ge2$ 次首一整系数多项式 $f$，统一控制上面区间内满足 $M\mid f(x)$ 的整数个数。只有 $p^2\mid M$ 时，才要求 $p\nmid\operatorname{disc}(f)$。[最终定理](CG11.lean) 保留了这个范围。原作者已指出从第 10 号猜想推导第 11 号猜想的办法。[局部证明](CG11Local.lean) 用结式的贝祖等式证明单根性，再证明同一模 $p$ 的根至多有一个提升。
+[原文第 9 页](https://arxiv.org/pdf/math/0608109#page=9) 的第 11 号猜想沿用前文的次数约定。对任意次数为 $d\ge2$ 的首一整系数多项式 $f$，统一控制上面区间内满足 $M\mid f(x)$ 的整数个数。只有 $p^2\mid M$ 时，才要求 $p\nmid\operatorname{disc}(f)$。[最终定理](CG11.lean) 保留了这个范围。原作者已指出从第 10 号猜想推导第 11 号猜想的办法。[局部证明](CG11Local.lean) 用结式的贝祖等式证明单根性，再证明同一模 $p$ 的根至多有一个提升。
 
 两个推广也已形式化。
 
@@ -61,15 +75,15 @@ $$
 
 ## 额外结果的范围
 
-六页论文第 1 至 4 页给出允许部分满足同余的加强版。若区间含有 $H\le M^{1-\varepsilon}$ 个连续整数，允许每个候选者各自漏掉一部分素数幂，只要漏掉的乘积不超过 $M^{\varepsilon/2}$，候选者个数仍有统一上界。对于多项式，文稿还给出判别式含坏素数时的有效模数，包含原文第 11 号猜想的情形。这些推广有纸面论证。
+合稿第 2 节给出允许部分满足同余的加强版。若区间含有 $H\le M^{1-\varepsilon}$ 个连续整数，允许每个候选者各自漏掉一部分素数幂，只要漏掉的乘积不超过 $M^{\varepsilon/2}$，候选者个数仍有统一上界。对于多项式，文稿还给出判别式含坏素数时的有效模数，包含原文第 11 号猜想的情形。这些推广有纸面论证。
 
-第 5 至 6 页另给出不依赖上述估计的下界。记 $N_d(\varepsilon)$ 为最小可用的统一上界。对固定整数 $d\ge2$，
+合稿第 5 节给出不依赖上述估计的下界。记 $N_d(\varepsilon)$ 为最小可用的统一上界。对固定整数 $d\ge2$，
 $$
  \liminf_{\varepsilon\downarrow0}
  \varepsilon^2\log(1/\varepsilon)\log N_d(\varepsilon)
  \ge \frac{(\log d)^2}{2}.
 $$
-取近邻的两两互素整数 $q_i=A+iR$，令 $M=\prod q_i$。考察所有数字 $a_i\in\{0,\ldots,d-1\}$ 给出的和 $\sum_i a_i M/q_i$。在模 $q_i$ 时只有第 $i$ 项还可能非零。固定数字向量的前几阶矩，展开 $1/(A+iR)$ 后对应低阶项全部抵消，许多不同的和就落在一个短区间里。若指定 $M$ 恰有 $n$ 个不同素因子，使用 [Tao 和 Ziegler 的定理 5](https://arxiv.org/pdf/1409.1327#page=5)。只求无平方因子时，论文第 5 页给出了初等选法。这里给出必要的增长速度，最佳上界的数量级仍未确定。
+取近邻的两两互素整数 $q_i=A+iR$，令 $M=\prod q_i$。考察所有数字 $a_i\in\{0,\ldots,d-1\}$ 给出的和 $\sum_i a_i M/q_i$。在模 $q_i$ 时只有第 $i$ 项还可能非零。固定数字向量的前几阶矩，展开 $1/(A+iR)$ 后对应低阶项全部抵消，许多不同的和就落在一个短区间里。若指定 $M$ 恰有 $n$ 个不同素因子，使用 [Tao 和 Ziegler 的定理 5](https://arxiv.org/pdf/1409.1327#page=5)。只求无平方因子时，合稿第 5.1 节给出了初等选法。这里给出必要的增长速度，最佳上界的数量级仍未确定。
 
 原作者记载 Poonen 在 1995 年问过 $d=4,\varepsilon=1/2$ 的情形。验证上述构造的例子取 $q_i=100000081213+30i$，$0\le i\le4$，以及 $\sum a_i=7,\sum i a_i=15$。15 个向量给出 15 个不同的解，每个素数上恰好四个余数。
 
@@ -93,4 +107,4 @@ $$
 - [CG10.lean](CG10.lean) 证明从线性形式估计到原题的推导。[CG10Full.lean](CG10Full.lean) 引入该估计的证明，得到两条不带额外数论假设的定理。[核验记录](verification.txt) 含实际类型和依赖检查。
 - 外部代码来自 OpenAI 数学库，采用 [Max Guillabert 为 Erdős 第 886 题移植的版本](https://github.com/max-otc/crx-erdos-886/tree/31d5dd97c997752523aa71c154dc4436db5a9fa8)。沿用了其中的线性形式定理，改写了基变换、选点、范数处理的若干步骤。第 886 题的结论没有作为输入。依赖的版本、许可证、来源与移植说明见 [NOTICE](NOTICE) 和 [OAI/PATCHES.md](OAI/PATCHES.md)。
 - [检查脚本](examples/check_agreement.py) 使用 Python 标准库，执行 `python examples/check_agreement.py` 即可核验 [两个整数例子](examples/crt-certificates.json)、31 个解的例子及 84,296 组森林计算。它不承担一般定理的证明。
-- [本次核验记录](verification-extensions.txt) 包含各模块哈希、编译结果、定理类型、公理清单和重放记录。新模块在已导入依赖的环境里重放。上界证明给出常数的存在性，目前没有实用的上界数值。
+- [合并核验记录](verification-combined.txt) 包含各模块哈希、编译结果、定理类型、公理清单和重放记录。此外，`leanchecker --fresh Squares.BGP` 在空环境里重放了 BGP 及其导入的声明，退出码为 0。上界证明给出常数的存在性，目前没有实用的上界数值。
