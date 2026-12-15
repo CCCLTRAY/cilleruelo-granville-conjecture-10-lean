@@ -1,0 +1,528 @@
+Squares and congruences | Lean verification | 2026-12-15
+Project modules compiled in dependency order into an empty project build.
+Precompiled imports: Mathlib 065356127b1dc0016f66b7283ce0ce2c4055aa55 and vendored OAI (autoImplicit=false).
+leanchecker -v replays modules against their imports.
+$ lean --version
+Lean (version 4.35.0-rc2, x86_64-unknown-linux-gnu, commit 11acb17ec6b07a8f9e9173e6845197929540936b, Release)
+exit 0
+
+Project sources (SHA256 with LF line endings)
+56a5c26d4b3b214d4affd9832209b0846cd385e0069da29811dea75d8713be91  CG10.lean
+2c4b895cb7911c344aa0aa21e6c629ef2afd5c3c0aae2186c17d53cb4136757d  CG10Full.lean
+de0c03e10cdee997cf9c60a2df87364d6ea66863cce68e18e3dc56534a5d92fd  CG11Local.lean
+c18e6f331b54b25fd8c0d22fb151eac9861a91d927868771c8681fd6a9245f97  CG11.lean
+0432e6ef9c5c34245657d0a5c101099e4d53c09bb6ddd5f0f1d4995dbab858df  AgreementForest.lean
+99cfd49640a152cf75232e7f6038c9f53322e290e069cc6fb54762f6f3c90f9b  Agreement.lean
+01af247d169e63a1b97f56c7bbd72a57bd6a38348ba721c5999039bc935a3018  AgreementFull.lean
+b77f358e433cc77c5394bca0a443371011475174da204001ef4fb6a227c238c3  RamifiedLocal.lean
+07135b1b8e20a137db982f39c04f0dc871ea4d33f6c78849fd951fd6b4c94954  Ramified.lean
+0a12fb2def5721637a8b10eb8ab3a78fa026de8ab532ad5ba8c84b6e32badd72  Moments.lean
+654f584c2c91b9282508d9593ac580a5535790c3b89a499549b55fdcfd9bc018  SquarefreeBlocks.lean
+95fb51e71b4d44883d89727aa99af8b98dea72e0415a849d77bf46c74b34cf78  LowerBound.lean
+36e78ce7c1589183d16b3b6324458c6cecc30d2dabe2c15895b291ac8da47efb  PolynomialLower.lean
+7ca5c8ff6e3a0f19fa69c68ecebd70abf8ff7db3ac180e8712d1ec9fb191dec2  Growth.lean
+609aa3a7e8edd658f0d207ac2958fdfe77dda40d8ec95f96532392cb1bf6fcbe  Optimal.lean
+bc884e356dd2ec04f1e2f43f253720d03bdaa04996a5da31c7bb441ebc78f5e0  Example31.lean
+ca99151fd8180474a78cec6dae84eb69bde66544b2bdb3cdf00dd292edcb096b  Squares/Positions.lean
+b7f65462b20f8fea9f7d3600479d151c52c3dbec1a438882d4d7c10730f9361d  Squares/Windows.lean
+a1b6fb60da1abc0c5a532602595af410f70053100c6d6705241c094bf5e8fd9d  Squares/Counting.lean
+2b052233f8183f596abd2f92b54aa38bb2b2f238a0b92f6145ea6f2269b797b8  Squares/Descent.lean
+e1ca97c01b781da953fcd010502aae574e9ea178a0ee0db215bf1c772d1459c7  Squares/Reduction.lean
+df6136772dbcaf3dd9ae5212e9fd9136e283deb6ba34c5f733d4f71e379cd21c  Squares/Local.lean
+86544fae6814b506d4d03d3f8209ba241c3c2ee7a01b228fcbe052d4b432115c  Squares/RootBounds.lean
+797519151b9db72cf953d446db1cf96f5ca1651385f8e2cc1326f8f4ea122681  Squares/Lists.lean
+28af34f8682329d654346804b10f4d32d72cc4ccd04da4d6d0a0a2b2ff683422  Squares/Forward.lean
+f54e926bae1a92ce309df4a45a828ed72be2eeca26f86253c7d230116e35199a  Squares/BGP.lean
+1423cc596209ec43d058b3bfec3d9cad97b71b17f94aa3c509be6f4738fee6bc  Squares/Normalize.lean
+f48bc3fae18ed61be82a96ba94915afab56c45edd1d5109b8f71bcd372fd227e  Squares/Center.lean
+ab9c93864ef9b8454b3d7e28bd762abf7ad7298e76105195501a1203afbb6efb  Squares/Reverse.lean
+5f005df8510c86e4271a3482248edb3eccacc78a32114f0eb26737ab56ac7d3c  Squares/Threshold.lean
+270b3302e23c3b872a629aec668aa4e5b74459820bc79a7bcf5888c4ec8b4aef  Squares/Rates.lean
+b892caae0ce2376a4b832ede950f56dfbb4f10790beef9b73fe28fabb957f465  Squares/SecondPositions.lean
+e4cca72bf04de2ad7d064488eeaca11101ed5a18854604374c52c9e557490b52  Squares/SecondWindows.lean
+bb79142ce78919d7c4a9fd68f0d8386af518a86a63ffa1c0b140af5cdf664b74  Squares/SecondLocal.lean
+e48f6afe1b9799475e381f8f62ab617591ca27ce11a373b85dc968d3f3aecf93  Squares/SecondReduction.lean
+927ef2f494c16a589ad4603e562484a6352dd59ebf0d67da0ad5835951361705  Squares/Second.lean
+9ed1bf50c1141e7642a1745f4f91aa670b761cf7c92609f3452e0fd3c277b4fc  Squares/Gap.lean
+836bad121e416d725b8578382f343796fea73fa0441b3f7a544031eaf41c3a13  Squares.lean
+ef373a0f6d413c001682b1932fa9c5bd8bd0425e70c5d8fe36b25bb5189efdfe  Check.lean
+
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/CG10.olean CG10.lean
+'CG10.conjecture10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CG10.lists' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/CG10Full.olean CG10Full.lean
+'OAI.NumberTheory.Vojta.Unbounded.LinearForms.uniformFormsBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CG10.cilleruelo_granville_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CG10.prescribed_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/CG11Local.olean CG11Local.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/CG11.olean CG11.lean
+'CG11.cilleruelo_granville_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/AgreementForest.olean AgreementForest.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Agreement.olean Agreement.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/AgreementFull.olean AgreementFull.lean
+'Agreement.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agreement.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/RamifiedLocal.olean RamifiedLocal.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Ramified.olean Ramified.lean
+'Ramified.polynomial_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Moments.olean Moments.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/SquarefreeBlocks.olean SquarefreeBlocks.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/LowerBound.olean LowerBound.lean
+'Moments.lower_bound_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/PolynomialLower.olean PolynomialLower.lean
+'Moments.lower_bound_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Growth.olean Growth.lean
+'Moments.growth_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.growth_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Optimal.olean Optimal.lean
+'Moments.liminf_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.liminf_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Example31.olean Example31.lean
+'CG10.witness31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CG10.lower_bound_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Positions.olean Squares/Positions.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Windows.olean Squares/Windows.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Counting.olean Squares/Counting.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Descent.olean Squares/Descent.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Reduction.olean Squares/Reduction.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Local.olean Squares/Local.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/RootBounds.olean Squares/RootBounds.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Lists.olean Squares/Lists.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Forward.olean Squares/Forward.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/BGP.olean Squares/BGP.lean
+'Squares.near_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.exact_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.bombieri_granville_pintz' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Normalize.olean Squares/Normalize.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Center.olean Squares/Center.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Reverse.olean Squares/Reverse.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Threshold.olean Squares/Threshold.lean
+'Squares.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.quadratic_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.finiteness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Rates.olean Squares/Rates.lean
+'Squares.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/SecondPositions.olean Squares/SecondPositions.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/SecondWindows.olean Squares/SecondWindows.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/SecondLocal.olean Squares/SecondLocal.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/SecondReduction.olean Squares/SecondReduction.lean
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Second.olean Squares/Second.lean
+'Squares.Second.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares/Gap.olean Squares/Gap.lean
+'Squares.Gap.ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.Gap.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.Gap.threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ lean -j5 -DwarningAsError=true -o .lake/build/lib/lean/Squares.olean Squares.lean
+exit 0
+$ lean -j5 -DwarningAsError=true Check.lean
+def CG10.solutions : ℕ → ℝ → (ℕ → Finset ℕ) → Finset ℕ :=
+fun m ε Ω =>
+  {x ∈ Finset.range ⌈↑m ^ (1 - ε)⌉₊ |
+    ∀ (p : ℕ), Nat.Prime p → p ∣ m → x % p ^ m.factorization p ∈ Ω (p ^ m.factorization p)}
+CG10.prescribed_residues (d : ℕ) (ε : ℝ) (he : 0 < ε) :
+  ∃ N,
+    ∀ (m : ℕ),
+      m ≠ 0 →
+        ∀ (Ω : ℕ → Finset ℕ),
+          (∀ (p : ℕ), Nat.Prime p → p ∣ m → (Ω (p ^ m.factorization p)).card ≤ d) → (CG10.solutions m ε Ω).card ≤ N
+CG10.cilleruelo_granville_10 (d : ℕ) (ε : ℝ) (he : 0 < ε) :
+  ∃ N,
+    ∀ (m : ℕ),
+      m ≠ 0 →
+        ∀ (S : Finset ℕ),
+          (∀ x ∈ S, ↑x < ↑m ^ (1 - ε)) →
+            (∀ (p : ℕ), Nat.Prime p → p ∣ m → (Finset.image (fun x => x % p ^ m.factorization p) S).card ≤ d) →
+              S.card ≤ N
+'OAI.NumberTheory.Vojta.Unbounded.LinearForms.uniformFormsBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'CG10.cilleruelo_granville_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CG10.prescribed_residues' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CG11.cilleruelo_granville_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Agreement.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramified.polynomial_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.lower_bound_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.lower_bound_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.growth_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.growth_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.liminf_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Moments.liminf_11' depends on axioms: [propext, Classical.choice, Quot.sound]
+CG11.cilleruelo_granville_11 (d : ℕ) (hd : 2 ≤ d) (ε : ℝ) (he : 0 < ε) :
+  ∃ N,
+    ∀ (m : ℕ),
+      m ≠ 0 →
+        ∀ (f : Polynomial ℤ),
+          f.Monic →
+            f.natDegree = d →
+              (∀ (p : ℕ), Nat.Prime p → p ^ 2 ∣ m → ¬↑p ∣ f.discr) →
+                {x ∈ Finset.range ⌈↑m ^ (1 - ε)⌉₊ | ↑m ∣ Polynomial.eval (↑x) f}.card ≤ N
+def Agreement.intervalBudget : Finset ℤ → (ℤ → ℕ) → ℕ → ℝ :=
+fun I w m =>
+  ∑ p ∈ m.primeFactors,
+    ↑(∑ j ∈ Finset.range (m.factorization p),
+          (Finset.image (fun x => x % ↑(p ^ (j + 1))) ({x ∈ I | j < (w x).factorization p})).card) *
+      Real.log ↑p
+Agreement.interval (d η : ℝ) (he : 0 < η) :
+  ∃ N,
+    ∀ (m : ℕ),
+      m ≠ 0 →
+        ∀ (a : ℤ) (H : ℕ),
+          0 < H →
+            ∀ (w : ℤ → ℕ),
+              (∀ y ∈ Finset.Ico a (a + ↑H), w y ∣ m) →
+                Agreement.intervalBudget (Finset.Ico a (a + ↑H)) w m ≤ d * Real.log ↑m →
+                  {y ∈ Finset.Ico a (a + ↑H) | ↑H * ↑m ^ η ≤ ↑(w y)}.card ≤ N
+def Ramified.reduced : Polynomial ℤ → ℕ → ℕ :=
+fun f m => ∏ p ∈ m.primeFactors, p ^ Ramified.depth f.natDegree (m.factorization p) p f.discr
+Ramified.lt_depth {d e p k : ℕ} {D : ℤ} : k < Ramified.depth d e p D ↔ k < e ∧ (k * d < e ∨ ¬↑p ^ (2 * (e - k)) ∣ D)
+Ramified.polynomial_interval (d : ℕ) (hd : 0 < d) (ε : ℝ) (he : 0 < ε) :
+  ∃ N,
+    ∀ (m : ℕ),
+      m ≠ 0 →
+        ∀ (f : Polynomial ℤ),
+          f.Monic →
+            f.natDegree = d →
+              ∀ (a : ℤ),
+                {y ∈ Finset.Ico a (a + ↑⌈↑(Ramified.reduced f m) ^ (1 - ε)⌉₊) | ↑m ∣ Polynomial.eval y f}.card ≤ N
+def Moments.boxes : ℕ → ℕ → ℕ → ℕ :=
+fun n d r => ∏ j ∈ Finset.range r, ((d - 1) * n.choose (j + 1) + 1)
+Moments.lower_bound_10 {n d r : ℕ} {ε : ℝ} (hn : 0 < n) (hd : 0 < d) (he : 0 < ε) (hex : ↑n * ε < ↑r + 1) (B : ℕ) :
+  ∃ m S,
+    B < m ∧
+      Squarefree m ∧
+        (∀ x ∈ S, ↑x < ↑m ^ (1 - ε)) ∧
+          (∀ (p : ℕ), Nat.Prime p → p ∣ m → (Finset.image (fun x => x % p ^ m.factorization p) S).card ≤ d) ∧
+            d ^ n ≤ Moments.boxes n d r * S.card
+Moments.lower_bound_11 {n d r : ℕ} {ε : ℝ} (hn : 0 < n) (hd : 0 < d) (he : 0 < ε) (hex : ↑n * ε < ↑r + 1) (B : ℕ) :
+  ∃ m f,
+    B < m ∧
+      Squarefree m ∧
+        f.Monic ∧
+          f.natDegree = d ∧
+            (∃ u, f = ∏ i, (Polynomial.X - Polynomial.C (u i))) ∧
+              (∀ (p : ℕ), Nat.Prime p → p ∣ m → ¬↑p ∣ f.discr) ∧
+                d ^ n ≤ Moments.boxes n d r * {x ∈ Finset.range ⌈↑m ^ (1 - ε)⌉₊ | ↑m ∣ Polynomial.eval (↑x) f}.card
+Moments.growth_10 {d : ℕ} (hd : 2 ≤ d) {c : ℝ} (hc : c < Real.log ↑d ^ 2 / 2) :
+  ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∀ (B : ℕ),
+      ∃ m S,
+        B < m ∧
+          Squarefree m ∧
+            (∀ x ∈ S, ↑x < ↑m ^ (1 - ε)) ∧
+              (∀ (p : ℕ), Nat.Prime p → p ∣ m → (Finset.image (fun x => x % p ^ m.factorization p) S).card ≤ d) ∧
+                c < ε ^ 2 * Real.log (1 / ε) * Real.log ↑S.card
+Moments.growth_11 {d : ℕ} (hd : 2 ≤ d) {c : ℝ} (hc : c < Real.log ↑d ^ 2 / 2) :
+  ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Set.Ioi 0),
+    ∀ (B : ℕ),
+      ∃ m f,
+        B < m ∧
+          Squarefree m ∧
+            f.Monic ∧
+              f.natDegree = d ∧
+                (∃ u, f = ∏ i, (Polynomial.X - Polynomial.C (u i))) ∧
+                  (∀ (p : ℕ), Nat.Prime p → p ∣ m → ¬↑p ∣ f.discr) ∧
+                    c <
+                      ε ^ 2 * Real.log (1 / ε) *
+                        Real.log ↑{x ∈ Finset.range ⌈↑m ^ (1 - ε)⌉₊ | ↑m ∣ Polynomial.eval (↑x) f}.card
+def Moments.counts10 : ℕ → ℝ → Set ℕ :=
+fun d ε =>
+  {k |
+    ∃ m S,
+      m ≠ 0 ∧
+        (∀ x ∈ S, ↑x < ↑m ^ (1 - ε)) ∧
+          (∀ (p : ℕ), Nat.Prime p → p ∣ m → (Finset.image (fun x => x % p ^ m.factorization p) S).card ≤ d) ∧
+            k = S.card}
+def Moments.counts11 : ℕ → ℝ → Set ℕ :=
+fun d ε =>
+  {k |
+    ∃ m f,
+      m ≠ 0 ∧
+        f.Monic ∧
+          f.natDegree = d ∧
+            (∀ (p : ℕ), Nat.Prime p → p ^ 2 ∣ m → ¬↑p ∣ f.discr) ∧
+              k = {x ∈ Finset.range ⌈↑m ^ (1 - ε)⌉₊ | ↑m ∣ Polynomial.eval (↑x) f}.card}
+def Moments.N10 : ℕ → ℝ → ℕ :=
+fun d ε => sSup (Moments.counts10 d ε)
+def Moments.N11 : ℕ → ℝ → ℕ :=
+fun d ε => sSup (Moments.counts11 d ε)
+Moments.liminf_10 {d : ℕ} (hd : 2 ≤ d) :
+  ↑(Real.log ↑d ^ 2 / 2) ≤
+    Filter.liminf (fun ε => ↑(ε ^ 2 * Real.log (1 / ε) * Real.log ↑(Moments.N10 d ε))) (nhdsWithin 0 (Set.Ioi 0))
+Moments.liminf_11 {d : ℕ} (hd : 2 ≤ d) :
+  ↑(Real.log ↑d ^ 2 / 2) ≤
+    Filter.liminf (fun ε => ↑(ε ^ 2 * Real.log (1 / ε) * Real.log ↑(Moments.N11 d ε))) (nhdsWithin 0 (Set.Ioi 0))
+def Squares.h : ℕ → ℤ :=
+fun i =>
+  have b := ↑(i / 2);
+  if i % 2 = 0 then b * (3 * b + 1) / 2 else (b + 1) * (3 * b + 2) / 2
+def Squares.hits : ℕ → ℤ → ℤ → Finset ℕ :=
+fun N q a => {n ∈ Finset.range N | ∃ x, a + q * ↑n = x ^ 2}
+def Squares.Q : ℕ → ℤ → ℤ → ℕ :=
+fun N q a => (Squares.hits N q a).card
+def Squares.Tie : ℕ → ℕ → ℤ → Prop :=
+fun N k r => Squares.h k - ↑N + 1 ≤ r ∧ r ≤ 0 ∨ r = 1 ∧ ↑N = Squares.h (k + 1)
+def Squares.ExactOn : (ℕ → ℕ → Prop) → Prop :=
+fun P =>
+  ∃ N₀,
+    ∀ N ≥ N₀,
+      ∃ k,
+        2 ≤ k ∧
+          Squares.h k < ↑N ∧
+            ↑N ≤ Squares.h (k + 1) ∧
+              Squares.Q N 24 1 = k + 1 ∧
+                ∀ (q : ℕ) (a : ℤ),
+                  0 < q →
+                    P N q →
+                      Squares.Q N (↑q) a ≤ k + 1 ∧
+                        (Squares.Q N (↑q) a = k + 1 ↔
+                          ∃ z r, 0 < z ∧ q = z ^ 2 * 24 ∧ a = ↑z ^ 2 * (1 + 24 * r) ∧ Squares.Tie N k r)
+def Squares.BGP : Prop :=
+∃ N₀, ∀ N ≥ N₀, ∀ (q : ℕ) (a : ℤ), 0 < q → Squares.Q N (↑q) a ≤ Squares.Q N 24 1
+def Squares.Two : ℕ → Finset ℕ → Prop :=
+fun M S => ∀ (p : ℕ), Nat.Prime p → p ∣ M → (Finset.image (fun x => x % p ^ M.factorization p) S).card ≤ 2
+def Squares.Short : ℝ → ℕ → Finset ℕ → Prop :=
+fun ε M S => ∀ x ∈ S, ↑x < ↑M ^ (1 - ε)
+def Squares.BothLarge : ℝ → ℕ → ℕ → ℤ → Prop :=
+fun δ N q a => ↑N ^ (1 + δ) < ↑q ∧ ↑N ^ (2 + δ) < ↑a
+def Squares.EitherLarge : ℝ → ℕ → ℕ → ℤ → Prop :=
+fun δ N q a => ↑N ^ (1 + δ) < ↑q ∨ ↑N ^ (2 + δ) < |↑a|
+def Squares.counts : Bool → ℝ → Set ℕ :=
+fun both δ =>
+  {k |
+    ∃ N q a,
+      0 < N ∧
+        0 < q ∧
+          q.Coprime a.natAbs ∧
+            (if both = true then Squares.BothLarge δ N q a else Squares.EitherLarge δ N q a) ∧ k = Squares.Q N (↑q) a}
+def Squares.K : Bool → ℝ → ℕ :=
+fun both δ => sSup (Squares.counts both δ)
+def Squares.listRate : ℝ → ℝ :=
+fun ε => 4 * (ε ^ 2 * Real.log (1 / ε) * Real.log ↑(Moments.N10 2 ε))
+def Squares.heightRate : Bool → ℝ → ℝ :=
+fun both δ => δ ^ 2 * Real.log (1 / δ) * Real.log ↑(Squares.K both δ)
+Squares.forward {N q : ℕ} {a : ℤ} {δ : ℝ} (hd : 0 < δ) (hq : 0 < q) (hc : q.Coprime a.natAbs)
+  (h : Squares.EitherLarge δ N q a) :
+  ∃ S, Squares.Short (δ / (2 + 2 * δ)) q S ∧ Squares.Two q S ∧ Squares.Q N (↑q) a ≤ 2 * S.card
+Squares.reverse_transfer {δ : ℝ} (hd : 0 < δ) {M : ℕ} (hm : M ≠ 0) {S : Finset ℕ} (hb : Squares.Short (δ / (2 + δ)) M S)
+  (ht : Squares.Two M S) :
+  ∃ N q a, 0 < N ∧ 0 < q ∧ q.Coprime a.natAbs ∧ Squares.BothLarge δ N q a ∧ S.card ≤ 16 * Squares.Q N (↑q) a
+Squares.finiteness_iff :
+  (∀ (ε : ℝ), 0 < ε → BddAbove (Moments.counts10 2 ε)) ↔ ∀ (δ : ℝ), 0 < δ → BddAbove (Squares.counts true δ)
+Squares.comparison {δ : ℝ} (hd : 0 < δ) :
+  Moments.N10 2 (δ / (2 + δ)) ≤ 16 * Squares.K true δ ∧
+    Squares.K true δ ≤ Squares.K false δ ∧ Squares.K false δ ≤ 2 * Moments.N10 2 (δ / (2 + 2 * δ))
+Squares.quadratic_constants {ε : ℝ} (he : 0 < ε) : Moments.N11 2 ε = Moments.N10 2 ε
+Squares.rates (both : Bool) :
+  Filter.liminf (fun t => ↑(Squares.heightRate both t)) (nhdsWithin 0 (Set.Ioi 0)) =
+      Filter.liminf (fun t => ↑(Squares.listRate t)) (nhdsWithin 0 (Set.Ioi 0)) ∧
+    Filter.limsup (fun t => ↑(Squares.heightRate both t)) (nhdsWithin 0 (Set.Ioi 0)) =
+      Filter.limsup (fun t => ↑(Squares.listRate t)) (nhdsWithin 0 (Set.Ioi 0))
+Squares.threshold_lower (both : Bool) :
+  ↑(2 * Real.log 2 ^ 2) ≤ Filter.liminf (fun t => ↑(Squares.heightRate both t)) (nhdsWithin 0 (Set.Ioi 0))
+Squares.near_heights (δ : ℝ) (hd : 0 < δ) :
+  ∃ L,
+    ∀ (N q : ℕ) (a : ℤ), 0 < q → q.Coprime a.natAbs → L < Squares.Q N (↑q) a → ↑q ≤ ↑N ^ (1 + δ) ∧ |↑a| ≤ ↑N ^ (2 + δ)
+Squares.quadratic_height : ∃ L, Squares.Height 2 1 L
+Squares.exact_all : Squares.ExactOn fun x x_1 => True
+Squares.bombieri_granville_pintz : Squares.BGP
+'Squares.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.reverse_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.finiteness_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.quadratic_constants' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.rates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.threshold_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.near_heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.quadratic_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.exact_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.bombieri_granville_pintz' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Squares.Second.Base : ℤ → Prop :=
+fun c => c = 1 ∨ c = 49
+def Squares.Second.u : ℤ → ℕ → ℤ :=
+fun c i =>
+  30 * ↑(i / 4) +
+    if c = 1 then if i % 4 = 0 then 1 else if i % 4 = 1 then 11 else if i % 4 = 2 then 19 else 29
+    else if i % 4 = 0 then 7 else if i % 4 = 1 then 13 else if i % 4 = 2 then 17 else 23
+def Squares.Second.H : ℤ → ℕ → ℤ :=
+fun c i => (Squares.Second.u c i ^ 2 - c) / 120
+def Squares.Second.Tie : ℤ → ℕ → ℕ → ℤ → Prop :=
+fun c N k r => Squares.Second.H c k - ↑N + 1 ≤ r ∧ r ≤ 0 ∨ r = 1 ∧ ↑N = Squares.Second.H c (k + 1)
+def Squares.Second.Winner : ℕ → ℕ → ℤ → Prop :=
+fun N q a =>
+  ∃ z c r k,
+    0 < z ∧
+      Squares.Second.Base c ∧
+        q = z ^ 2 * 120 ∧
+          a = ↑z ^ 2 * (c + 120 * r) ∧
+            Squares.Q N 120 c = Squares.Second.value N ∧
+              Squares.Second.H c k < ↑N ∧ ↑N ≤ Squares.Second.H c (k + 1) ∧ Squares.Second.Tie c N k r
+def Squares.Second.value : ℕ → ℕ :=
+fun N => max (Squares.Q N 120 1) (Squares.Q N 120 49)
+def Squares.Second.onset : ℕ :=
+max (2 ^ 72) (4 * Moments.N10 2 (1 / 4) ^ 2)
+def Squares.Second.restricted : ℕ → Set ℕ :=
+fun N => {j | ∃ q a, 0 < q ∧ ¬Squares.Family q a ∧ Squares.Q N (↑q) a = j}
+Squares.Second.positions {c : ℤ} (hc : Squares.Second.Base c) (n : ℤ) :
+  (∃ x, c + 120 * n = x ^ 2) ↔ ∃ i, n = Squares.Second.H c i
+Squares.Second.windows {c : ℤ} {N k : ℕ} (hc : Squares.Second.Base c) (hk : 225 ≤ k) (lo : Squares.Second.H c k < ↑N)
+  (hi : ↑N ≤ Squares.Second.H c (k + 1)) (r : ℤ) :
+  Squares.Q N 120 (c + 120 * r) ≤ k + 1 ∧
+    (Squares.Q N 120 (c + 120 * r) = k + 1 ↔ Squares.Second.Tie c N k r) ∧ Squares.Q N 120 c = k + 1
+Squares.Second.gap {q : ℕ} {a : ℤ} (hq : 0 < q) (hc : q.Coprime a.natAbs) :
+  3 * (Squares.roots q a).card ^ 2 ≤ 8 * q ∧ ((Squares.roots q a).card ^ 2 ≤ 2 * q ∨ q = 24 ∨ q = 120)
+Squares.Second.sixth {q : ℕ} {a : ℤ} (hq : 0 < q) (hc : q.Coprime a.natAbs) : (Squares.roots q a).card ^ 6 ≤ 128 ^ 6 * q
+Squares.Second.classification {N : ℕ} (hn : Squares.Second.onset ≤ N) (q : ℕ) (a : ℤ) (hq : 0 < q)
+  (hf : ¬Squares.Family q a) :
+  Squares.Q N (↑q) a ≤ Squares.Second.value N ∧
+    (Squares.Q N (↑q) a = Squares.Second.value N ↔ Squares.Second.Winner N q a)
+Squares.Second.error_one {N : ℕ} (hn : 0 < N) {c : ℤ} (hc : Squares.Second.Base c) :
+  |↑(Squares.Q N 120 c) - 16 / √120 * √↑N| ≤ 1
+Squares.Second.jumps (s : ℕ) :
+  Squares.Second.H 49 (4 * s) - Squares.Second.H 1 (4 * s) = 3 * ↑s ∧
+    Squares.Second.H 1 (4 * s + 2) - Squares.Second.H 49 (4 * s + 2) = ↑s + 1
+Squares.Second.alternate (B : ℕ) :
+  (∃ N > B, Squares.Q N 120 49 < Squares.Q N 120 1) ∧ ∃ N > B, Squares.Q N 120 1 < Squares.Q N 120 49
+Squares.Second.infinitely_often :
+  {N | Squares.Second.onset ≤ N ∧ Squares.Q N 120 49 < Squares.Q N 120 1}.Infinite ∧
+    {N | Squares.Second.onset ≤ N ∧ Squares.Q N 120 1 < Squares.Q N 120 49}.Infinite
+Squares.Second.exact :
+  (∀ N ≥ Squares.Second.onset,
+      IsGreatest (Squares.Second.restricted N) (Squares.Second.value N) ∧
+        |↑(Squares.Second.value N) - 16 / √120 * √↑N| ≤ 1 ∧
+          ∀ (q : ℕ) (a : ℤ),
+            0 < q ∧ ¬Squares.Family q a ∧ Squares.Q N (↑q) a = Squares.Second.value N ↔ Squares.Second.Winner N q a) ∧
+    {N | Squares.Second.onset ≤ N ∧ Squares.Q N 120 49 < Squares.Q N 120 1}.Infinite ∧
+      {N | Squares.Second.onset ≤ N ∧ Squares.Q N 120 1 < Squares.Q N 120 49}.Infinite
+'Squares.Second.positions' depends on axioms: [propext, Quot.sound]
+'Squares.Second.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.Second.sixth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.Second.error_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.Second.infinitely_often' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.Second.exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Squares.Gap.best : ℕ → ℕ :=
+fun N => sSup {m | ∃ q a, 0 < q ∧ Squares.Q N (↑q) a = m}
+def Squares.Gap.outside : ℕ → ℕ :=
+fun N => sSup (Squares.Second.restricted N)
+def Squares.Family : ℕ → ℤ → Prop :=
+fun q a => ∃ z r, 0 < z ∧ q = z ^ 2 * 24 ∧ a = ↑z ^ 2 * (1 + 24 * r)
+def Squares.Gap.jump : ℕ → ℕ :=
+fun s => (15 * s ^ 2 + s) / 2 + 1
+Squares.Gap.first_error {N : ℕ} (hn : 3 ≤ N) : |↑(Squares.Q N 24 1) - √(8 / 3) * √↑N| ≤ 1
+Squares.Gap.ratio_limit :
+  Filter.Tendsto (fun N => ↑(Squares.Gap.outside N) / ↑(Squares.Gap.best N)) Filter.atTop (nhds (2 / √5))
+Squares.Gap.jump_strict {s : ℕ} (hs : 3 ≤ s) :
+  2 / √5 * ↑(Squares.Q (Squares.Gap.jump s) 24 1) < ↑(Squares.Q (Squares.Gap.jump s) 120 1)
+Squares.Gap.endpoint : {N | 2 / √5 * ↑(Squares.Gap.best N) < ↑(Squares.Q N 120 1)}.Infinite
+Squares.Gap.threshold_iff (c : ℝ) :
+  (∃ B, ∀ N ≥ B, ∀ (q : ℕ) (a : ℤ), 0 < q → c * ↑(Squares.Gap.best N) < ↑(Squares.Q N (↑q) a) → Squares.Family q a) ↔
+    2 / √5 < c
+'Squares.Gap.first_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.Gap.ratio_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.Gap.jump_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.Gap.endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Squares.Gap.threshold_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0
+$ leanchecker -v Squares.Gap Squares
+replaying Squares
+replaying Squares.BGP
+replaying Squares.Rates
+replaying Squares.Forward
+replaying Squares.Windows
+replaying Squares.Counting
+replaying Squares.SecondReduction
+replaying Squares.SecondWindows
+replaying Squares.Threshold
+replaying Squares.Reduction
+replaying Squares.Lists
+replaying Squares.SecondLocal
+replaying Squares.Positions
+replaying Squares.SecondPositions
+replaying Squares.Second
+replaying Squares.RootBounds
+replaying Squares.Local
+replaying Squares.Center
+replaying Squares.Descent
+replaying Squares.Reverse
+replaying Squares.Normalize
+replaying Squares.Gap
+exit 0
+$ leanchecker -v Squares.SecondPositions Squares.SecondWindows Squares.SecondLocal Squares.SecondReduction Squares.Second
+replaying Squares.Second
+replaying Squares.SecondReduction
+replaying Squares.SecondLocal
+replaying Squares.SecondWindows
+replaying Squares.SecondPositions
+exit 0
+$ leanchecker -v CG10 CG10Full CG11Local CG11 AgreementForest Agreement AgreementFull RamifiedLocal Ramified Moments SquarefreeBlocks LowerBound PolynomialLower Growth Optimal Example31 Squares.Positions Squares.Windows Squares.Counting Squares.Descent Squares.Reduction Squares.Local Squares.RootBounds Squares.Lists Squares.Forward Squares.BGP Squares.Normalize Squares.Center Squares.Reverse Squares.Threshold Squares.Rates
+replaying Squares.Rates
+replaying Squares.Threshold
+replaying Squares.Reverse
+replaying Squares.Center
+replaying Squares.Normalize
+replaying Squares.BGP
+replaying Squares.Forward
+replaying Squares.Lists
+replaying Squares.RootBounds
+replaying Squares.Local
+replaying Squares.Reduction
+replaying Squares.Descent
+replaying Squares.Counting
+replaying Squares.Windows
+replaying Squares.Positions
+replaying Example31
+replaying Optimal
+replaying Growth
+replaying PolynomialLower
+replaying LowerBound
+replaying SquarefreeBlocks
+replaying Moments
+replaying Ramified
+replaying RamifiedLocal
+replaying AgreementFull
+replaying Agreement
+replaying AgreementForest
+replaying CG11
+replaying CG11Local
+replaying CG10Full
+replaying CG10
+exit 0

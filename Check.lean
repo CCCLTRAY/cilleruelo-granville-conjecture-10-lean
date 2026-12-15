@@ -101,3 +101,18 @@ import Squares
 #print axioms Squares.Second.error_one
 #print axioms Squares.Second.infinitely_often
 #print axioms Squares.Second.exact
+
+#print Squares.Gap.best
+#print Squares.Gap.outside
+#print Squares.Family
+#print Squares.Gap.jump
+#check Squares.Gap.first_error
+#check Squares.Gap.ratio_limit
+#check Squares.Gap.jump_strict
+#check Squares.Gap.endpoint
+#check Squares.Gap.threshold_iff
+#print axioms Squares.Gap.first_error
+#print axioms Squares.Gap.ratio_limit
+#print axioms Squares.Gap.jump_strict
+#print axioms Squares.Gap.endpoint
+#print axioms Squares.Gap.threshold_iff

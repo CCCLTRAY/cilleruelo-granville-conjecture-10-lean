@@ -1,6 +1,6 @@
 # Congruences and squares in Lean
 
-The [combined paper](paper/congruences-and-squares.pdf) identifies the formal results in Section 8. The starting point is [Conjecture 10, page 8 of the 2006 preprint](https://arxiv.org/pdf/math/0608109#page=8). The statement in [CG10Full.lean](CG10Full.lean) concerns every positive modulus, and every positive real epsilon. It even permits the tables to vary with the modulus. Mathematically the natural numbers in the range ending at the ceiling of the real cutoff are precisely the nonnegative integers strictly below the cutoff.
+The [combined paper](paper/congruences-and-squares.pdf) records the scope at the earlier revision. The sharp relative gap below extends that development. The starting point is [Conjecture 10, page 8 of the 2006 preprint](https://arxiv.org/pdf/math/0608109#page=8). The statement in [CG10Full.lean](CG10Full.lean) concerns every positive modulus, and every positive real epsilon. It even permits the tables to vary with the modulus. Mathematically the natural numbers in the range ending at the ceiling of the real cutoff are precisely the nonnegative integers strictly below the cutoff.
 
 * `CG10.prescribed_residues` counts the integers meeting every list condition. Read it with `CG10.solutions`, defined at the end of [CG10.lean](CG10.lean).
 * `CG10.cilleruelo_granville_10` uses the equivalent condition that the set of solutions occupies at most d classes at every full prime power dividing the modulus.
@@ -26,7 +26,17 @@ The Lean proof of Theorem 1 establishes the eventual classification. The paper g
 
 Run `python examples/check_extrema.py` for finite tests of the local coefficients and the window endpoints.
 
-The formal argument uses the additive constant in the linear forms theorem. The alternative geometric derivation in Section 2.1 and the degree estimate in terms of $D_k(\tau)$ in Section 7 are outside the formalization.
+The formal argument uses the additive constant in the linear forms theorem. In the archived long version, the alternative geometric derivation in Section 2.1 and the degree estimate in terms of $D_k(\tau)$ in Section 7 are outside the formalization.
+
+### Sharp relative gap
+
+[Squares/Gap.lean](Squares/Gap.lean) defines `best` and `outside` as suprema of the two actual sets of counts. The exclusion in the second set applies to all of `Squares.Family`, even to shifts losing at that particular length.
+
+* `Squares.Gap.ratio_limit` proves convergence of the quotient to $2/\sqrt5$ using error bounds of one and the eventual identifications of the suprema.
+* `jump_strict` proves $2Q(N;24,1)/\sqrt5 < Q(N;120,1)$ for $N=(15s^2+s)/2+1$ and every integer $s\ge3$. By the first maximum theorem, `endpoint` gives infinitely many violations at the limiting proportion itself.
+* `threshold_iff` quantifies over every real threshold, then all sufficiently large lengths, all positive steps and all integer starts. The implication from **strictly exceeding** that proportion of the maximum to family membership holds exactly for thresholds above $2/\sqrt5$.
+
+See [the recheck](verification-split.txt) for the definitions, full theorem types and axiom reports.
 
 ## Building
 
@@ -40,7 +50,7 @@ LEAN_NUM_THREADS=1 lake env leanchecker -v Squares
 LEAN_NUM_THREADS=1 lake env leanchecker -v CG10 CG10Full CG11Local CG11 AgreementForest Agreement AgreementFull RamifiedLocal Ramified Moments SquarefreeBlocks LowerBound PolynomialLower Growth Optimal Example31
 ```
 
-The prefix `Squares` checks the root module and every `Squares.*` module. Limiting the checker to one worker reduces peak memory. To inspect just the final declaration after building, run `lake env leanchecker -v Squares.Second`.
+The prefix `Squares` checks the root module and every `Squares.*` module. Limiting the checker to one worker reduces peak memory. To inspect just the final declaration after building, run `lake env leanchecker -v Squares.Gap`.
 
 For a kernel replay in an empty environment, use `lake env leanchecker --fresh Squares.BGP` ([earlier run](verification-bgp-fresh.txt)), `lake env leanchecker --fresh Squares.Second` or `lake env leanchecker -v --fresh CG10Full`. This includes imported declarations and takes substantially longer. [verification.txt](verification.txt) records the local checks. Here the compilation used direct invocations of Lean in dependency order, with the pinned Mathlib cache. The Lake configuration is provided for conventional rebuilds.
 
@@ -63,7 +73,7 @@ For a kernel replay in an empty environment, use `lake env leanchecker --fresh S
 * [SquarefreeBlocks.lean](SquarefreeBlocks.lean) sieves the starting point of the progression with step $(4n+d)!$. [LowerBound.lean](LowerBound.lean) uses the exponent gap to absorb the diameter constant. [PolynomialLower.lean](PolynomialLower.lean) builds a split polynomial and verifies separability modulo every prime of the modulus. The conclusion gives arbitrarily large squarefree moduli. Counting exactly $n$ prime factors in Proposition 10 of the combined paper remains outside this formalization. So do Corollary 11, the Chebyshev refinement, the Fourier estimates and the quantitative criterion in Sections 5.3 to 7.
 * [Growth.lean](Growth.lean) estimates $\binom nk\varepsilon^k\le(1+\varepsilon)^n$ and controls both floors in the parameter choice. The statements `growth_10` and `growth_11` give witnesses for every sufficiently small positive epsilon. These imports use only Mathlib. [Optimal.lean](Optimal.lean) imports the upper bounds to justify the natural-number suprema, then proves the liminf statements in the extended real line.
 
-The [combined log](verification-combined.txt) records the project source hashes, direct compilation with warnings promoted to errors, the declarations in [Check.lean](Check.lean), and module replays in their imported environments.
+The [current log](verification-split.txt) records the project source hashes, direct compilation with warnings promoted to errors, the declarations in [Check.lean](Check.lean), and module replays in their imported environments.
 
 ## Credit
 

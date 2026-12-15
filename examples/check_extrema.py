@@ -95,6 +95,12 @@ def windows():
     for s in range(1, 190):
         i = 4 * s
         assert b[i] - a[i] == 3 * s and a[i + 2] - b[i + 2] == s + 1
+    for s in range(3, 190):
+        n = (15*s*s + s)//2 + 1
+        assert n == a[4*s] + 1
+        q, u = (bisect_left(h, n) for h in (positions[24, 1], a))
+        assert u == 4*s + 1 and 4*q*q < 5*u*u
+    print("The endpoint is exceeded at the jumps of 1 + 120n for 3 <= s < 190.")
     assert bisect_left(a, 21) == bisect_left(b, 21) == bisect_left(positions[24, 1], 21) == 7
     print(f"{tests} window checks, 225 <= k <= 500. The two identities for the jump lengths hold.")
 
