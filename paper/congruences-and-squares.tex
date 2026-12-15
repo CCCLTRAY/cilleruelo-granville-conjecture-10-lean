@@ -1,7 +1,7 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
-\usepackage[margin=30mm,top=28mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage[margin=28mm,top=28mm,bottom=28mm,headheight=15pt]{geometry}
 \usepackage{xcolor,fancyhdr}
 \definecolor{link}{HTML}{065A62}
 \usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,hypertexnames=false]{hyperref}
@@ -14,12 +14,15 @@
 \setlength{\parindent}{1.25em}
 \setlength{\emergencystretch}{2em}
 \raggedbottom
+\clubpenalty=10000\widowpenalty=10000\displaywidowpenalty=10000
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\FF}{\mathcal F}
 \newcommand{\ee}{\varepsilon}
 \newcommand{\dd}{\delta}
 \newcommand{\Ka}{K_{\cap}}
@@ -31,57 +34,59 @@
 \DeclareMathOperator{\rad}{rad}
 \DeclareMathOperator{\disc}{disc}
 \newcommand{\repo}{https://github.com/CCCLTRAY/cilleruelo-granville-conjecture-10-lean}
-\newcommand{\rev}{82097ea95edf7cdd98c97ac61fb9458ab337d3f1}
+\newcommand{\rev}{0006c231533db80403760d4f65c454c29c280b29}
 \newcommand{\code}[2]{\href{\repo/blob/\rev/#1}{\ltag{#2}}}
 \newcommand{\source}[2]{\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/#1.lean}{\ltag{#2}}}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
 {\LARGE\bfseries Congruences in Short Intervals and the\\[3pt]
-Maximum Number of Squares in an\\[3pt] Arithmetic Progression\par}
+Maximum Number of Squares\\[3pt] in an Arithmetic Progression\par}
 \medskip
 {\small Research draft \quad 15 December 2026}
 \end{center}
+
 \begin{abstract}
-For every sufficiently large $N$, the progression $1,25,\ldots,1+24(N-1)$
-contains as many squares as any nonconstant $N$-term arithmetic progression
-of integers. We classify all cases of equality. We deduce this result
-from a bound for integers in short intervals satisfying prescribed
-congruences, allowing different integers to satisfy different parts of
-the prescription. A uniform linear forms theorem supplies the Diophantine
-input. We obtain the two conjectures of Cilleruelo and Granville on
-residue lists and polynomial roots. In the quadratic case we prove a
-converse that compares the optimal constants with the number of squares
-possible when the primitive coefficients are large. Matching moments
-give a lower bound for the growth of these constants. For moduli with
-$n$ distinct prime factors we determine the order of the maximum
-throughout $0<n\varepsilon\le2$, where the interval has length
-$M^{1-\varepsilon}$.
+We prove a conjecture of Bombieri, Granville and Pintz. For all
+sufficiently large $N$, the progression $1+24n$, $0\le n<N$, contains
+as many squares as any nonconstant $N$-term arithmetic progression
+of integers. Excluding every $z^2(1+24(n+r))$ with $z,r\in\Z$ and
+$z\ne0$, the maximum is attained by $1+120n$ or $49+120n$. We
+classify all ties in both problems. The key estimate bounds the
+number of integers in a short interval satisfying congruences to
+varying prime-power depths. It implies Conjectures 10 and 11 of
+Cilleruelo and Granville on residue lists and polynomial roots.
+For two residues we prove a converse, relating the optimal bound to
+the number of squares in primitive progressions with large coefficients.
+We give lower bounds for these constants and matching estimates
+for fixed list size when the modulus $M$ has $n$ distinct prime factors
+and the interval has length $M^{1-\varepsilon}$ with $0<n\varepsilon\le2$.
 \end{abstract}
 
 \noindent{\small\textbf{2020 Mathematics Subject Classification.}
 Primary 11B25, 11A07. Secondary 11D45.}
 
 \section{Introduction}
-The first seven terms of $1+24n$, with $n$ starting at zero, contain
-the four squares $1,25,49,121$. Moving the window one step to the
-right loses $1$ and gains $169$. Even if the step $24$ is known to be
-optimal, the endpoints matter. A second difficulty is to rule out a
-different progression whose step grows arbitrarily quickly with $N$.
+The first seven terms of $1+24n$, starting at $n=0$, contain the four
+squares $1,25,49,121$. Moving the window one step to the right loses
+$1$ and gains $169$. Thus even for a fixed step different windows
+can tie. The harder task is to rule out competing steps that grow
+arbitrarily fast with the length of the progression.
 
 For $N,q\in\Z_{>0}$ and $a\in\Z$ write
 \[
- Q(N;q,a)=\#\{0\le n<N:a+qn=x^2\text{ for some }x\in\Z\},
+ Q(N;q,a)=\#\{0\le n<N:a+qn\text{ is a square}\},
  \qquad Q(N)=\max_{q,a}Q(N;q,a).
 \]
-Zero counts as a square. Reversing a progression deals with negative
-steps. The positions of squares in $1+24n$ are the generalized
+Here $n$ is an integer and zero counts as a square. Reversal handles
+negative steps. The positions of squares in $1+24n$ are the generalized
 pentagonal numbers
 \[
  h_{2b}=\frac{b(3b+1)}2,\qquad
  h_{2b+1}=\frac{(b+1)(3b+2)}2,\qquad b=0,1,\ldots .
 \]
-Indeed $x^2\equiv1\bmod24$ holds exactly when $\gcd(x,6)=1$.
+Indeed the positive roots of squares congruent to $1$ modulo $24$
+are $6b+1$ and $6b+5$ for $b\ge0$.
 
 \begin{theorem}[Eventual maximum and all ties]\label{bgp}
 There is an absolute $N_0$ such that for each $N\ge N_0$, on writing
@@ -101,21 +106,62 @@ equality for large $N$, indexing $24n-23$ from one. The order of
 magnitude $Q(N)\ll\sqrt N$ was conjectured by Rudin \cite[\S4.6]{R}.
 Bombieri, Granville and Pintz \cite{BGP} obtained
 $Q(N)\le N^{2/3+o(1)}$, improved to $N^{3/5+o(1)}$ by
-Bombieri and Zannier \cite{BZ}. Gonz\'alez-Jim\'enez and Xarles \cite{GX} proved the exact formula $Q(N)=Q(N;24,1)$
-for $6\le N\le52$. We give no explicit $N_0$ and leave the assertion
-for every $N\ge6$ open. Hajdu and Tengely \cite[Theorem~1]{HT} found
-the optimal limiting coefficient when the progression is fixed first.
-Theorem~\ref{bgp} allows both coefficients to vary with $N$.
+Bombieri and Zannier \cite{BZ}.
+Gonz\'alez-Jim\'enez and Xarles \cite[Theorem~1]{GX} established the
+maximum for $6\le N\le52$ and studied uniqueness at the lengths where
+the count increases. Their Super-Strong Rudin conjecture has the
+following eventual form.
 
-Kravatskiy \cite{K} deduced the square-root bound from classical $abc$.
-His main estimate bounds the step by a power of $N$ when a primitive
-progression contains more than $5\sqrt N$ positive squares. To distinguish
-the constant $\sqrt{8/3}$ we will use a bound that already applies above
-a fixed number of squares. Our input is the uniform linear forms result
-stated in Section~\ref{sec:input}. We make no assertion that ordinary
-$abc$ suffices for the conclusions proved here.
+\begin{corollary}[Uniqueness at jumps]\label{jumps}
+For every sufficiently large $N=h_k+1$, the only maximizing pair
+with squarefree $\gcd(q,a)$ is $(24,1)$.
+\end{corollary}
+\begin{proof}
+Since $h_{k+1}-h_k>1$ for large $k$, Theorem~\ref{bgp} forces $r=0$.
+The gcd is $z^2$, so $z=1$.
+\end{proof}
 
-\subsection{Two uniform constants}
+The conjectures for all $N\ge6$ and for all jumps $N\ge8$,
+respectively, remain beyond our results. For a fixed progression, Hajdu and
+Tengely \cite[Theorem~1]{HT} determined the largest limiting coefficient
+of $\sqrt N$ and all progressions attaining it. Their family is
+\[
+ \FF=\{z^2(24,1+24r): z\in\Z_{\ge1},\ r\in\Z\}.
+\]
+This includes every shift, whether or not it is optimal at length $N$.
+Two other progressions tie with $1+24n$ at $N=21$
+\cite[Table~2]{GX}. They determine the maximum outside $\FF$ for large $N$.
+
+\begin{theorem}[Maximum outside $\FF$]\label{gap}
+For all sufficiently large $N$,
+\[
+ \max_{(q,a)\notin\FF} Q(N;q,a)
+   =\max_{c\in\{1,49\}} Q(N;120,c)
+   =\frac{16}{\sqrt{120}}\sqrt N+E_N,\quad |E_N|\le1.
+\]
+For each $c$ attaining the middle maximum, let $h_0(c),h_1(c),\ldots$
+be the increasing sequence of square positions in $c+120n$ for $n\ge0$,
+and write $h_k(c)<N\le h_{k+1}(c)$. The maximizing pairs outside
+$\FF$ are exactly $z^2(120,c+120r)$ for these $c$, with $z\in\Z_{\ge1}$
+and $r\in\Z$ satisfying
+\[
+ h_k(c)-N+1\le r\le0,\qquad\text{or}\qquad r=1\text{ and }N=h_{k+1}(c).
+\]
+Each $c$ is the unique choice for infinitely many $N$.
+\end{theorem}
+
+The difficulty in passing from fixed to varying coefficients lies
+in the error term when counting square roots by residue class.
+Kravatskiy \cite{K} deduced $Q(N)\ll\sqrt N$ from classical $abc$
+by bounding the step polynomially in $N$ once a primitive progression
+contains more than $5\sqrt N$ positive squares. The progression
+$1+24n$ itself has only $(\sqrt{8/3}+o(1))\sqrt N$ squares.
+For primitive progressions we bound the step once the count exceeds
+a fixed constant. Section~\ref{sec:input} derives the required
+estimate from the uniform linear forms theorem \cite{OAI} and also
+from the truncated height inequality \cite[Theorem~A]{Vojta}.
+
+\subsection{Congruence lists and primitive progressions}
 Let $d\ge1$ be an integer and $\ee>0$. For each $M\ge1$ and each
 $p^e\parallel M$, prescribe at most $d$ classes modulo $p^e$.
 Let $C_d(\ee)$ denote the supremum, over all moduli and all such
@@ -168,13 +214,25 @@ These inequalities hold for extended suprema by elementary
 arguments independent of the linear forms estimate.
 \end{theorem}
 
-For the first direction, large coefficients force the square roots
-into a short interval. In the converse, the midpoint of two local
-classes makes their squares agree. These midpoints fit together at
-odd primes. An extra power of two in the step lets us control both
-coefficients at once. This transfers lower bounds to a problem about
-squares. With $F(t)=t^2\log(1/t)$ and all logarithms
-natural, we obtain the following.
+For the upper bound, large coefficients put the square roots in a
+short interval. For the lower bound, subtracting the midpoint of two
+residues makes their squares agree at each odd prime power. An extra
+power of two in the step lets us force both coefficients to be large
+at once.
+
+Taking $\dd=1$ shows that more than $2\Ca(1/4)$ squares
+force $q\le N^2$ for a primitive pair. In Section~\ref{sec:maximum}
+we show that Theorem~\ref{bgp} holds for
+\begin{equation}\label{onset}
+                 N\ge\max\{2^{60},4\Ca(1/4)^2\}.
+\end{equation}
+Replacing $2^{60}$ by $2^{72}$ suffices for Theorem~\ref{gap}. We do
+not know a useful numerical upper bound for $\Ca(1/4)$.
+
+\subsection{The size of the constants}
+The converse in Theorem~\ref{comparison} turns lower bounds for
+congruence lists into lower bounds for the height thresholds.
+Write $F(t)=t^2\log(1/t)$, with natural logarithms.
 \begin{theorem}[Growth]\label{growth}
 For $d\ge2$ and either $U_d=C_d$ or $U_d=P_d$,
 \[
@@ -190,31 +248,28 @@ For $K=\Ka$ or $\Ko$,
 The equality also holds with both lower limits replaced by upper limits.
 \end{theorem}
 
-The construction works for arbitrarily large squarefree moduli, even
-for polynomials splitting over $\Z$ with discriminant prime to $M$.
-Section~\ref{sec:fourier} gives a sharper count when the number of
-prime factors is prescribed. For instance with $n$ distinct primes and
-$\ee=2/n$, the largest possible count has order $d^n/\sqrt n$ for fixed
-$d$. Section~\ref{sec:cheb} sharpens the lower bound for the unrestricted
-constants. We do not obtain a matching upper bound in that generality.
+Our examples use squarefree moduli and polynomials that split over
+$\Z$ and have discriminant prime to the modulus. They are built by
+matching moments of short strings of digits. Section~\ref{sec:cheb}
+refines the lower bound. Section~\ref{sec:fourier} treats moduli
+with a prescribed number $n$ of distinct prime factors. For example,
+at $\ee=2/n$ the largest count has order $d^n/\sqrt n$ for fixed $d$.
+The unrestricted upper bound of the same logarithmic order as
+Theorem~\ref{growth} remains open here.
 
 \subsection{Code and data access}\label{sec:data}
-The \href{\repo/tree/\rev}{public source archive at revision \ltag{82097ea95edf}}
+The \href{\repo/tree/\rev}{public source archive at revision \ltag{0006c231533d}}
 contains the Lean files, dependency versions, verification output
-and example scripts. The Python scripts check finite examples,
-instances of both conversions and the sizes of moment classes.
-No empirical estimate enters the proofs.
-Section~\ref{sec:formal} identifies the checked
-statements and the parts proved only here. The formal checks concern
-the encoded statements. The interpretation of the historical
-conjectures and the correspondence with the text require separate
-review. This draft has not been independently refereed.
+and example scripts. Section~\ref{sec:formal} distinguishes the Lean
+theorems from the additional arguments in this paper. The examples
+are checked by integer arithmetic. No empirical estimate enters the
+proofs. This draft has not been independently refereed.
 
 \section{Partial agreement in a short interval}\label{sec:agree}
 A point may satisfy only part of a list condition at a prime power.
 For instance a match modulo $p^2$ can be retained even if the match
-fails modulo $p^3$. We charge for all the residues used at each
-level, and allow points to choose their own levels.
+fails modulo $p^3$. We count the residue classes occupied at each
+level, allowing different points to reach different levels.
 
 Let \(M\ge2\), and let \(I\) consist of \(H\ge1\) consecutive integers.
 For each \(p^e\parallel M\) give each \(x\in I\) an integer
@@ -240,24 +295,25 @@ For example, for each $p^e\parallel M$ prescribe at most $d$ classes
 modulo $p^e$. Give $x$ the largest depth $j\le e$ at which it agrees
 with some class, or zero if none exists. Then every $r_{p,j}\le d$.
 If $H\le M^{1-\ee}$, each point may even miss a different set of
-prime powers with product at most $M^{\ee/2}$. Its weight still
-exceeds or equals $HM^{\ee/2}$.
+prime powers with product at most $M^{\ee/2}$. Its weight is
+at least $HM^{\ee/2}$.
 
 \subsection{The Diophantine input}\label{sec:input}
-Here is the precise part of the linear forms estimate used in this
-argument. It is stated separately to make the dependence of the upper
-bound auditable. Fix \(k\ge2\) and write \(n=k+1\). Use linear forms in
-\(X_0,\ldots,X_k\) from the list
+At each prime we shall choose a basis that records how the points
+coincide modulo powers of that prime. The exceptional set in the
+following estimate must work for all these choices simultaneously.
+
+Fix $k\ge2$ and put $n=k+1$. Consider the indexed list of linear forms
 \[
  \mathcal L=\{X_0,X_1,\ldots,X_k\}
        \ \cup\ \{X_j-X_i:1\le i,j\le k,\ i\ne j\}.
 \]
 A rooted forest on \(\{1,\ldots,k\}\) gives an ordered basis consisting of
-\(X_0\), the \(X_i\) at its roots, and \(X_{\pi(i)}-X_i\) at its other
-vertices, where \(\pi(i)\) is the parent. Ordering parents before children
+\(X_0\), the \(X_i\) at its roots, and \(X_{\nu(i)}-X_i\) at its other
+vertices, where \(\nu(i)\) is the parent. Ordering parents before children
 gives a triangular matrix with diagonal entries \(1\) or \(-1\).
-Thus the inverse is integral as well. Take all these bases, including
-the coordinate basis from the forest with no edges.
+Thus the inverse is integral as well. Write $\mathfrak B$ for the set of all such bases,
+including the coordinate basis given by the forest with no edges.
 
 For distinct integers \(1\le x_i\le H\), put \(z=(1,x_1,\ldots,x_k)\),
 \(h=\max_i x_i\) and
@@ -269,36 +325,97 @@ For a place \(v\) of \(\Q\) and a form \(L\) in our list set
 \[
  \lambda_v(L)=\log\max_{F\in\mathcal L}|F(z)|_v-\log|L(z)|_v.
 \]
-\begin{proposition}[Linear forms estimate, specialized from \cite{OAI}]\label{lf}
-There are a nonzero homogeneous polynomial
-\(P\in\Q[X_0,\ldots,X_k]\) and a constant \(\Lambda_k\ge0\) depending only on
-\(k\). If \(P(z)\ne0\), then for any choice of one forest basis
-\(\mathcal B_v\) at each place,
-\[
- \sum_v\sum_{L\in\mathcal B_v}\lambda_v(L)
-       \le (k+2)\log h+\log\rad D(z)+\Lambda_k. \tag{LF}\label{lfineq}
-\]
-\end{proposition}
 
-\begin{proof}[Specialization]
-In the notation of \cite{OAI}, use \(K=\Q\), \(u=1\), the coordinate
-basis as reference, and the inverse matrices above to map selected
-values to the reference values. The list has \(m=1+k^2\) entries.
-Taking \(E=100n^2m\) gives \(n+100n^2m/E=k+2\).
-All values are nonzero. At infinity the maximum is \(h\), and at finite
-places it is \(1\) since the tuple contains \(1\). Thus projective
-height is \(\log h\). The radical counts exactly \(p\mid D(z)\), once
-each. The field cost is constant. Crucially, \(P\) and \(\Lambda_k\) precede
-the choice of bases in the quantifiers of the theorem. The rank and the set
-of bases are fixed before the interval, the modulus and all the lists.
-The proof uses the port \cite{MG}. The definitions of
-\source{UniformBound}{UniformFormsBound},
-\source{LocalLoss}{local loss} and the
-\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Unbounded/ProjectiveRadical.lean}{projective radical}
-specify the normalizations. See also \code{AgreementFull.lean}{AgreementFull.lean}
-for the specialization. In particular we use a proved input with an
-exceptional hypersurface uniform in the local choices.
+\begin{proposition}[Uniform estimate for forest bases]\label{lf}
+For every rational $\tau>0$ there is a nonzero homogeneous polynomial
+$P\in\Q[X_0,\ldots,X_k]$, depending only on $k$ and $\tau$, such
+that whenever $P(z)\ne0$,
+\begin{equation}\label{lfineq}
+ \sum_v\max_{B\in\mathfrak B}\sum_{L\in B}\lambda_v(L)
+       \le (k+1+\tau)\log h+\log\rad D(z).
+ \tag{LF}
+\end{equation}
+\end{proposition}
+\begin{proof}
+We specialize the uniform linear forms theorem \cite{OAI}.
+The list has $m=1+k^2$ entries. Use the coordinate basis as reference
+and the inverse matrices above to recover its values from those of
+each chosen basis. All form values are nonzero. The maximum absolute
+value is $h$ at infinity and $1$ at each finite place since $z_0=1$.
+Thus the projective height is $\log h$ and the radical counts each
+prime dividing $D(z)$ once.
+
+Take $K=\Q$, $u=1$ and an integer $E\ge\max(10n,200n^2m/\tau)$.
+The coefficient of $\log h$ is $n+100n^2m/E\le n+\tau/2$,
+and the field term is a constant $A_{k,\tau}$. The exceptional
+equation and this constant precede the local selections in the
+theorem, so we may choose a maximizing basis at every place.
+If $(\tau/2)\log h\ge A_{k,\tau}$, this proves \eqref{lfineq}.
+There are only finitely many remaining integer tuples. Multiplying
+the exceptional equation by one homogeneous linear factor
+$X_1-x_1X_0$ for each such tuple proves the assertion.
 \end{proof}
+
+\paragraph{A geometric derivation.}
+We give a second derivation from the truncated height inequality
+\cite[Theorem~A]{Vojta}. It explains why all the local maxima can be
+treated by a single height. For $B\in\mathfrak B$ put
+$W_B=\prod_{L\in\mathcal L\setminus B}L$, retaining oppositely signed
+forms as separate entries. Write $h_{\rm pr}$ for logarithmic projective
+height with the maximum norm at every place. The product formula gives
+\begin{equation}\label{project}
+ \sum_v\max_{B\in\mathfrak B}\sum_{L\in B}\lambda_v(L)
+       =n\log h+h_{\rm pr}([W_B(z)]_B).
+\end{equation}
+Indeed for each $B$ the local sum equals
+\[
+ n\log\max_{L\in\mathcal L}|L(z)|_v
+ +\log|W_B(z)|_v-\log\left|\prod_{L\in\mathcal L}L(z)\right|_v.
+\]
+Only the middle term depends on $B$, and the last term sums to zero.
+
+Take a projective log resolution $\pi:Y\to\PP^k$ over $\Q$ of the
+union of the hyperplanes, an isomorphism off that union. Write
+$\Delta$ for its reduced inverse image, a simple normal crossings
+divisor. One can blow up the intersections in increasing dimension,
+as in \cite[Lemma~2.1]{Teitler} on affine charts. Put $F=K_Y+\Delta$.
+The rational forms
+\[
+ s_B=\pi^*\left(\frac{\Omega}{\prod_{L\in B}L}\right),\qquad
+ \Omega=\sum_{i=0}^k(-1)^i X_i\,dX_0\wedge\cdots
+                  \wedge\widehat{dX_i}\wedge\cdots\wedge dX_k
+\]
+are global sections of $F$. Indeed, in the coordinates of $B$ the
+quotient is a constant times a wedge of logarithmic differentials of
+coordinate ratios. Each pulled-back ratio is locally a unit times a
+monomial in the parameters cutting out $\Delta$. This gives at most
+logarithmic poles. At the point $y$ above $[z]$, cancellation of the
+common factor gives $[s_B(y)]_B=[W_B(z)]_B$.
+
+Choose a line bundle $T$ sufficiently ample that $T$ and $F+T$ are
+globally generated. If the $t_i$ generate $T$, include all $s_Bt_i$
+in a generating list for $F+T$. Use the difference of the two
+projective heights as the height $h_F$. The maximum over the products
+at each place is the product of the maxima, whence
+$h_F(y)\ge h_{\rm pr}([W_B(z)]_B)$.
+
+Apply \cite[Theorem~A]{Vojta} over $\Q$ with degree bound one,
+big bundle $\pi^*\mathcal O(1)$ with its pullback height, and
+tolerance $\tau$. Since $\dim Y>0$ we may prescribe additive
+constant zero, allowing the exceptional set to change. In advance
+exclude infinity and the finitely many primes needed for the models
+of $\pi$ and the boundary. Outside the proper closed exception,
+\[
+ h_F(y)\le N^{(1)}_S(\Delta,y)+\tau\log h
+      \le\log\rad D(z)+\tau\log h .
+\]
+Here $S$ denotes the excluded places. Each counted contact maps to
+one of the hyperplanes, and $z_0=1$, so each counted prime divides
+$D(z)$ and contributes only once. The image of the exception is
+closed by properness and has dimension less than $k$. A nonzero
+homogeneous equation vanishing on that image now suffices in
+\eqref{project}. Neither derivation gives the degree estimate sought
+in Section~\ref{sec:open}.
 
 \subsection{Recording every level at once}
 For the original all-or-nothing conditions one can restrict to stars
@@ -309,7 +426,7 @@ depths at one prime may require a longer chain.
 Translate \(I\) to \(\{1,\ldots,H\}\), carrying
 the depths along. Translation preserves every \(r_{p,j}\). Write \(S\)
 for the set in \eqref{agreement}. Take \(k\ge2\) with \(k\eta>d+2\), and let \(P\)
-be as in Proposition~\ref{lf}. Put \(D_0=\deg P\).
+be as in Proposition~\ref{lf} with $\tau=1$. Put \(D_0=\deg P\).
 
 If \(\#S>D_0+k-1\), choose \(x_1,\ldots,x_k\in S\) with
 \[
@@ -327,12 +444,13 @@ vertex \(a\) maximizing
             \min\{t_p(x_i),v_p(x_i-x_a)\}.
 \]
 Leave \(i\) a root if there is no earlier vertex or if this maximum is
-zero. Each edge points backwards, so this gives a rooted forest.
+zero. Each edge points backwards, giving a forest with basis
+$\mathcal B_p$.
 
-At level \(j\), put \(m_j=\#\{i:t_p(x_i)\ge j\}\). These \(m_j\)
-vertices come first. Among them, every vertex other than the first
-in its class modulo \(p^j\) supplies an edge with valuation at least
-\(j\), by maximality. There are at least \(m_j-r_{p,j}\) such edges.
+At level \(j\), the \(m_j=\#\{i:t_p(x_i)\ge j\}\) active vertices
+come first. Every active vertex except the first in its class modulo
+\(p^j\) supplies an edge of valuation at least \(j\), by maximality.
+There are at least \(m_j-r_{p,j}\) such edges.
 Summing the indicators of the levels reached by each edge gives
 \[
  \sum_{L\in\mathcal B_p}\lambda_p(L)
@@ -347,17 +465,18 @@ Insert these estimates into \eqref{lfineq}. The primes outside \(M\) cancel
 their share of the radical. Consequently
 \[
  \sum_i\log W(x_i)\ \le\
- (k+1)\log H+d\log M+\log\rad M+\Lambda_k. \tag{*}\label{key}
+ (k+1)\log H+d\log M+\log\rad M. \tag{*}\label{key}
 \]
 The left side is at least \(k\log H+k\eta\log M\), and \(H\le M\)
-since \(S\ne\varnothing\). Thus \((k\eta-d-2)\log M\le \Lambda_k\).
-In this case \(\#S\le M\) is bounded as well.
+since \(S\ne\varnothing\). Thus \((k\eta-d-2)\log M\le0\),
+contrary to the choice of $k$. It follows that $\#S\le D_0+k-1$.
 \end{proof}
 
 \subsection{Consequences}
 \paragraph{Full agreement.}
 In the definition of $C_d(\ee)$ take $I$ of length
-$H=\lceil M^{1-\ee}\rceil$. Every solution has $W(x)=M$. For fixed
+$H=\lceil M^{1-\ee}\rceil$. Give full depth to solutions and zero to the other points. Then
+$r_{p,j}\le d$ and every solution has $W(x)=M$. For fixed
 $0<\ee<1$ and large $M$, we have $H\le M^{1-\ee/2}$, so
 Theorem~\ref{weighted} with $\eta=\ee/2$ proves the first assertion of
 Theorem~\ref{cg}. The bounded moduli and $\ee\ge1$ are immediate.
@@ -423,13 +542,13 @@ We now prove Theorem~\ref{comparison}. Set
  \epsplus=\frac{\dd}{2+\dd},\qquad
  \epsminus=\frac{\dd}{2+2\dd}.
 \]
-A unit has few square roots locally. The converse
-requires centering arbitrary pairs of residues and then controlling
-the size of a representative of the center.
+The upper estimate comes from the few square roots of a unit
+modulo a prime power. To reverse the argument we first have to
+separate two residues that may agree modulo the underlying prime.
 
 \subsection{Normalizing the two residue classes}\label{sec:normalize}
 Let $S$ be admissible for $\Ca(\ee)$.
-If $S$ is nonempty put \(s_0=\min S\), \(g=\gcd(M,\{s-s_0:s\in S\})\),
+For $S$ nonempty put \(s_0=\min S\), \(g=\gcd(M,\{s-s_0:s\in S\})\),
 \(D=M/g\) and \(T=(S-s_0)/g\). Then \(|T|=|S|\) and
 \(\max T<M^{1-\ee}/g\le D^{1-\ee}\).
 For \(p^k\parallel D\) and \(j=v_p(g)\), reduction of \(T\) modulo \(p^k\)
@@ -474,25 +593,26 @@ Take a nonempty admissible \(S\) at \(\ee=\epsplus\) and normalize it as
 in Section~\ref{sec:normalize}. If \(2^e\parallel D\) with \(e>0\), retain a largest class
 modulo \(2^e\), subtract its minimum and divide the differences and
 \(D\) by \(2^e\). Normalize again. Division preserves the interval bound,
-by the same argument, and acts invertibly at odd primes. We now have an odd
+by the same argument, and acts invertibly at odd primes. We obtain an odd
 modulus \(D\) and a set \(T\) retaining at least \(|S|/2\) points.
 If \(D=1\), then \(|S|\le2\) and \(N=1,q=2,a=9\) suffices.
 
 Put \(Y=D^{1-\ee}>1\). Take the most populated of eight equal half-open
 pieces of \([0,Y)\), translate its points to start at zero and call
 the result \(U\). Then \(|U|\ge |S|/16\) and \(w=\max U<Y/8\).
-At each \(p^k\parallel D\) the two original classes, translated along
-with the chosen piece, have representatives \(b,b'\) distinct modulo
-\(p\). Choose \(c\) by the Chinese remainder theorem so that
+At each $p^k\parallel D$, translate both classes of $T$ by the same
+amount, even if the piece meets only one of them. Their representatives
+$b,b'$ are distinct modulo $p$. Choose \(c\) by the Chinese remainder theorem so that
 \(2c\equiv-b-b'\bmod p^k\) at each such power. Then \(t+c\) lies
 in the two classes \(\pm(b-b')/2\bmod p^k\), both units. In particular
 all \((t+c)^2\) agree modulo \(D\).
 
 Take the power of two \(m\) with \(D^\ee\le m<2D^\ee\) and choose
-\(r\in[D,3D)\) congruent to \(mc+D\bmod 2D\). Thus \(r\) is odd.
+\(r\in[D,3D)\) congruent to \(mc+D\bmod 2D\). Since \(m\ge2\) and $D$ is odd, $r$ is odd.
 Put \(q=mD\), \(a=r^2\) and \(x_t=r+mt\). All \(x_t^2\) agree modulo
 \(D\) and modulo \(m\), so they are congruent to \(a\bmod q\), with
-\(\gcd(q,a)=1\). They give distinct squares in a progression of length
+\(\gcd(q,a)=1\) since $r\equiv mc\pmod D$ and $c$ is a unit
+(take $t=0$). They give distinct squares in a progression of length
 \[
  N=1+\frac{x_w^2-r^2}{mD}=1+\frac{w(2r+mw)}{D}<1+\frac{25}{32}Y.
 \]
@@ -508,7 +628,8 @@ root a distance of order \(D\) from zero. Multiplying the differences
 by \(m\) lets us increase the modulus to \(mD\) while keeping every
 root below \(13D/4\). The resulting progression still has fewer
 than \(D^{1-\ee}\) terms.
-For instance, take \(\ee=1/4\), so \(\dd=2/3\), and put
+
+\paragraph{Example.} Take \(\ee=1/4\), so \(\dd=2/3\), and put
 \(D=257\cdot263=67\,591\). The set \(U=\{0,257,263,520\}\) occupies
 two classes at each prime and lies in \([0,D^{3/4}/8)\).
 We may take \(c=-260\), \(m=32\) and \(r=3D-8\,320=194\,453\).
@@ -540,84 +661,180 @@ If \(x,y\) are its extreme roots, take \(a=x^2\) and
 \(q/N>B/5\) and \(a/N^2>(B/5)^2\). Thus even with a fixed
 multiplicative constant, the two endpoint bounds fail together.
 
-\section{The exact maximum for large lengths}\label{sec:maximum}
-For this application we only use $\dd=1$ in the upper bound of
-\eqref{sandwich}. The uniform estimate with its leading coefficient
-will separate progressions with distinct local behavior. A separate
-argument about the endpoints of a window is needed for the equality
-cases.
+\section{The maximum and the gap}\label{sec:maximum}
+In this section set $C=\Ca(1/4)$. We use only the upper bound of
+Theorem~\ref{comparison}, at $\dd=1$. Its role is to keep the error in
+a residue class count small even when both coefficients vary with $N$.
 
-\subsection{Uniformity in the step}
-For a primitive pair let $\rho(q,a)$ count the roots of $x^2\equiv a\bmod q$,
-with $\rho(1,a)=1$. The nonnegative square roots of the square terms
-occupy an interval of length at most $\sqrt{qN}$, since
-$(x-y)^2\le x^2-y^2$ for $x\ge y\ge0$. Counting by residue classes gives
+\subsection{Removing square factors}
+Write
 \[
- Q(N;q,a)\le \frac{\rho(q,a)}{\sqrt q}\sqrt N+\rho(q,a).
+ (q,a)=z^2(m,b),\qquad d=\gcd(m,b)\ \text{squarefree},\qquad z\in\Z_{\ge1}.
 \]
-The root count at an odd prime power is at most two, as in
-Section~\ref{sec:reverse}. At $2^e$ with $e=1,2$ or $e\ge3$ the
-respective bounds are one, two and four.
-
-Write $\omega(q)$ for the number of distinct prime factors of $q$.
-By the Chinese remainder theorem $\rho(q,a)\le2^{\omega(q)+1}\ll_\eta
-q^\eta$ for every $\eta>0$, since $2\le p^\eta$ outside a finite set
-of primes.
-If $Q(N;q,a)>2\Ca(1/4)$, then $q\le N^2$ by
-Theorems~\ref{cg} and \ref{comparison}. Thus $\rho(q,a)\ll N^{1/4}$
-by taking $\eta=1/8$. At or below this threshold the count is bounded
-absolutely. In both cases we have, uniformly over primitive pairs,
-\begin{equation}\label{uniform}
- Q(N;q,a)\le \frac{\rho(q,a)}{\sqrt q}\sqrt N+O(N^{1/4}).
+Call $(m,b\bmod m)$ the reduced pair. Removing $z^2$ leaves the count
+unchanged. Let $\rho(m,b)$
+be the number of roots of $x^2\equiv b\bmod m$, with $\rho(1,b)=1$,
+and put $\kappa(m,b)=\rho(m,b)/\sqrt m$. Since the nonnegative
+square roots of the square terms span an interval of length at most
+$\sqrt{mN}$, we have
+\begin{equation}\label{basiccount}
+ Q(N;q,a)=Q(N;m,b)\le\kappa(m,b)\sqrt N+\rho(m,b).
 \end{equation}
+For fixed $m,b$, counting the same residues between the first and
+last possible nonnegative roots gives
+\begin{equation}\label{fixed}
+ Q(N;m,b)=\kappa(m,b)\sqrt N+O_{m,b}(1).
+\end{equation}
+Indeed the upper endpoint is $\sqrt{b+m(N-1)}$ for large $N$, and
+the lower endpoint $\sqrt{\max(b,0)}$ is fixed.
 
-\subsection{Local factors, descent and equality}
+Suppose $\rho(m,b)>0$ and write $(m,b)=d(q',a')$. Any root is
+divisible by $d$ since $d$ is squarefree. On writing $x=dy$ the
+congruence becomes $dy^2\equiv a'\bmod q'$. Thus $\gcd(d,q')=1$,
+as $\gcd(q',a')=1$. Let $0\le n_0<d$ solve $a'+q'n_0\equiv0\bmod d$
+and set $b'=(a'+q'n_0)/d$. The correspondence $x=dy$ identifies the
+roots modulo $m$ with those of $y^2\equiv b'\bmod q'$. Hence
+\begin{equation}\label{descent}
+ \rho(m,b)=\rho(q',b'),\qquad
+ \kappa(m,b)=d^{-1/2}\kappa(q',b'),\qquad \gcd(q',b')=1 .
+\end{equation}
+Moreover every square term has index $n=n_0+dj$, at which
+$b+mn=d^2(b'+q'j)$. If there is any square, the progression inside
+the parentheses has the same number of squares and length $L\le N$.
+
+\subsection{A uniform count}
+For a primitive pair the bounds at odd prime powers and at powers of
+two in Section~\ref{sec:reverse} give
+\[
+ \rho(q',b')\le2^{1+\omega(q')}
+ \le 2(q')^{1/6}\prod_{p<64}\frac{2}{p^{1/6}}
+ <128(q')^{1/6},
+\]
+where $\omega$ counts distinct prime factors and the product runs
+over primes. The eighteen primes below $64$ have product
+$117288381359406970983270>2^{72}$.
+By \eqref{descent} we obtain $\kappa(m,b)\le128m^{-1/3}$.
+If the count exceeds $2C$, Theorem~\ref{comparison} applied to
+$(q',b')$ gives $q'\le L^2\le N^2$. Therefore
+\begin{equation}\label{uniform}
+ Q(N;q,a)\le\max\{2C,\ \kappa(m,b)\sqrt N+128N^{1/3}\}.
+\end{equation}
+For any $\eta>0$ we can replace $128N^{1/3}$ by $O_\eta(N^\eta)$.
+Indeed $2^{\omega(q')}\ll_\eta(q')^{\eta/2}$ since
+$2\le p^{\eta/2}$ outside a finite set of primes.
+
+This gives a useful finiteness principle. Restrict $(m,b\bmod m)$ to
+any collection of reduced pairs with at least one positive coefficient
+$\kappa$. For each $\gamma>0$, only finitely many pairs have
+$\kappa\ge\gamma$ since $m\le(128/\gamma)^3$. The largest coefficient
+$\kappa_*$ thus exists and is separated from all smaller ones.
+By \eqref{fixed} one fixed representative supplies
+$\kappa_*\sqrt N+O(1)$ squares. By \eqref{uniform}, for large $N$
+only pairs with coefficient $\kappa_*$ can maximize the count.
+For these finitely many residue classes \eqref{basiccount} has
+bounded error, uniformly in the choice of the integer lift of $b$.
+
+\subsection{The two leading coefficients}
+For primitive pairs $\kappa$ factors over prime powers. A unit square
+$x^2$ has two roots $\pm x$ at odd prime powers. Modulo $2$ and $4$
+it has one and two roots, respectively. For $e\ge3$ the four roots
+modulo $2^e$ are $\pm x$ and $\pm x+2^{e-1}$. Thus the maximizing
+exponents at $2$ and $3$ are three and one, with
+factors $4/\sqrt8$ and $2/\sqrt3$. Changing either exponent costs
+a factor at most $1/\sqrt2$ or $\sqrt3/2$, respectively. At
+$p\ge5$ a positive exponent costs a factor at most $2/\sqrt5$,
+with equality only for $p^e=5$. Since $\sqrt3/2<2/\sqrt5$, the
+two largest positive coefficients are
+\[
+ \begin{array}{ccl}
+ \sqrt{8/3} &\quad& m=24,\quad b\equiv1\bmod24,\\[2pt]
+ 16/\sqrt{120} && m=120,\quad b\bmod120\in\{1,49\}.
+ \end{array}
+\]
+Indeed every unit square is $1$ modulo $24$, and modulo $5$ its
+class is $1$ or $4$. The factor $d^{-1/2}$ in \eqref{descent}
+bounds every nonprimitive reduced pair by $\sqrt{4/3}$.
+In fact all pairs outside the table satisfy $\kappa\le\sqrt2$.
+If the exponent at $2$ or $3$ changes, the coefficient is at most
+$\sqrt{8/3}\cdot\sqrt3/2=\sqrt2$. A prime $p\ge7$ contributes at
+most $2/\sqrt7$, and $5^e$ with $e\ge2$ at most $2/5$.
+The bound is attained at $(8,1)$.
+
+\subsection{Endpoints of the maximizing windows}
+The same argument treats $(m,c)=(24,1),(120,1),(120,49)$.
+Write $u_0<u_1<\cdots$ for the positive roots of $u^2\equiv c\bmod m$
+and put $H_j=(u_j^2-c)/m$. The table gives one period and the shift to the next.
+\[
+ \begin{array}{cccc}
+ (m,c)&(u_0,\ldots,u_{t-1})&t&u_{j+t}-u_j\\ \hline
+ (24,1)&(1,5)&2&6\\
+ (120,1)&(1,11,19,29)&4&30\\
+ (120,49)&(7,13,17,23)&4&30
+ \end{array}
+\]
+In each case $H_0=0$, $H_1=1$, and $H_{t+1}\le15$.
+All square positions are nonnegative since $0<c<m$.
+
+We claim that for $k\ge225$ and every $i\ge2$,
+\begin{equation}\label{span}
+                       H_{i+k}-H_i\ge H_{k+1}.
+\end{equation}
+Increasing $i$ by $t$ adds the same positive integer to both
+$u_{i+k}$ and $u_i$, increasing the difference of their squares.
+Thus it suffices to take $2\le i\le t+1$. The roots are odd, so
+$u_j\ge2j+1$ and $u_{j+1}-u_j\ge2$. Hence
+\[
+ H_{i+k}-H_{k+1}\ge H_{k+2}-H_{k+1}
+       \ge \frac{8(k+2)}{120}>15\ge H_i .
+\]
+This proves \eqref{span}.
+
+Suppose $H_k<N\le H_{k+1}$ with $k\ge225$. The window $[0,N)$
+contains $k+1$ square positions. If $[r,r+N)$ contains at least
+as many, its first $k+1$ positions $H_i,\ldots,H_{i+k}$ have span
+less than $N$. By \eqref{span} only $i=0,1$ remain. For $i=0$ we
+need $H_k-N+1\le r\le0$. For $i=1$ we need $0<r\le1$ and
+$H_{k+1}<r+N$, forcing $r=1$ and $N=H_{k+1}$. Conversely each
+listed window contains exactly $k+1$ positions.
+
 \begin{proof}[Proof of Theorem~\ref{bgp}]
-The ratio $\rho/\sqrt q$ is the product of its local factors. The optimal exponents at $2$
-and $3$ are respectively three and one, with factors $4/\sqrt8$ and
-$2/\sqrt3$. For $p\ge5$ any positive exponent gives at most
-$2/\sqrt5$. Thus the maximum is $\sqrt{8/3}$, attained only at
-$q=24$, $a\equiv1\bmod24$, since every unit square modulo $24$ is
-$1$. Changing the exponent at $2$ costs a factor at most $1/\sqrt2$,
-and changing it at $3$ costs at most $\sqrt3/2$. Either is at most
-$2/\sqrt5$. Thus outside this class $\rho/\sqrt q\le16/\sqrt{120}<3/2$.
-As $h_k=3k^2/8+O(k)$, we have $Q(N;24,1)=\sqrt{8N/3}+O(1)$.
-The fixed gap in \eqref{uniform} therefore excludes every other
-primitive class for large $N$.
-
-Write $(q,a)=z^2d(q',a')$ with $z,d>0$, $d$ squarefree and
-$(q',a')$ primitive. A square term requires $d\mid a'+q'n$. If any exists,
-$\gcd(d,q')=1$, and all such indices are in one class $n_0\bmod d$,
-$0\le n_0<d$. On writing $n=n_0+dj$, the original term becomes
+Assume \eqref{onset}. Counting the two reduced classes modulo six up
+to $\sqrt{24N-23}$ gives
 \[
- (zd)^2\left(\frac{a'+q'n_0}{d}+q'j\right).
+ Q(N;24,1)\ge\sqrt{8N/3}-3>\tfrac{13}{8}\sqrt N .
 \]
-The progression in parentheses is primitive since any common divisor
-of its first term and $q'$ divides $a'$. Removing a square factor
-preserves squareness, so the count is unchanged and the new length
-is at most $N/d+1$. For $d>1$, \eqref{uniform} bounds
-this count by $\sqrt{8/3}\sqrt{N/2+1}+O(N^{1/4})$, which is too small.
-
-Thus an optimizer has $d=1$, $q'=24$ and $a'=1+24r$.
-Its square count is the number of $h_j$ in $[r,r+N)$, since the
-positive square roots prime to six are $6b+1$ and $6b+5$ for $b\ge0$.
-Suppose this window contains $h_i,\ldots,h_{i+k}$. For $i=2u+e\ge2$, $k=2v+f\ge2$, the excess
-$h_{i+k}-h_i-h_{k+1}$ in parity order $(e,f)=00,01,10,11$ is
-\[
- 3uv-2v-1,\qquad 3uv+2u-v-1,\qquad 3uv-1,\qquad 3uv+u-1.
-\]
-All are nonnegative for $u,v\ge1$. Since $N\le h_{k+1}$, only $i=0,1$
-remain. For $i=0$ we need $h_k-N+1\le r\le0$. For $i=1$ we need
-$r\le1$ and $h_{k+1}<r+N$, forcing $r=1$ and $N=h_{k+1}$.
-Conversely, the first window contains exactly $h_0,\ldots,h_k$,
-and the second exactly $h_1,\ldots,h_{k+1}$.
+For any pair outside $\FF$ we have $\kappa(m,b)\le16/\sqrt{120}<3/2$.
+Since $2C\le\sqrt N$ and $128N^{1/3}\le\sqrt N/8$, \eqref{uniform}
+excludes all such pairs. We now have $H_j=h_j$ and $k\ge225$ by
+the lower bound. The window calculation gives the classification,
+and $h_k=3k^2/8+O(k)$ gives the stated asymptotic.
 \end{proof}
-At a sufficiently large jump $N=h_k+1$, the only maximizing pair
-with squarefree gcd is $(24,1)$. Indeed $h_{k+1}-h_k>1$ and the
-gcd in Theorem~\ref{bgp} is $z^2$.
+
+\begin{proof}[Proof of Theorem~\ref{gap}]
+For $c=1,49$ and $N\ge1$ write $H_k<N\le H_{k+1}$. The table gives
+$15j<2u_j<15(j+1)$, so
+\[
+  15k<2u_k<2\sqrt{120N}\le2u_{k+1}<15(k+2).
+\]
+Thus $Q(N;120,c)=k+1$ differs from $16\sqrt{N/120}$ by at most one.
+
+Now let $N\ge\max\{2^{72},4C^2\}$. Both counts exceed
+$(\sqrt2+1/32)\sqrt N$ and have $k\ge225$. Since
+$128N^{1/3}\le\sqrt N/32$, \eqref{uniform} excludes all pairs with
+$\kappa\le\sqrt2$. The window argument for the two remaining classes
+outside $\FF$ gives the maximum and all ties. Finally,
+\[
+ h_{4s}(49)-h_{4s}(1)=3s,\qquad
+ h_{4s+2}(1)-h_{4s+2}(49)=s+1 .
+\]
+For large $s$, the unique choice of $c$ is therefore $1$ at
+$N=h_{4s}(1)+1$ and $49$ at $N=h_{4s+2}(49)+1$.
+\end{proof}
 
 \section{How large must the constants be?}\label{sec:moment}
-In the rest of the paper take $d\ge2$ and $0<\ee<1$.
+Theorem~\ref{comparison} makes the size of $\Ca(\ee)$ relevant
+even when the object of interest is a progression of squares.
+For the rest of the paper fix an integer $d\ge2$ and take $0<\ee<1$.
 Write $T_d(n,\ee)$ for $C_d(\ee)$ restricted to $\omega(M)=n$,
 and $T_d^{\rm pol}(n,\ee)$ for $P_d(\ee)$ with the same restriction.
 Thus
@@ -636,8 +853,8 @@ factors exceed $d$. Define
  y_a=\sum_i a_i u_i\quad(a\in\{0,\ldots,d-1\}^n).
 \]
 Reduction modulo $q_i$ recovers $a_i$, so all $y_a$ are distinct
-modulo $M$. Suppose a collection of words has $y_a$ of diameter
-less than $M^{1-\ee}$. With $y_*$ the least such value, all
+modulo $M$. Call $a$ a word. Suppose the values $y_a$ for a collection of words
+lie in an interval of diameter less than $M^{1-\ee}$. With $y_*$ the least such value, all
 $y_a-y_*$ in the collection lie in \eqref{short}.
 At each $q_i$ they occupy at most $d$ classes. They also solve
 \[
@@ -672,9 +889,10 @@ arbitrarily large $A$ such that
 \end{equation}
 Here $L_n$ depends only on $n$. Apply the result to the patterns
 $0,t,\ldots,(n-1)t$ and the primes in $[X/2,X]$, which have
-positive relative density by the prime number theorem, then put the
-progression in increasing order. For $n=1$ take a single large prime.
-Partition the words by the \(r\) integers
+positive relative density by the prime number theorem. Then $A\asymp X$. For $n=1$ take a single large prime.
+For $r=0$ all words qualify since their normalized diameter is
+$O_{n,d}(1/A)=o(M^{-\ee})$. Otherwise partition the words according
+to the following $r$ integer moments.
 \[
              \sum_{i=0}^{n-1}a_i\binom{i}{j},\qquad 0\le j<r.
 \]
@@ -682,8 +900,7 @@ The \(j\)-th sum ranges from zero to at most
 \((d-1)\binom n{j+1}\). Some part \(\mathcal A\) has size at least the right hand side of \eqref{bin}.
 Since the binomial polynomials up to degree \(r-1\) form a basis,
 \(\sum_i a_i i^j\) is constant on \(\mathcal A\) for each \(0\le j<r\).
-For $r=0$ all words qualify since their normalized diameter is
-$O_{n,d}(1/A)$. For $r\ge1$ use the exact expansion
+Use the exact expansion
 \[
  \frac1{A+iR}
   =\sum_{j=0}^{r-1}\frac{(-iR)^j}{A^{j+1}}
@@ -704,7 +921,9 @@ can be avoided. Take \(R=(n+d)!\) and \(A=1+tR\). The \(q_i\) are pairwise copri
 any common prime would divide \(R\), whereas \(q_i\equiv1\bmod R\).
 Every prime factor exceeds \(d\). One can also make \(M\) squarefree.
 For \(1\le t\le T\) only primes \(p>n\) with \(p\ll_{n,d}\sqrt T\)
-can give \(p^2\mid q_i\). Their union excludes at most
+can give \(p^2\mid q_i\). For each such prime and each $i$, the excluded $t$ form one class
+modulo $p^2$ since $p\nmid R$ whenever $p\mid q_i$. In total they
+exclude at most
 \(nT\sum_{m>n}m^{-2}+O_{n,d}(\sqrt T)\) parameters. The coefficient of
 \(T\) is strictly below one by integral comparison.
 Consequently arbitrarily large squarefree examples are available
@@ -825,7 +1044,7 @@ Just beyond this range the loss is governed by how many prime powers
 must be small. We prove uniform bounds for this transition.
 
 \begin{theorem}\label{fewprimes}
-Let $n\ge1$ and let $T$ denote either $T_d(n,\ee)$ or
+Let $n\ge1$ and $0<\ee<1$. Let $T$ denote either $T_d(n,\ee)$ or
 $T_d^{\rm pol}(n,\ee)$. Then
 \[
  \begin{array}{lll}
@@ -915,6 +1134,7 @@ proves the lemma.
 \end{proof}
 
 \begin{proof}[Upper bounds in Theorem~\ref{fewprimes}]
+For $n\ee<1$ use the trivial bound $d^n$.
 At $n\ee=1$, omit a smallest prime power. The product of the others
 is at least $M^{1-1/n}$, so reduction to those $n-1$ coordinates is
 injective on the interval. This gives $d^{n-1}$.
@@ -957,7 +1177,7 @@ This also works for $b=n$, when the second set of primes is empty.
 The prime number theorem supplies the additional primes and
 $Y\asymp_{n,d,\ee}A^\tau$.
 
-Among the first $b$ digits fix their sum to a value taken at least
+Fix the sum of the first $b$ digits at a value occurring
 $\gg_d d^b/\sqrt b$ times. To see this, the variance of a sum of
 $b$ independent uniform digits is $b(d^2-1)/12$, so at least half
 the words lie in $O_d(\sqrt b)$ consecutive sum classes. Leave the
@@ -967,7 +1187,7 @@ diameter is therefore
 \[
  O_{n,d}\left(\frac{R}{A^2}+A^{-\beta}\right)=o(1/Y)
 \]
-by \eqref{balance}. The digit construction gives at least
+by \eqref{balance}. The digit construction gives
 $\gg_d d^n/\sqrt b$ solutions, which suffices since $b\le2h+1$.
 
 Finally if $n\ee=2$, take one fixed prime exceeding $d$ with digit
@@ -989,16 +1209,19 @@ obtained precise asymptotics under divisibility conditions. Here the
 moment values can be arbitrary. We give a short proof of the order
 of the largest class for any fixed alphabet size.
 
+\begin{samepage}
 \begin{proposition}\label{model}
-For fixed $r\ge1$ and $d\ge2$ one has
+For fixed integers $r\ge1$ and $d\ge2$ one has
 \[
               B_d(n,r)\asymp_{d,r} d^n n^{-r^2/2}
               \qquad(n>r).
 \]
 If $r<n\ee<r+1$ and $q_i$ are as in \eqref{primes}, then for all
-sufficiently large $A$ the maximum number of the $y_a\bmod M$ in
-any translated interval of length $M^{1-\ee}$ is exactly $B_d(n,r)$.
+sufficiently large $A$ the largest number of residues $y_a\bmod M$ in a
+half-open arc of length $M^{1-\ee}$ on $\mathbb R/M\Z$ is exactly
+$B_d(n,r)$.
 \end{proposition}
+\end{samepage}
 
 \begin{proof}
 The lower bound follows from \eqref{box}, since
@@ -1010,7 +1233,8 @@ $\sum_{j=0}^{r-1}(j+1/2)=r^2/2$. For the upper bound write
 \]
 Fourier inversion for the vector of integer moments, followed by
 the two-entry estimate in Lemma~\ref{blocks} with digits zero and
-one, bounds the probability of any single value by
+one, bounds the probability of any single value, and hence
+$B_d(n,r)/d^n$, by
 \[
                    \int_{[-1/2,1/2)^r}\exp(-8S(\theta)/d^2)\,d\theta .
 \]
@@ -1025,10 +1249,12 @@ $n/(4r)$ indices, $\|P_\theta(i)\|\le2\sqrt r\,v$.
 Proceed downwards in $j$. Subtracting the already bounded higher
 terms changes these errors by at most $O_r(v)$, since
 $\binom it\le n^t$. For each $1\le h\le H=\lfloor n/(2r)\rfloor$
-there is a progression $i,i+h,\ldots,i+jh$ of good indices.
+there is a progression $i,i+h,\ldots,i+jh$ on which all original
+errors are at most $2\sqrt r\,v$.
 Indeed there are at least $n/2$ possible starts and each bad index
 excludes at most $r$ starts. Taking the $j$th difference of the
-remaining polynomial with step $h$ gives
+remaining polynomial with step $h$ annihilates the lower degrees.
+Since $\Delta_h^j\binom ij=h^j$, we get
 $\|h^j\theta_j\|\le C_r v$ for all such $h$.
 For $j=0$ this suffices. For $j>0$, $|\theta_j|\le C_r v$ by
 $h=1$. If $h\le H$ were the first integer with
@@ -1050,7 +1276,8 @@ reciprocal expansion gives
    =\frac{(-R)^j}{A^{j+1}}\sum_i(a_i-b_i)i^j
      + O_{n,d}(R^{j+1}/A^{j+2}).
 \]
-The integer sum is nonzero. The absolute difference therefore
+The integer sum is nonzero by the triangular change of basis between
+powers and binomial polynomials. The absolute difference therefore
 exceeds $M^{-\ee}$ for large $A$, since $j+1\le r<n\ee$.
 The same holds for distance on the circle. Conversely each class
 with the first $r$ moments fixed fits by Proposition~\ref{mom}.
@@ -1065,101 +1292,120 @@ translated windows and the moment counts by integer arithmetic.
 Proposition~\ref{model} concerns these specific digit lists. Other
 lists, even on the same primes, are outside its last assertion.
 
-\section{The remaining quantitative question}\label{sec:open}
-For fixed $d\ge2$ does one have
+\newpage
+\section{The degree of the exceptional equation}\label{sec:open}
+Theorem~\ref{growth} suggests asking whether, for fixed $d\ge2$,
 \begin{equation}\label{goal}
              \log C_d(\ee)\ll_d\frac1{\ee^2\log(1/\ee)}
-             \quad(\ee\downarrow0)?
+             \qquad(\ee\downarrow0).
 \end{equation}
-This asks only for the order of the logarithm. Even a positive answer
-would leave the optimal leading constant to determine.
-Corollary~\ref{scale} describes the range $n=O(1/F(\ee))$.
-To prove \eqref{goal} it remains to rule out larger growth when
-$nF(\ee)\to\infty$. The saving in Lemma~\ref{blocks} does not offset
-$d^n$ uniformly in this range.
+For $n=\omega(M)=O(1/F(\ee))$ the bound $d^n$ suffices. The
+difficulty is the range $nF(\ee)\to\infty$, where the saving in
+Lemma~\ref{blocks} need not offset this factor.
 
-Write $D_k$ for the degree of the exceptional polynomial in
-Proposition~\ref{lf} and $\Lambda_k$ for its additive constant.
-The following sufficient condition isolates two targets
-for a sharper estimate with this particular list of forms.
+Let $D_k(\tau)$ be the least degree of a nonzero homogeneous
+exceptional equation for \eqref{lfineq}, with no additive constant.
+Translating the least solution to zero saves one class at every prime.
 
 \begin{proposition}\label{criterion}
-Set $k=\lceil(d+3)/\ee\rceil$ and $V_k=\Lambda_k+(k+1)\log2$.
-Then
-\[
- C_d(\ee)\le
- \max\left(D_k+k-1,\ \max_{1\le M\le\exp V_k}d^{\omega(M)}\right).
-\]
-In particular \eqref{goal} would follow from
-$\log(D_k+k)\ll k^2/\log k$ and $\Lambda_k\ll k^2$.
+Let $k\ge2$ be an integer and $\tau>0$ rational. For $0<\ee<1$,
+\begin{equation}\label{degree}
+     k\ee\ge d+\tau(1-\ee)
+     \quad\Longrightarrow\quad C_d(\ee)\le D_k(\tau)+k .
+\end{equation}
+In particular $\Ca(1/4)\le D_9(1/3)+9$.
 \end{proposition}
 \begin{proof}
-If more than $D_k+k-1$ points survive, translate them by one and
-repeat the selection argument for \eqref{key} with full agreement.
-Now $W=M$ and $H=\lceil M^{1-\ee}\rceil\le2M^{1-\ee}$, so
+Suppose that $S$ is admissible and $|S|>D_k(\tau)+k$.
+Translate by $-\min S$ and remove zero. More than $D_k(\tau)+k-1$
+positive integers remain. By the grid argument in Theorem~\ref{weighted},
+choose distinct $x_1,\ldots,x_k$ with $P(1,x_1,\ldots,x_k)\ne0$
+for a polynomial $P$ of minimal degree in \eqref{lfineq}. Their
+maximum $h$ is strictly less than $M^{1-\ee}$.
+
+At each $p^e\parallel M$ the translated set before the removal
+occupied the zero class and at most $d-1$ other classes. Keep the
+coordinate $X_i$ at every selected vertex in the zero class. In each
+occupied nonzero class choose one root and join the remaining vertices
+to it. At least $k-d+1$ of the chosen forms are then divisible by
+$p^e$. The primes outside $M$ cancel their part of the radical as
+before, and $X_0$ contributes $\log h$ at infinity. Thus
 \[
- k\log M\le(k+1)\log H+(d+1)\log M+\Lambda_k,\qquad
- ((k+1)\ee-d-2)\log M\le V_k .
+ (k-d+1)\log M\le (k+\tau)\log h+\log\rad M,
+ \qquad (k-d)\log M<(k+\tau)(1-\ee)\log M.
 \]
-The last coefficient is at least one. The Chinese remainder theorem
-gives the asserted alternative. If $n=\omega(M)$ then $M\ge n!$.
-Consequently $\log M\le V_k$ implies
-$n\ll 1+V_k/\log(2+V_k)$, which proves the last claim.
+Here $M>1$ since $S$ contains two distinct points. This contradicts
+the hypothesis of \eqref{degree}. For $d=2$, $\ee=1/4$, $k=9$ and
+$\tau=1/3$ the hypothesis holds with equality.
 \end{proof}
 
-The degree supplied in \cite{OAI} is computable, but its
-\source{JetCount/Degree}{exceptionalDegree} involves an iterated
-growth function. The interface gives an existential additive
-constant. We have no bounds of the strength required by
-Proposition~\ref{criterion}. We leave \eqref{goal} unresolved.
+Thus $D_9(1/3)+9$ can replace $\Ca(1/4)$ in both starting lengths.
+For the asymptotic question take $\tau=1$ and
+$k=\lceil(d+1)/\ee\rceil-1$. A bound
+$\log(D_k(1)+k)\ll k^2/\log k$ would imply \eqref{goal}.
+Absorbing an additive constant into the exceptional equation can
+increase its degree substantially. The degree function
+\source{JetCount/Degree}{exceptionalDegree} in \cite{OAI} concerns
+the estimate before that step. We have no degree estimate strong
+enough to settle \eqref{goal}.
 
 \section{Formal verification}\label{sec:formal}
-The project uses Lean 4.35.0-rc2 and a pinned version of Mathlib.
-The links below point to the checked revision. Some formal proofs
-use different intermediate steps, in particular the star forests
-for full agreement and a recurrence for binomial moments.
+The links below refer to the revision in Section~\ref{sec:data},
+with Lean 4.35.0-rc2 and a pinned Mathlib.
 
-\begin{itemize}
-\item For Theorems~\ref{cg} and \ref{weighted} and
-Proposition~\ref{ram}, see
-\code{CG10Full.lean}{CG10Full},
-\code{CG11.lean}{CG11},
+\paragraph{Congruence counts.}
+For Theorems~\ref{cg} and \ref{weighted} and Proposition~\ref{ram}
+see \code{CG10Full.lean}{CG10Full}, \code{CG11.lean}{CG11},
 \code{AgreementFull.lean}{AgreementFull} and
-\code{Ramified.lean}{Ramified}. The port \cite{MG} supplies the
-proof of the external estimate. The rational norm and grid arguments
-adapt calculations in that project.
-\item The two conversions in Theorem~\ref{comparison} are in
+\code{Ramified.lean}{Ramified}. Full agreement uses star forests.
+The weighted proof uses \source{Bounds}{uniformFormsBound} in the
+port \cite{MG} with $E=100n^2m$ and retains the additive constant.
+The absorption step and geometric derivation in
+Section~\ref{sec:input} are paper arguments. The rational norm and
+grid calculations adapt \cite{MG}.
+
+\paragraph{Heights and extrema.}
+Neither direction of Theorem~\ref{comparison} in
 \code{Squares/Forward.lean}{Forward} and
-\code{Squares/Reverse.lean}{Reverse}. These do not use the linear
-forms theorem. The natural-number suprema in
-\code{Squares/Threshold.lean}{Threshold} are used after a boundedness
-proof. This file also gives the equivalence of finiteness and
-the equality of the quadratic constants.
-\item Theorem~\ref{bgp} is encoded in
-\code{Squares/BGP.lean}{Squares.exact\_all} and
-\code{Squares/BGP.lean}{Squares.bombieri\_granville\_pintz}.
-The local counts, descent and windows adapt the
-\href{https://github.com/CCCLTRAY/squares-in-progressions-lean/tree/df4d61ab36473f930eec3f66c7d6a05b41a25582}{earlier progression development}.
-The final proof supplies the required height estimate.
-\item For Theorem~\ref{growth}, see the elementary construction of squarefree moduli in \code{LowerBound.lean}{LowerBound} and
-\code{PolynomialLower.lean}{PolynomialLower}, with limits in
-\code{Optimal.lean}{Optimal} and \code{Squares/Rates.lean}{Rates}.
-The exact number of prime factors in Proposition~\ref{mom},
-Corollary~\ref{scale}, Sections~\ref{sec:cheb}, \ref{sec:fourier} and \ref{sec:open},
-and the illustrative calculations are paper arguments.
-\end{itemize}
+\code{Squares/Reverse.lean}{Reverse} needs the linear forms theorem.
+\code{Squares/Threshold.lean}{Threshold} proves the finiteness
+equivalence and equality of the quadratic constants, establishing
+boundedness before taking natural-number suprema.
+The declarations \code{Squares/BGP.lean}{Squares.exact\_all} and
+\code{Squares/BGP.lean}{Squares.bombieri\_granville\_pintz}
+give the eventual classification in Theorem~\ref{bgp}, adapting
+the \href{https://github.com/CCCLTRAY/squares-in-progressions-lean/tree/df4d61ab36473f930eec3f66c7d6a05b41a25582}{earlier progression development}.
+Corollary~\ref{jumps} follows directly. The starting length
+\eqref{onset} and the finiteness principle are proved on paper.
 
-The \code{verification-combined.txt}{verification log} gives hashes,
-declaration types, axiom reports and module checks. The final
-declarations use only \ltag{propext}, \ltag{Classical.choice} and
-\ltag{Quot.sound}. The additional
-\code{verification-bgp-fresh.txt}{empty-environment replay} of
-\ltag{Squares.BGP} with \ltag{leanchecker --fresh} succeeded. These checks do not establish
-priority or replace human review of the arguments.
+\paragraph{The restricted maximum.}
+\code{Squares/Second.lean}{Squares.Second.exact} proves Theorem~\ref{gap}
+including the sufficient starting length, error bound one and both
+infinite sets of strict wins. See \code{Squares/SecondLocal.lean}{SecondLocal}
+for the local gap, \code{Squares/SecondReduction.lean}{SecondReduction}
+for descent, and \code{Squares/SecondPositions.lean}{SecondPositions}
+and \code{Squares/SecondWindows.lean}{SecondWindows} for the positions
+and equality cases.
 
-\clearpage
-\begin{thebibliography}{12}\small\raggedright
-\setlength{\itemsep}{3pt}
+\paragraph{Growth.}
+For Theorem~\ref{growth}, \code{LowerBound.lean}{LowerBound} and
+\code{PolynomialLower.lean}{PolynomialLower} construct squarefree
+moduli using coprime blocks and a binomial moment recurrence.
+\code{Optimal.lean}{Optimal} and \code{Squares/Rates.lean}{Rates}
+handle the limits. The condition $\omega(M)=n$ in Proposition~\ref{mom}
+is proved on paper, as are Corollary~\ref{scale} and the results of
+Sections~\ref{sec:cheb}, \ref{sec:fourier} and \ref{sec:open}.
+
+\paragraph{Reproduction.}
+The \code{LEAN.md}{build guide} lists the commands. The
+\code{verification-combined.txt}{verification log} records source
+hashes, declaration types, axiom reports and module checks.
+The final declarations use only \ltag{propext}, \ltag{Classical.choice}
+and \ltag{Quot.sound}. The \code{verification-bgp-fresh.txt}{replay from an empty environment}
+covers an earlier revision of \ltag{Squares.BGP}.
+
+\begin{thebibliography}{14}\small\raggedright
+\setlength{\itemsep}{2pt}
 \bibitem{BGP} E. Bombieri, A. Granville and J. Pintz,
 \href{https://dms.umontreal.ca/~andrew/PDF/SquaresinAPs.pdf}{Squares in arithmetic progressions},
 \emph{Duke Math. J.} \textbf{66} (1992), 369--385.
@@ -1194,6 +1440,9 @@ arXiv:2611.37753 (2026).
 Lean sources, revision \ltag{0a7d702ba75d} (2026).
 See \source{Bounds}{uniformFormsBound} and
 \source{UniformBound}{UniformFormsBound}.
+\bibitem{Vojta} OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{Vojta's conjecture and strong Bombieri--Lang},
+preprint, 11 December 2026, Theorem~A, p.~2.
 \bibitem{R} W. Rudin,
 \href{https://doi.org/10.1512/iumj.1960.9.59013}{Trigonometric series with gaps},
 \emph{J. Math. Mech.} \textbf{9} (1960), 203--227.
@@ -1201,5 +1450,9 @@ See \source{Bounds}{uniformFormsBound} and
 \href{https://doi.org/10.1007/978-3-319-22240-0_22}{Narrow progressions in the primes},
 in \emph{Analytic Number Theory in Honor of Helmut Maier}, Springer (2015), 357--379.
 \href{https://arxiv.org/pdf/1409.1327}{Preprint, arXiv:1409.1327}.
+\bibitem{Teitler} Z. Teitler,
+\href{https://doi.org/10.1090/S0002-9939-07-09177-0}{A note on Musta\c{t}\u{a}'s computation of multiplier ideals of hyperplane arrangements},
+\emph{Proc. Amer. Math. Soc.} \textbf{136} (2008), 1575--1579.
+\href{https://arxiv.org/pdf/math/0610303#page=3}{arXiv:math/0610303}.
 \end{thebibliography}
 \end{document}
