@@ -76,3 +76,28 @@ import Squares
 #print axioms Squares.quadratic_height
 #print axioms Squares.exact_all
 #print axioms Squares.bombieri_granville_pintz
+
+#print Squares.Second.Base
+#print Squares.Second.u
+#print Squares.Second.H
+#print Squares.Second.Tie
+#print Squares.Second.Winner
+#print Squares.Second.value
+#print Squares.Second.onset
+#print Squares.Second.restricted
+#check Squares.Second.positions
+#check Squares.Second.windows
+#check Squares.Second.gap
+#check Squares.Second.sixth
+#check Squares.Second.classification
+#check Squares.Second.error_one
+#check Squares.Second.jumps
+#check Squares.Second.alternate
+#check Squares.Second.infinitely_often
+#check Squares.Second.exact
+#print axioms Squares.Second.positions
+#print axioms Squares.Second.gap
+#print axioms Squares.Second.sixth
+#print axioms Squares.Second.error_one
+#print axioms Squares.Second.infinitely_often
+#print axioms Squares.Second.exact

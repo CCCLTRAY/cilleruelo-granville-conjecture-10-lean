@@ -14,6 +14,20 @@ The separate [Example31.lean](Example31.lean) verifies a witness at modulus 1,14
 
 [Forward](Squares/Forward.lean) and [Reverse](Squares/Reverse.lean) import only local arithmetic and Mathlib. The reverse argument uses [Normalize](Squares/Normalize.lean) to divide out the common scale and [Center](Squares/Center.lean) to realize the surviving points as square roots in a primitive progression. [Threshold](Squares/Threshold.lean) uses Optimal for the suprema. It proves both boundedness statements before taking natural suprema. [Rates](Squares/Rates.lean) places the factor four inside the extended-real limits on the list side.
 
+The Lean proof of Theorem 1 establishes the eventual classification. The paper gives an additional sufficient starting length for that theorem.
+
+### The exact maximum outside the first family
+
+* [SecondPositions](Squares/SecondPositions.lean) defines the roots and positions for 1 and 49 modulo 120. It proves the square equivalence for all integer indices and the span inequality by translation through one period.
+* [SecondWindows](Squares/SecondWindows.lean) uses the general block criterion in [Windows](Squares/Windows.lean). The theorem `windows` handles all integral shifts. The bounds on twice the indexed root give `close`, an integer version of the error bound one. The identities in `jumps` distinguish the two winners.
+* [SecondLocal](Squares/SecondLocal.lean) proves $\rho^6\le 128^6 q$ for primitive pairs by induction on the least prime. Two kernel-checked finite inequalities verify the rounding in the small-prime table. The theorem `gap` isolates steps 24 and 120 above squared coefficient two.
+* [SecondReduction](Squares/SecondReduction.lean) keeps the comparison length fixed during descent. A shorter progression of length at most $N/2+1$ fails the benchmark even at the best local coefficient. Square scaling preserves every hit.
+* [Second](Squares/Second.lean) obtains the height bound from `upper_aux`. The theorem `Squares.Second.exact` includes the sufficient onset in terms of $C_2(1/4)$, a greatest element of the restricted set, an error of at most one, all equality cases, and both infinite sets of strict wins. [Check.lean](Check.lean) prints all definitions and the axiom reports.
+
+Run `python examples/check_extrema.py` for finite tests of the local coefficients and the window endpoints.
+
+The formal argument uses the additive constant in the linear forms theorem. The alternative geometric derivation in Section 2.1 and the degree estimate in terms of $D_k(\tau)$ in Section 7 are outside the formalization.
+
 ## Building
 
 Use the Lean version in `lean-toolchain` and a short checkout path. The 646 Lean source files in `OAI/` are included. Mathlib is pinned by the manifest and fetched separately. From this directory, the usual Lake commands are
@@ -22,10 +36,13 @@ Use the Lean version in `lean-toolchain` and a short checkout path. The 646 Lean
 lake exe cache get
 lake build
 lake env lean Check.lean
-lake env leanchecker -v CG10 CG10Full CG11Local CG11 AgreementForest Agreement AgreementFull RamifiedLocal Ramified Moments SquarefreeBlocks LowerBound PolynomialLower Growth Optimal Example31 Squares.Positions Squares.Windows Squares.Counting Squares.Descent Squares.Reduction Squares.Local Squares.RootBounds Squares.Lists Squares.Forward Squares.BGP Squares.Normalize Squares.Center Squares.Reverse Squares.Threshold Squares.Rates Squares
+LEAN_NUM_THREADS=1 lake env leanchecker -v Squares
+LEAN_NUM_THREADS=1 lake env leanchecker -v CG10 CG10Full CG11Local CG11 AgreementForest Agreement AgreementFull RamifiedLocal Ramified Moments SquarefreeBlocks LowerBound PolynomialLower Growth Optimal Example31
 ```
 
-For a kernel replay in an empty environment, use `lake env leanchecker --fresh Squares.BGP` ([run record](verification-bgp-fresh.txt)) or `lake env leanchecker -v --fresh CG10Full`. This includes imported declarations and takes substantially longer. [verification.txt](verification.txt) records the local checks. Here the compilation used direct invocations of Lean in dependency order, with the pinned Mathlib cache. The Lake configuration is provided for conventional rebuilds.
+The prefix `Squares` checks the root module and every `Squares.*` module. Limiting the checker to one worker reduces peak memory. To inspect just the final declaration after building, run `lake env leanchecker -v Squares.Second`.
+
+For a kernel replay in an empty environment, use `lake env leanchecker --fresh Squares.BGP` ([earlier run](verification-bgp-fresh.txt)), `lake env leanchecker --fresh Squares.Second` or `lake env leanchecker -v --fresh CG10Full`. This includes imported declarations and takes substantially longer. [verification.txt](verification.txt) records the local checks. Here the compilation used direct invocations of Lean in dependency order, with the pinned Mathlib cache. The Lake configuration is provided for conventional rebuilds.
 
 ## Proof map
 
@@ -43,7 +60,7 @@ For a kernel replay in an empty environment, use `lake env leanchecker --fresh S
 ## Lower bounds
 
 * [Moments.lean](Moments.lean) partitions all $d^n$ words by their first $r$ binomial moments. Writing $q_i=A+iR$, $M=\prod q_i$, $Y_j=\sum_i a_i\binom{i}{j}M/q_i$ and $m_j=\sum_i a_i\binom{i}{j}$ gives the exact recurrence $(A+jR)Y_j+(j+1)RY_{j+1}=M m_j$. Subtraction for matching words bounds their diameter.
-* [SquarefreeBlocks.lean](SquarefreeBlocks.lean) sieves the starting point of the progression with step $(4n+d)!$. [LowerBound.lean](LowerBound.lean) uses the exponent gap to absorb the diameter constant. [PolynomialLower.lean](PolynomialLower.lean) builds a split polynomial and verifies separability modulo every prime of the modulus. The conclusion gives arbitrarily large squarefree moduli. Counting exactly $n$ prime factors in Proposition 8 of the combined paper remains outside this formalization. So do Corollary 9, the Chebyshev refinement, the Fourier estimates and the quantitative criterion in Sections 5.3 to 7.
+* [SquarefreeBlocks.lean](SquarefreeBlocks.lean) sieves the starting point of the progression with step $(4n+d)!$. [LowerBound.lean](LowerBound.lean) uses the exponent gap to absorb the diameter constant. [PolynomialLower.lean](PolynomialLower.lean) builds a split polynomial and verifies separability modulo every prime of the modulus. The conclusion gives arbitrarily large squarefree moduli. Counting exactly $n$ prime factors in Proposition 10 of the combined paper remains outside this formalization. So do Corollary 11, the Chebyshev refinement, the Fourier estimates and the quantitative criterion in Sections 5.3 to 7.
 * [Growth.lean](Growth.lean) estimates $\binom nk\varepsilon^k\le(1+\varepsilon)^n$ and controls both floors in the parameter choice. The statements `growth_10` and `growth_11` give witnesses for every sufficiently small positive epsilon. These imports use only Mathlib. [Optimal.lean](Optimal.lean) imports the upper bounds to justify the natural-number suprema, then proves the liminf statements in the extended real line.
 
 The [combined log](verification-combined.txt) records the project source hashes, direct compilation with warnings promoted to errors, the declarations in [Check.lean](Check.lean), and module replays in their imported environments.

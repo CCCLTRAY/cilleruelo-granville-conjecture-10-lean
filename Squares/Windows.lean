@@ -34,33 +34,36 @@ theorem index_bound (k : ℕ) : (k:ℤ) ≤ h k := by
     change ((k+1:ℕ):ℤ) ≤ h (k+1)
     omega
 
-/-- The window contains at least k+1 squares exactly when it contains
-a block of k+1 consecutive generalized pentagonal numbers. -/
-theorem block {N k : ℕ} {r : ℤ} :
-    k+1 ≤ Q N 24 (1+24*r) ↔ ∃ i, r ≤ h i ∧ h (i+k) < r+N := by
+/-- A window on an increasing list of square positions contains at least
+k+1 hits precisely when it contains a consecutive block of that size. -/
+theorem block_of_positions {H : ℕ → ℤ} {q c : ℤ} (mono : StrictMono H)
+    (lower : ∀ k : ℕ, (k:ℤ) ≤ H k)
+    (mem : ∀ {N n : ℕ} {r : ℤ}, n ∈ hits N q (c+q*r) ↔ n < N ∧ ∃ j, r+(n:ℤ) = H j)
+    {N k : ℕ} {r : ℤ} :
+    k+1 ≤ Q N q (c+q*r) ↔ ∃ i, r ≤ H i ∧ H (i+k) < r+N := by
   constructor
   · intro hc
-    have ex : ∃ i, r ≤ h i := ⟨r.toNat, by have := index_bound r.toNat; omega⟩
+    have ex : ∃ i, r ≤ H i := ⟨r.toNat, by have := lower r.toNat; omega⟩
     let i := Nat.find ex
     refine ⟨i, Nat.find_spec ex, ?_⟩
     by_contra! hi
-    let f (n : ℕ) := (if H : ∃ j, r+(n:ℤ) = h j then H.choose else 0)
-    have spec {n} (hn : n ∈ hits N 24 (1+24*r)) :
-        r+(n:ℤ) = h (f n) ∧ i ≤ f n := by
-      have he := (mem_window.mp hn).2
-      have hf : r+(n:ℤ) = h (f n) := by
+    let f (n : ℕ) := (if H' : ∃ j, r+(n:ℤ) = H j then H'.choose else 0)
+    have spec {n} (hn : n ∈ hits N q (c+q*r)) :
+        r+(n:ℤ) = H (f n) ∧ i ≤ f n := by
+      have he := (mem.mp hn).2
+      have hf : r+(n:ℤ) = H (f n) := by
         unfold f
         rw [dite_eq_left he]
         exact he.choose_spec
       exact ⟨hf, Nat.find_min' ex (by omega)⟩
-    have ub : Q N 24 (1+24*r) ≤ k := by
+    have ub : Q N q (c+q*r) ≤ k := by
       unfold Q
       conv_rhs => rw [← card_range k]
       apply card_le_card_of_injOn (fun n => f n - i)
       · intro n hn
         have hs := (spec hn).1
-        have hn' := (mem_window.mp hn).1
-        have hj : f n < i+k := increasing.lt_iff_lt.mp (by omega)
+        have hn' := (mem.mp hn).1
+        have hj : f n < i+k := mono.lt_iff_lt.mp (by omega)
         apply mem_range.mpr
         change f n - i < k
         have := (spec hn).2
@@ -73,23 +76,27 @@ theorem block {N k : ℕ} {r : ℤ} :
         omega
     omega
   · rintro ⟨i, hi, hk⟩
-    have bd {j : ℕ} (hj : j ∈ range (k+1)) : r ≤ h (i+j) ∧ h (i+j) < r+N := by
+    have bd {j : ℕ} (hj : j ∈ range (k+1)) : r ≤ H (i+j) ∧ H (i+j) < r+N := by
       have := mem_range.mp hj
-      exact ⟨hi.trans (increasing.monotone (by omega)),
-        lt_of_le_of_lt (increasing.monotone (by omega : i+j ≤ i+k)) hk⟩
+      exact ⟨hi.trans (mono.monotone (by omega)),
+        lt_of_le_of_lt (mono.monotone (by omega : i+j ≤ i+k)) hk⟩
     unfold Q
     conv_lhs => rw [← card_range (k+1)]
-    apply card_le_card_of_injOn (fun j => (h (i+j) - r).toNat)
+    apply card_le_card_of_injOn (fun j => (H (i+j) - r).toNat)
     · intro j hj
       obtain ⟨l, u⟩ := bd hj
-      change (h (i+j) - r).toNat ∈ hits N 24 (1+24*r)
-      exact mem_window.mpr ⟨by omega, i+j, by omega⟩
+      change (H (i+j) - r).toNat ∈ hits N q (c+q*r)
+      exact mem.mpr ⟨by omega, i+j, by omega⟩
     · intro j hj m hm he
       have l := (bd hj).1
       have l' := (bd hm).1
-      change (h (i+j) - r).toNat = (h (i+m) - r).toNat at he
-      have hji : i+j = i+m := increasing.injective (by omega)
+      change (H (i+j) - r).toNat = (H (i+m) - r).toNat at he
+      have hji : i+j = i+m := mono.injective (by omega)
       omega
+
+theorem block {N k : ℕ} {r : ℤ} :
+    k+1 ≤ Q N 24 (1+24*r) ↔ ∃ i, r ≤ h i ∧ h (i+k) < r+N :=
+  block_of_positions increasing index_bound mem_window
 
 /-- For a length between jumps, these and only these shifts tie. -/
 def Tie (N k : ℕ) (r : ℤ) : Prop :=

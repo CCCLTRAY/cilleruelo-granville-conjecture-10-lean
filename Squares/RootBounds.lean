@@ -16,7 +16,7 @@ private theorem remove_power {p : ℕ} (hp : Nat.Prime p)
     · exact ⟨0,n,by simp,hn,hd⟩
 
 /-- Split off the full power of the least prime. -/
-private theorem split_step {q : ℕ} {a : ℤ} (hq : 0 < q) (hne : q ≠ 1)
+theorem split_step {q : ℕ} {a : ℤ} (hq : 0 < q) (hne : q ≠ 1)
     (hc : q.Coprime a.natAbs) :
     ∃ k m : ℕ, q = q.minFac^(k+1)*m ∧ 0 < m ∧ m < q ∧ m.Coprime a.natAbs ∧
       (m ≠ 1 → q.minFac < m.minFac) ∧
@@ -43,7 +43,7 @@ private theorem split_step {q : ℕ} {a : ℤ} (hq : 0 < q) (hne : q ≠ 1)
     · conv_lhs => rw [eq]
       exact crt_bound _ (pow_pos hp.pos _) hm ((hp.coprime_iff_not_dvd.mpr hu).pow_left _)
 
-private theorem root_one (a : ℤ) : (roots 1 a).card ≤ 1 :=
+theorem root_one (a : ℤ) : (roots 1 a).card ≤ 1 :=
   (Finset.card_le_card (Finset.filter_subset _ _)).trans (Finset.card_range _).le
 
 /-- Each prime contributes at most four roots. Only primes below 4^e
@@ -85,7 +85,7 @@ private theorem growth (e D : ℕ) (hd : D = 4^e) (q : ℕ) (a : ℤ) (hq : 0 < 
       _ ≤ D^(D-i)*q.minFac^(k+1)*m := Nat.mul_le_mul_right _ hb
       _ = D^(D-i)*q := by rw [mul_assoc, ← eq]
 
-private theorem large_primes (q : ℕ) (a : ℤ) (hq : 0 < q) (hc : q.Coprime a.natAbs)
+theorem large_primes (q : ℕ) (a : ℤ) (hq : 0 < q) (hc : q.Coprime a.natAbs)
     (he : q ≠ 1) (hp : 3 < q.minFac) : 5*(roots q a).card^2 ≤ 4*q := by
   induction q using Nat.strong_induction_on with
   | h q ih =>
@@ -109,7 +109,7 @@ private theorem large_primes (q : ℕ) (a : ℤ) (hq : 0 < q) (hc : q.Coprime a.
     rw [← eq] at hq'
     omega
 
-private theorem odd_bound (q : ℕ) (a : ℤ) (hq : 0 < q) (hc : q.Coprime a.natAbs)
+theorem odd_bound (q : ℕ) (a : ℤ) (hq : 0 < q) (hc : q.Coprime a.natAbs)
     (ho : q ≠ 1 → 2 < q.minFac) :
     15*(roots q a).card^2 ≤ 16*q ∨ (q = 3 ∧ (roots q a).card ≤ 2) := by
   by_cases he : q = 1
@@ -135,7 +135,7 @@ private theorem odd_bound (q : ℕ) (a : ℤ) (hq : 0 < q) (hc : q.Coprime a.nat
   · have := large_primes q a hq hc he h3
     omega
 
-private theorem binary_bound {k : ℕ} {a : ℤ} (hc : (2^(k+1)).Coprime a.natAbs) :
+theorem binary_bound {k : ℕ} {a : ℤ} (hc : (2^(k+1)).Coprime a.natAbs) :
     (roots (2^(k+1)) a).card^2 ≤ 2^(k+1) ∨
       (2^(k+1) = 8 ∧ (roots (2^(k+1)) a).card^2 ≤ 16) := by
   have he := Nat.pow_le_pow_left (binary_roots hc) 2

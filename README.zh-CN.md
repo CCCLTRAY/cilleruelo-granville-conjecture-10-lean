@@ -1,12 +1,26 @@
 # 短区间同余与等差数列中的平方数
 
-[English](README.md) · [合稿 PDF](paper/congruences-and-squares.pdf) · [LaTeX](paper/congruences-and-squares.tex) · [早期短稿](paper/crt-agreement.pdf) · [文献核对](RELATED.md) · [合并核验](verification-combined.txt) · [BGP 从空环境重放](verification-bgp-fresh.txt) · [第 10 号猜想的早期核验](verification.txt)
+[English](README.md) · [合稿 PDF](paper/congruences-and-squares.pdf) · [LaTeX](paper/congruences-and-squares.tex) · [早期短稿](paper/crt-agreement.pdf) · [文献核对](RELATED.md) · [合并核验](verification-combined.txt) · [早期 BGP 从空环境重放](verification-bgp-fresh.txt) · [第 10 号猜想的早期核验](verification.txt)
 
 2026 年 12 月 15 日 · 研究稿
 
 ## BGP 猜想与双向定量等价
 
-[主定理](Squares/BGP.lean)给出 [Bombieri、Granville 和 Pintz 1992 年猜想](https://dms.umontreal.ca/~andrew/PDF/SquaresinAPs.pdf)的充分大长度版本，包含所有正公差和任意整数首项，并且分类全部极值数列。没有给出显式起点，未解决每一个 $N\ge6$ 的版本。选取 $h_k<N\le h_{k+1}$，其中 $h_{2b}=b(3b+1)/2$，$h_{2b+1}=(b+1)(3b+2)/2$。最大值是 $k+1$。所有取等情形为 $(q,a)=z^2(24,1+24r)$，$z$ 为正整数，且 $h_k-N+1\le r\le0$，或 $r=1$ 且 $N=h_{k+1}$。
+[主定理](Squares/BGP.lean)给出 [Bombieri、Granville 和 Pintz 1992 年猜想](https://dms.umontreal.ca/~andrew/PDF/SquaresinAPs.pdf)的充分大长度版本，包含所有正公差和任意整数首项，并且分类全部极值数列。Lean 证明了起点存在。对每一个 $N\ge6$ 都成立的版本仍未解决。选取 $h_k<N\le h_{k+1}$，其中 $h_{2b}=b(3b+1)/2$，$h_{2b+1}=(b+1)(3b+2)/2$。最大值是 $k+1$。所有取等情形为 $(q,a)=z^2(24,1+24r)$，$z$ 为正整数，且 $h_k-N+1\le r\le0$，或 $r=1$ 且 $N=h_{k+1}$。
+
+**排除第一族后的最大值**
+
+考虑所有不属于 $\mathcal F=\{z^2(24,1+24r):z,r\in\mathbb Z,\ z\ne0\}$ 的数列。这里排除了整族，包括在当前长度下未取到最大值的平移。合稿定理 3 给出对充分大的 $N$ 成立的精确公式。
+
+$$
+\max_{(q,a)\notin\mathcal F} Q(N;q,a)
+=\max\{Q(N;120,1),Q(N;120,49)\}
+=\frac{16}{\sqrt{120}}\sqrt N+O(1).
+$$
+
+这里的误差绝对值至多为 1。这两项分别在无穷多个长度上严格超过另一项。[Lean 总定理](Squares/Second.lean) `Squares.Second.exact` 包含最大值及其可达性、全部等号条件、误差界和这两组无穷多个长度。第 4 节用同一个窗口论证处理公差 24 和 120，列出所有取等情形。[整数检查](examples/check_extrema.py)核对了有限范围内的同余根数和窗口端点。
+
+记 $C_2(\varepsilon)$ 为第 10 号猜想中每个素数幂允许两个余数时的最优常数。定理 1 和定理 3 的充分起点分别为 $\max\{2^{60},4C_2(1/4)^2\}$ 和 $\max\{2^{72},4C_2(1/4)^2\}$。第 7 节证明 $C_2(1/4)\le D_9(1/3)+9$，其中 $D_k(\tau)$ 是不含加法常数的线性形式估计 (LF) 中例外多项式的最低次数。这个次数还没有实用的数值上界。定理 3 及其充分起点均已形式化。定理 1 的具体起点和第 7 节的次数归约仍是纸笔证明。
 
 [正向估计](Squares/Forward.lean)把本原数列中的平方根平移到短区间。[反向构造](Squares/Reverse.lean)从任意双余数例子中保留至少十六分之一的点，构造首项和公差同时很大的本原数列。[常数定理](Squares/Threshold.lean)同时证明两个猜想在二次情形下的最佳常数相等。[增长率](Squares/Rates.lean)给出上下极限的精确比例与高度门槛的渐近下界。见[合并核验记录](verification-combined.txt)。
 
@@ -47,24 +61,24 @@ $$
 
 ## 统一常数至少有多大
 
-对第 10、11 号猜想分别记最小统一上界为 $N_d(\varepsilon)$。当 $d\ge 2$ 时，两者都满足
+记第 10、11 号猜想的最优常数分别为 $C_d(\varepsilon)$ 和 $P_d(\varepsilon)$，用 $U_d(\varepsilon)$ 代表其中任一个。当 $d\ge 2$ 时，两者都满足
 
 $$
-\liminf_{\varepsilon\downarrow0}\varepsilon^2\log(1/\varepsilon)\log N_d(\varepsilon)
+\liminf_{\varepsilon\downarrow0}\varepsilon^2\log(1/\varepsilon)\log U_d(\varepsilon)
 \ \ge\ \tfrac12(\log d)^2 .
 $$
 
-[最优常数的定义与两个极限下界](Optimal.lean) 直接对应论文公式 (2)。[有限构造](LowerBound.lean) 证明，只要 $n\varepsilon<r+1$，就能选到任意大的无平方因子模数，解数至少为
+[最优常数的定义与两个极限下界](Optimal.lean) 对应合稿定理 6 的第一部分。[有限构造](LowerBound.lean) 证明，只要 $n\varepsilon<r+1$，就能选到任意大的无平方因子模数，解数至少为
 
 $$
 \frac{d^n}{\prod_{j=1}^{r}\left(1+(d-1)\binom{n}{j}\right)} .
 $$
 
-[多项式构造](PolynomialLower.lean) 还保证可以取在整数上完全分裂的首一多项式，其判别式与整个模数互素。[渐近估计](Growth.lean) 和构造本身只依赖 Mathlib。[初等筛法](SquarefreeBlocks.lean) 保证模数无平方因子，构造时的 $n$ 个互素因子块可以是合数。论文命题 3 进一步要求模数恰有 $n$ 个素因子，这项附加条件仍由论文引用的 Tao–Ziegler 定理处理。
+[多项式构造](PolynomialLower.lean) 还保证可以取在整数上完全分裂的首一多项式，其判别式与整个模数互素。[渐近估计](Growth.lean) 和构造本身只依赖 Mathlib。[初等筛法](SquarefreeBlocks.lean) 保证模数无平方因子，构造时的 $n$ 个互素因子块可以是合数。合稿命题 10 进一步要求模数恰有 $n$ 个素因子，这项附加条件仍由论文引用的 Tao–Ziegler 定理处理。
 
 ## 为什么能得到常数界
 
-1. 设区间中有很多解，取 $k$ 个不同正解。把常数 $1$、各个解和所有有向差组成同一组数。线性形式估计只允许在某个非零齐次多项式的零集之外使用。先将第一坐标置为 $1$，再乘上排除重复和零的因子，所得多项式仍然非零。只要解集足够大，笛卡尔积上总能找到一个使它不为零的点。
+1. 设区间中有很多解，取 $k$ 个不同正解。把常数 $1$、各个解和所有有向差列在一起。线性形式估计只允许在某个非零齐次多项式的零集之外使用。先将第一坐标置为 $1$，再乘上排除重复和零的因子，所得多项式仍然非零。只要解集足够大，笛卡尔积上总能找到一个使它不为零的点。
 2. 每个 $p^e\parallel M$ 下，每个非空剩余类选一个代表。保留代表的数值，其他数改成代表减去自身。这个整数变换做两次就回到原状。至少 $k-d$ 个差都被 $p^e$ 整除，贡献至少 $(k-d)e\log p$。
 3. 线性形式估计的右边还含有根基项，每个相关素数计一次。对不整除 $M$ 的素数，只要它整除某个坐标或某个差，就选一个含该形式的基，恰能抵消这笔费用。整除 $M$ 的部分合计至多 $\log M$。
 4. Lean 中保留较宽松的估计
@@ -73,21 +87,13 @@ $$
 $$
 取 $k\varepsilon\ge d+4$。两边移项后，$\log M$ 的系数至少为 1，故 $M$ 有界。于是要么供选择的解原本就很少，要么整个模数有界。两种情形都给出只依赖于 $d,\varepsilon$ 的上界。
 
-## 额外结果的范围
+## 构造与数值例子
 
-合稿第 2 节给出允许部分满足同余的加强版。若区间含有 $H\le M^{1-\varepsilon}$ 个连续整数，允许每个候选者各自漏掉一部分素数幂，只要漏掉的乘积不超过 $M^{\varepsilon/2}$，候选者个数仍有统一上界。对于多项式，文稿还给出判别式含坏素数时的有效模数，包含原文第 11 号猜想的情形。这些推广有纸面论证。
-
-合稿第 5 节给出不依赖上述估计的下界。记 $N_d(\varepsilon)$ 为最小可用的统一上界。对固定整数 $d\ge2$，
-$$
- \liminf_{\varepsilon\downarrow0}
- \varepsilon^2\log(1/\varepsilon)\log N_d(\varepsilon)
- \ge \frac{(\log d)^2}{2}.
-$$
-取近邻的两两互素整数 $q_i=A+iR$，令 $M=\prod q_i$。考察所有数字 $a_i\in\{0,\ldots,d-1\}$ 给出的和 $\sum_i a_i M/q_i$。在模 $q_i$ 时只有第 $i$ 项还可能非零。固定数字向量的前几阶矩，展开 $1/(A+iR)$ 后对应低阶项全部抵消，许多不同的和就落在一个短区间里。若指定 $M$ 恰有 $n$ 个不同素因子，使用 [Tao 和 Ziegler 的定理 5](https://arxiv.org/pdf/1409.1327#page=5)。只求无平方因子时，合稿第 5.1 节给出了初等选法。这里给出必要的增长速度，最佳上界的数量级仍未确定。
+取大小相近的两两互素整数 $q_i=A+iR$，令 $M=\prod q_i$。考察所有数字 $a_i\in\{0,\ldots,d-1\}$ 给出的和 $\sum_i a_i M/q_i$。在模 $q_i$ 时只有第 $i$ 项还可能非零。固定数字向量的前几阶矩，展开 $1/(A+iR)$ 后对应低阶项全部抵消，许多不同的和就落在一个短区间里。若指定 $M$ 恰有 $n$ 个不同素因子，使用 [Tao 和 Ziegler 的定理 5](https://arxiv.org/pdf/1409.1327#page=5)。只求无平方因子时，合稿第 5.1 节给出了初等选法。这里给出必要的增长速度，最佳上界的数量级仍未确定。
 
 原作者记载 Poonen 在 1995 年问过 $d=4,\varepsilon=1/2$ 的情形。验证上述构造的例子取 $q_i=100000081213+30i$，$0\le i\le4$，以及 $\sum a_i=7,\sum i a_i=15$。15 个向量给出 15 个不同的解，每个素数上恰好四个余数。
 
-另一个通过有限搜索得到的例子把下界提高到 **$N_4(1/2)\ge31$**。取 $M=1141140$，允许下表中的余数。
+另一个通过有限搜索得到的例子把下界提高到 **$C_4(1/2)\ge31$**。取 $M=1141140$，允许下表中的余数。
 
 | 模数 | 允许的余数 |
 |---|---|
@@ -107,4 +113,4 @@ $$
 - [CG10.lean](CG10.lean) 证明从线性形式估计到原题的推导。[CG10Full.lean](CG10Full.lean) 引入该估计的证明，得到两条不带额外数论假设的定理。[核验记录](verification.txt) 含实际类型和依赖检查。
 - 外部代码来自 OpenAI 数学库，采用 [Max Guillabert 为 Erdős 第 886 题移植的版本](https://github.com/max-otc/crx-erdos-886/tree/31d5dd97c997752523aa71c154dc4436db5a9fa8)。沿用了其中的线性形式定理，改写了基变换、选点、范数处理的若干步骤。第 886 题的结论没有作为输入。依赖的版本、许可证、来源与移植说明见 [NOTICE](NOTICE) 和 [OAI/PATCHES.md](OAI/PATCHES.md)。
 - [检查脚本](examples/check_agreement.py) 使用 Python 标准库，执行 `python examples/check_agreement.py` 即可核验 [两个整数例子](examples/crt-certificates.json)、31 个解的例子及 84,296 组森林计算。它不承担一般定理的证明。
-- [合并核验记录](verification-combined.txt) 包含各模块哈希、编译结果、定理类型、公理清单和重放记录。此外，`leanchecker --fresh Squares.BGP` 在空环境里重放了 BGP 及其导入的声明，退出码为 0。上界证明给出常数的存在性，目前没有实用的上界数值。
+- [合并核验记录](verification-combined.txt) 包含各模块哈希、编译结果、定理类型、公理清单和重放记录。本次 `leanchecker -v` 在各模块的导入环境中重放。另附的 `leanchecker --fresh Squares.BGP` 记录来自早期版本。上界证明给出常数的存在性，目前没有实用的上界数值。

@@ -1,4 +1,5 @@
 import Squares.BGP
 import Squares.Rates
+import Squares.Second
 
-/-! Exact eventual square counts, extremizers, and two-way transfer of optimal constants. -/
+/-! Both eventual maxima, their equality cases and the two-way transfer of optimal constants. -/
